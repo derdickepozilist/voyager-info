@@ -253,6 +253,251 @@
       "year": 1967,
       "url": "https://ntrs.nasa.gov/api/citations/19710001297/downloads/19710001297.pdf",
       "retrieved": "2027-01-01"
+    },
+    "nasa-interstellar": {
+      "title": "Interstellar Mission",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+      "retrieved": "2027-01-01"
+    },
+    "nasa-whats-it-like": {
+      "title": "What's It Like Where Voyager Is?",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/missions/voyager-program/whats-it-like-where-voyager-is/",
+      "retrieved": "2027-01-01"
+    },
+    "nasa-fact-sheet": {
+      "title": "Voyager Fact Sheet",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/fact-sheet/",
+      "retrieved": "2027-01-01"
+    },
+    "jpl-light-day-2026": {
+      "title": "NASA's Voyager 1 Makes History Reaching One Light-Day from Earth",
+      "publisher": "NASA/JPL",
+      "year": 2026,
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "retrieved": "2027-01-01"
+    },
+    "nasa-blog-2026-12": {
+      "title": "NASA's Voyager 1 Returns Science Data to Earth Again",
+      "publisher": "NASA Science",
+      "year": 2026,
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+      "retrieved": "2027-01-01"
+    },
+    "discover-stone": {
+      "title": "Voyager: The Man Behind the Mission",
+      "publisher": "Discover Magazine",
+      "year": null,
+      "url": "https://www.discovermagazine.com/the-sciences/voyager-the-man-behind-the-mission",
+      "retrieved": "2027-01-01"
+    },
+    "richardson-2012": {
+      "title": "Voyager observations of the interaction of the heliosphere with the interstellar medium (Richardson)",
+      "publisher": "Journal of Advanced Research",
+      "year": 2012,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4295041/",
+      "retrieved": "2027-01-01"
+    },
+    "richardson-2008": {
+      "title": "Cool heliosheath plasma and deceleration of the upstream solar wind at the termination shock (Richardson et al.)",
+      "publisher": "Nature",
+      "year": 2008,
+      "url": "https://link.springer.com/article/10.1038/nature07024",
+      "retrieved": "2027-01-01"
+    },
+    "nasa-squashed": {
+      "title": "Voyager 2 Proves Solar System is Squashed",
+      "publisher": "NASA Science",
+      "year": 2007,
+      "url": "https://science.nasa.gov/missions/voyager-program/voyager-2-proves-solar-system-is-squashed/",
+      "retrieved": "2027-01-01"
+    },
+    "mit-2007": {
+      "title": "MIT instrument finds surprises at solar system's edge",
+      "publisher": "MIT News",
+      "year": 2007,
+      "url": "https://news.mit.edu/2007/voyager-1210.html",
+      "retrieved": "2027-01-01"
+    },
+    "jpl-v2-2019": {
+      "title": "Voyager 2 Illuminates Boundary of Interstellar Space",
+      "publisher": "NASA/JPL",
+      "year": 2019,
+      "url": "https://www.jpl.nasa.gov/news/voyager-2-illuminates-boundary-of-interstellar-space/",
+      "retrieved": "2027-01-01"
+    },
+    "richardson-2019": {
+      "title": "Voyager 2 plasma observations of the heliopause and interstellar medium (Richardson et al.)",
+      "publisher": "Nature Astronomy",
+      "year": 2019,
+      "url": "https://www.nature.com/articles/s41550-019-0929-2/",
+      "retrieved": "2027-01-01"
+    },
+    "gurnett-2019": {
+      "title": "Plasma densities near and beyond the heliopause from the Voyager 1 and 2 plasma wave instruments (Gurnett, Kurth)",
+      "publisher": "Nature Astronomy",
+      "year": 2019,
+      "url": "https://space.physics.uiowa.edu/~dag/publications/2019_PlasmaDensitiesNearAndBeyondTheHeliopauseFromVoyager-Instruments_Nature_Astronomy.pdf",
+      "retrieved": "2027-01-01"
+    },
+    "jpl-how-know": {
+      "title": "How Do We Know When Voyager Reaches Interstellar Space?",
+      "publisher": "NASA/JPL",
+      "year": 2013,
+      "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space/",
+      "retrieved": "2027-01-01"
+    },
+    "stone-2013": {
+      "title": "Voyager 1 Observes Low-Energy Galactic Cosmic Rays in a Region Depleted of Heliospheric Ions (Stone et al.)",
+      "publisher": "Science",
+      "year": 2013,
+      "url": "https://authors.library.caltech.edu/records/yya6h-gfp31",
+      "retrieved": "2027-01-01"
+    },
+    "iowa-2020": {
+      "title": "Voyager spacecraft detect new type of solar electron burst",
+      "publisher": "University of Iowa",
+      "year": 2020,
+      "url": "https://now.uiowa.edu/2020/12/voyager-spacecraft-detect-new-type-solar-electron-burst",
+      "retrieved": "2027-01-01"
+    },
+    "nasa-ism-sounds": {
+      "title": "The Sounds of Interstellar Space",
+      "publisher": "NASA Science",
+      "year": 2013,
+      "url": "https://science.nasa.gov/science-research/planetary-science/01nov_ismsounds/",
+      "retrieved": "2027-01-01"
+    },
+    "ocker-2021": {
+      "title": "Persistent plasma waves in interstellar space detected by Voyager 1 (Ocker et al.)",
+      "publisher": "Nature Astronomy",
+      "year": 2021,
+      "url": "https://ar5iv.labs.arxiv.org/html/2105.04000",
+      "retrieved": "2027-01-01"
+    },
+    "kurth-2024": {
+      "title": "Voyager 1 Electron Densities in the Very Local Interstellar Medium to beyond 160 au (Kurth)",
+      "publisher": "The Astrophysical Journal Letters",
+      "year": 2024,
+      "url": "https://iopscience.iop.org/article/10.3847/2041-8213/ad2617",
+      "retrieved": "2027-01-01"
+    },
+    "park-2026": {
+      "title": "Evolution of the Very Local Interstellar Medium Magnetic Field and Intermittency: Voyager 1 Observations from the Magnetic Hump in 2020 to Mid-2025 (Park et al.)",
+      "publisher": "The Astrophysical Journal",
+      "year": 2026,
+      "url": "https://iopscience.iop.org/article/10.3847/1538-4357/ae63ba",
+      "retrieved": "2027-01-01"
+    },
+    "jpl-wind-2010": {
+      "title": "NASA Probe Sees Solar Wind Decline",
+      "publisher": "NASA/JPL",
+      "year": 2010,
+      "url": "https://www.jpl.nasa.gov/news/nasa-probe-sees-solar-wind-decline/",
+      "retrieved": "2027-01-01"
+    },
+    "jpl-region-2011": {
+      "title": "NASA's Voyager Hits New Region at Solar System Edge",
+      "publisher": "NASA/JPL",
+      "year": 2011,
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-hits-new-region-at-solar-system-edge/",
+      "retrieved": "2027-01-01"
+    },
+    "nasa-uranus-35": {
+      "title": "35 Years Ago: Voyager 2 Explores Uranus",
+      "publisher": "NASA",
+      "year": 2021,
+      "url": "https://www.nasa.gov/history/35-years-ago-voyager-2-explores-uranus/",
+      "retrieved": "2027-01-01"
+    },
+    "jpl-uranus-2024": {
+      "title": "Mining Old Data From NASA's Voyager 2 Solves Several Uranus Mysteries",
+      "publisher": "NASA/JPL",
+      "year": 2024,
+      "url": "https://www.jpl.nasa.gov/news/mining-old-data-from-nasas-voyager-2-solves-several-uranus-mysteries/",
+      "retrieved": "2027-01-01"
+    },
+    "jpl-io": {
+      "title": "Volcanic Eruptions on Io (PIA00379)",
+      "publisher": "NASA/JPL",
+      "year": 1997,
+      "url": "https://www.jpl.nasa.gov/images/pia00379-volcanic-eruptions-on-io/",
+      "retrieved": "2027-01-01"
+    },
+    "pearl-1991": {
+      "title": "The albedo, effective temperature, and energy balance of Neptune, as determined from Voyager data (Pearl, Conrath)",
+      "publisher": "Journal of Geophysical Research",
+      "year": 1991,
+      "url": "https://ntrs.nasa.gov/citations/19920029279",
+      "retrieved": "2027-01-01"
+    },
+    "pearl-1990": {
+      "title": "The albedo, effective temperature, and energy balance of Uranus, as determined from Voyager IRIS data (Pearl et al.)",
+      "publisher": "Icarus",
+      "year": 1990,
+      "url": "https://ntrs.nasa.gov/citations/19900041679",
+      "retrieved": "2027-01-01"
+    },
+    "nasa-uranus-2025": {
+      "title": "NASA, Oxford Discover Warmer Uranus Than Once Thought",
+      "publisher": "NASA Science",
+      "year": 2025,
+      "url": "https://science.nasa.gov/science-research/planetary-science/nasa-oxford-discover-warmer-uranus-than-once-thought/",
+      "retrieved": "2027-01-01"
+    },
+    "esposito-1983": {
+      "title": "The structure of Saturn's rings: Implications from the Voyager stellar occultation (Esposito et al.)",
+      "publisher": "Icarus",
+      "year": 1983,
+      "url": "https://ntrs.nasa.gov/citations/19840037446",
+      "retrieved": "2027-01-01"
+    },
+    "pds-saturn": {
+      "title": "Voyager Saturn Science Summary",
+      "publisher": "PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/saturn/",
+      "retrieved": "2027-01-01"
+    },
+    "broadfoot-1979": {
+      "title": "Extreme Ultraviolet Observations from Voyager 1 Encounter with Jupiter (Broadfoot et al.)",
+      "publisher": "Science",
+      "year": 1979,
+      "url": "https://vivo.colorado.edu/display/pubid_124240",
+      "retrieved": "2027-01-01"
+    },
+    "lallement-2011": {
+      "title": "Voyager 1 and 2: first measurements of the Lyman-alpha radiation from the Milky Way",
+      "publisher": "Observatoire de Paris, GEPI",
+      "year": 2011,
+      "url": "https://gepi.obspm.fr/pole-scientifique/physique-stellaire-et-galactique/actualites/article/voyager-1-and-2-first-measurements?lang=en",
+      "retrieved": "2027-01-01"
+    },
+    "bu-2011": {
+      "title": "A First Discovery in the Milky Way",
+      "publisher": "Boston University",
+      "year": 2011,
+      "url": "https://www.bu.edu/cas/a-first-discovery-in-the-milky-way/",
+      "retrieved": "2027-01-01"
+    },
+    "jpl-saturn-day": {
+      "title": "Rotation Period of Saturn Determined",
+      "publisher": "NASA/JPL",
+      "year": 1980,
+      "url": "https://www.jpl.nasa.gov/news/rotation-period-of-saturn-determined/",
+      "retrieved": "2027-01-01"
+    },
+    "fischer-sed": {
+      "title": "Overview of Saturn Lightning Observations (Fischer et al.)",
+      "publisher": "Planetary Radio Emissions VII",
+      "year": 2011,
+      "url": "https://space.physics.uiowa.edu/~dag/publications/2011_OverviewOfSaturnLightningObservations_book.pdf",
+      "retrieved": "2027-01-01"
     }
   },
   "parts": [

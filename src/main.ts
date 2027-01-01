@@ -1,8 +1,8 @@
 import './style.css';
 import drawing from './assets/voyager.svg?raw';
-import { data, hasDrawing, homeOf, partById, pathTo, ROOT_ID } from './data';
+import { data, hasDrawing, homeOf, partById, pathTo, ROOT_ID, topicById } from './data';
 import { PROBE_NAMES, type Probe } from './data/types';
-import { formatDate, renderPanel } from './panel';
+import { formatDate, renderPanel, renderScience, renderTopic } from './panel';
 import { starfield } from './stars';
 import {
   around, fit, keepInside, ROOT_LIMITS, scaleBar, shouldEnter, shouldLeave, UNITS_PER_METER, zoomAt,
@@ -138,9 +138,9 @@ function followZoom(clientX: number, clientY: number, factor: number): void {
     const target = document.elementFromPoint(clientX, clientY)?.closest('g.part');
     const id = target && stage.contains(target) ? partId(target) : null;
     const box = id && hasDrawing(id) ? boxOf(id) : null;
-    if (id && box && shouldEnter(box, view)) void go(id, selected && id);
+    if (id && box && shouldEnter(box, view)) void go(id, selected && id, { topic });
   } else if (factor < 1 && scene.id !== ROOT_ID && shouldLeave(scene.whole, view)) {
-    void go(homeOf(scene.id), selected && scene.id, { from: scene.id });
+    void go(homeOf(scene.id), selected && scene.id, { from: scene.id, topic });
   }
 }
 
@@ -236,6 +236,9 @@ const probeButtons = [...document.querySelectorAll<HTMLButtonElement>('#probes b
 const instruments = data.parts.filter((p) => p.status);
 let probe: Probe = 'voyager-1';
 let selected: string | null = null;
+/** Offenes Thema der Infotafel. 'alle' steht für die Übersicht. */
+const ALL_TOPICS = 'alle';
+let topic: string | null = null;
 
 function render(): void {
   for (const b of probeButtons) b.setAttribute('aria-pressed', String(b.dataset.probe === probe));
@@ -251,13 +254,14 @@ function render(): void {
   $('#zoom-all').textContent = root ? 'Ganze Sonde' : 'Alles zeigen';
   hint.textContent = root ? 'Klicke auf ein Teil der Sonde, zum Beispiel auf die Schüssel.' : 'Klicke auf ein Teil der Zeichnung.';
 
+  const explained = topic ? topicById(topic) : undefined;
   for (const g of scene.parts) {
     const id = partId(g);
     const part = partById(id);
     const state = part?.status?.[probe].state;
     const name = (part?.name.de ?? id) + (state ? (state === 'on' ? ', in Betrieb' : ', abgeschaltet') : '');
     g.classList.toggle('on', state === 'on');
-    g.classList.toggle('selected', id === selected);
+    g.classList.toggle('selected', id === selected || Boolean(explained?.instruments.includes(id)));
     if (g.hasAttribute('role')) {
       g.setAttribute('aria-pressed', String(id === selected));
       g.setAttribute('aria-label', name);
@@ -267,11 +271,16 @@ function render(): void {
 
   renderPath();
   const part = selected ? partById(selected) : undefined;
-  panel.hidden = !part;
-  hint.hidden = Boolean(part);
+  panel.hidden = !part && !topic;
+  hint.hidden = !panel.hidden;
+  $('#science').setAttribute('aria-pressed', String(Boolean(topic)));
   if (part) {
     const deeper = part.id !== scene.id && hasDrawing(part.id) && part.id !== ROOT_ID;
-    renderPanel(panelBody, part, probe, open, deeper ? () => void go(part.id, part.id, { focus: true }) : undefined);
+    renderPanel(panelBody, part, probe, open, openTopic, deeper ? () => void go(part.id, part.id, { focus: true }) : undefined);
+  } else if (explained) {
+    renderTopic(panelBody, explained, open, openTopic);
+  } else if (topic) {
+    renderScience(panelBody, open, openTopic);
   }
 }
 
@@ -297,18 +306,18 @@ function renderPath(): void {
 let switching = false;
 /** Nummer des letzten Wechsels. Ältere, noch ladende Wechsel verfallen. */
 let latest = 0;
-interface Place { scene: string; selected: string | null }
+interface Place { scene: string; selected: string | null; topic?: string | null }
 
 /** Schreibt die Stelle in die Adresse, damit sie sich verlinken lässt. */
 function remember(): void {
   const id = selected ?? (scene.id === ROOT_ID ? null : scene.id);
-  const hash = id ? `#${id}` : '';
+  const hash = topic ? `#wissen/${topic}` : id ? `#${id}` : '';
   const last = history.state as Place | null;
   if (location.hash === hash && last?.scene === scene.id) return;
-  history.pushState({ scene: scene.id, selected } satisfies Place, '', hash || location.pathname + location.search);
+  history.pushState({ scene: scene.id, selected, topic } satisfies Place, '', hash || location.pathname + location.search);
 }
 
-async function go(id: string, select: string | null, { focus = false, from = '', push = true } = {}): Promise<void> {
+async function go(id: string, select: string | null, { focus = false, from = '', push = true, topic: nextTopic = null as string | null } = {}): Promise<void> {
   const run = ++latest;
   const changed = id !== scene.id;
   if (changed) {
@@ -337,6 +346,7 @@ async function go(id: string, select: string | null, { focus = false, from = '',
     switching = false;
   }
   selected = select;
+  topic = nextTopic;
   // Erst die Infotafel zeigen, weil sie die Zeichenfläche schmaler macht.
   render();
   stageWidth = stage.clientWidth;
@@ -346,7 +356,7 @@ async function go(id: string, select: string | null, { focus = false, from = '',
   }
   show(view);
   if (push) remember();
-  if (select) panel.scrollTop = 0;
+  if (select || topic) panel.scrollTop = 0;
   if (focus && select) $<HTMLElement>('h2', panelBody).focus();
 }
 
@@ -361,8 +371,10 @@ function open(id: string): void {
 
 function select(id: string | null, focusPanel = false): void {
   const previous = selected;
+  const hadTopic = topic;
   const hadFocus = panel.contains(document.activeElement);
   selected = id;
+  topic = null;
   render();
   remember();
   if (id) {
@@ -372,8 +384,21 @@ function select(id: string | null, focusPanel = false): void {
     if (focusPanel) $<HTMLElement>('h2', panelBody).focus();
   } else if (previous && hadFocus) {
     groupsOf(previous)[0]?.focus();
+  } else if (hadTopic && hadFocus) {
+    $<HTMLElement>('#science').focus();
   }
 }
+
+/** Zeigt ein Thema in der Infotafel, ohne Angabe die Übersicht. Die Zeichnung bleibt stehen. */
+function openTopic(id: string | null): void {
+  selected = null;
+  topic = id ?? ALL_TOPICS;
+  render();
+  remember();
+  panel.scrollTop = 0;
+  $<HTMLElement>('h2', panelBody).focus();
+}
+$('#science').addEventListener('click', () => (topic ? select(null) : openTopic(null)));
 
 for (const b of probeButtons) {
   b.addEventListener('click', () => {
@@ -389,18 +414,20 @@ stage.addEventListener('click', (e) => {
 });
 $('#close').addEventListener('click', () => select(null));
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && selected) select(null);
+  if (e.key === 'Escape' && (selected || topic)) select(null);
 });
 
 window.addEventListener('popstate', (e) => {
   const place = e.state as Place | null;
-  if (place && partById(place.scene)) void go(place.scene, place.selected, { push: false });
+  if (place && partById(place.scene)) void go(place.scene, place.selected, { push: false, topic: place.topic ?? null });
   else openHash();
 });
 
 function openHash(): void {
   const id = decodeURIComponent(location.hash.slice(1));
-  if (partById(id)) void openLink(id, false);
+  const [area, name = ''] = id.split('/');
+  if (area === 'wissen') void go(ROOT_ID, null, { push: false, topic: topicById(name) ? name : ALL_TOPICS });
+  else if (partById(id)) void openLink(id, false);
   else void go(ROOT_ID, null, { push: false });
 }
 

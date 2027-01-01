@@ -1,0 +1,1182 @@
+{
+  "groups": [
+    {
+      "id": "edge",
+      "name": "Am Rand des Sonnensystems"
+    },
+    {
+      "id": "planets",
+      "name": "Bei den Planeten"
+    }
+  ],
+  "topics": [
+    {
+      "id": "heliosphere",
+      "group": "edge",
+      "name": {
+        "de": "Heliosphäre",
+        "en": "Heliosphere"
+      },
+      "question": "Wo hört das Sonnensystem auf?",
+      "summary": "Die Sonne bläst ständig Teilchen in alle Richtungen: den Sonnenwind. Er hält eine riesige Blase frei, in der alle Planeten liegen. Diese Blase heißt Heliosphäre.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-whats-it-like",
+          "locator": null
+        },
+        {
+          "sourceId": "nasa-interstellar",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "heliosphere.svg",
+        "alt": "Karte der Heliosphäre: In der Mitte die Sonne, darum der Ring des Termination Shock, weiter außen die Heliopause. Beide Voyager-Sonden stehen außerhalb im interstellaren Raum."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Du pustest gegen einen Fluss aus dünnem Nebel. Direkt vor deinem Mund gewinnt dein Atem, weiter weg der Nebel. Dazwischen liegt eine Grenze, an der beide gleich stark drücken. Genau so eine Grenze hat die Blase der Sonne.",
+          "sources": [
+            {
+              "sourceId": "nasa-whats-it-like",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Was Voyager erlebt hat",
+          "text": "Voyager 1 erreichte den inneren Ring, den Termination Shock, im Dezember 2004 beim 94-fachen Abstand von Erde und Sonne. Voyager 2 erreichte ihn im August 2007 schon beim 84-fachen. Die Blase ist also nicht rund. Den interstellaren Raum erreichte Voyager 1 am 25. August 2012, Voyager 2 am 5. November 2018.",
+          "sources": [
+            {
+              "sourceId": "nasa-interstellar",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-squashed",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Und heute?",
+          "text": "Seit November 2026 ist Voyager 1 einen ganzen Lichttag entfernt. Ein Funksignal braucht also 24 Stunden bis zur Sonde. Noch immer misst sie Veränderungen, die von der Sonne kommen. Nach einer Unterbrechung im November kommen seit dem 19. Dezember 2026 wieder Messdaten an.",
+          "sources": [
+            {
+              "sourceId": "jpl-light-day-2026",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-blog-2026-12",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "plasma-science",
+        "magnetometer",
+        "low-energy-particles",
+        "cosmic-ray",
+        "plasma-wave"
+      ],
+      "related": [
+        "termination-shock",
+        "heliopause"
+      ]
+    },
+    {
+      "id": "termination-shock",
+      "group": "edge",
+      "name": {
+        "de": "Termination Shock",
+        "en": "Termination shock"
+      },
+      "question": "Was ist ein Termination Shock?",
+      "summary": "Der Termination Shock ist die Stelle, an der der Sonnenwind schlagartig abbremst. Bis dorthin ist er schneller als der Schall, danach langsamer.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-interstellar",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "termination-shock.svg",
+        "alt": "Oben zwei gleiche Bilder nebeneinander: der Ring im Spülbecken um den Wasserstrahl und der Termination Shock um die Sonne. Unten fliegt Voyager 2 durch die Grenze. Der Sonnenwind fällt dabei von 300 auf 150 Kilometer pro Sekunde und wird dichter."
+      },
+      "sections": [
+        {
+          "title": "Probier es selbst",
+          "text": "Dreh den Wasserhahn auf und schau ins Becken. Um den Strahl herum fließt das Wasser dünn und schnell. Dann kommt ein Ring, und dahinter steht es höher und fließt langsam. Ed Stone, der langjährige Chefwissenschaftler der Mission, erklärte den Termination Shock genau so.",
+          "sources": [
+            {
+              "sourceId": "discover-stone",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Was Voyager 2 gemessen hat",
+          "text": "Schon etwa 80 Tage vorher sank das Tempo in Stufen von 400 auf 300 Kilometer pro Sekunde. An der Grenze selbst fiel es auf 150. Zugleich wurden Dichte und Magnetfeld doppelt so groß. Die Grenze bewegt sich vor und zurück, deshalb überquerte Voyager 2 sie mindestens fünfmal.",
+          "sources": [
+            {
+              "sourceId": "richardson-2012",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-squashed",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Die Überraschung",
+          "text": "Hinter der Grenze war es etwa zehnmal kühler als erwartet. Wer bremst, muss Energie loswerden. Der größte Teil ging hier aber nicht in die Wärme des Sonnenwinds. Ihn bekamen andere, schnellere Teilchen.",
+          "sources": [
+            {
+              "sourceId": "mit-2007",
+              "locator": null
+            },
+            {
+              "sourceId": "richardson-2008",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "plasma-science",
+        "magnetometer",
+        "low-energy-particles"
+      ],
+      "related": [
+        "heliosphere",
+        "heliopause",
+        "particle-wind"
+      ]
+    },
+    {
+      "id": "heliopause",
+      "group": "edge",
+      "name": {
+        "de": "Heliopause",
+        "en": "Heliopause"
+      },
+      "question": "Woran merkt man, dass man das Sonnensystem verlässt?",
+      "summary": "An der Heliopause endet der Sonnenwind. Auf der anderen Seite beginnt das Gas zwischen den Sternen. Sehen kann man die Grenze nicht, aber mehrere Instrumente spüren sie zugleich.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-interstellar",
+          "locator": null
+        },
+        {
+          "sourceId": "jpl-v2-2019",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "heliopause.svg",
+        "alt": "Oben treffen Sonnenwind und Sternengas aufeinander, und Voyager fliegt von links nach rechts hindurch. Darunter drei Kurven: Teilchen von der Sonne fallen ab, kosmische Strahlung steigt, die Dichte des Plasmas springt nach oben."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Du gehst mit verbundenen Augen aus einem warmen Café auf die Straße. Die Stimmen werden leiser, der Lärm wird lauter, die Luft ist anders. Kein Zeichen allein beweist, dass du draußen bist. Alle zusammen schon.",
+          "sources": []
+        },
+        {
+          "title": "Was Voyager gemessen hat",
+          "text": "Am 25. August 2012 verschwanden bei Voyager 1 die Teilchen aus der Blase fast ganz, und die kosmische Strahlung nahm sprunghaft zu. Bei Voyager 2 geschah 2018 dasselbe. Die Dichte stieg dort auf etwa das 20-Fache.",
+          "sources": [
+            {
+              "sourceId": "stone-2013",
+              "locator": null
+            },
+            {
+              "sourceId": "jpl-v2-2019",
+              "locator": null
+            },
+            {
+              "sourceId": "gurnett-2019",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Heiß und doch leer",
+          "text": "Draußen maß Voyager 2 rund 30.000 bis 50.000 Kelvin, mehr als erwartet. Verbrennen würde man sich daran kaum, denn es ist fast nichts da: etwa ein Elektron in einem Würfel von 3 Zentimetern Kantenlänge.",
+          "sources": [
+            {
+              "sourceId": "richardson-2019",
+              "locator": null
+            },
+            {
+              "sourceId": "gurnett-2019",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Ein Zaun mit Löchern",
+          "text": "Die Grenze ist nicht dicht. Ein Rinnsal von Teilchen aus der Blase sickert nach draußen, bei Voyager 2 mehr als bei Voyager 1.",
+          "sources": [
+            {
+              "sourceId": "jpl-v2-2019",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "cosmic-ray",
+        "low-energy-particles",
+        "plasma-wave",
+        "plasma-science",
+        "magnetometer"
+      ],
+      "related": [
+        "cosmic-rays",
+        "plasma-tone",
+        "magnetic-border"
+      ]
+    },
+    {
+      "id": "cosmic-rays",
+      "group": "edge",
+      "name": {
+        "de": "Kosmische Strahlung",
+        "en": "Cosmic rays"
+      },
+      "question": "Wovor schützt uns die Blase der Sonne?",
+      "summary": "Kosmische Strahlung besteht aus sehr schnellen Teilchen, die von außerhalb des Sonnensystems kommen. Die Heliosphäre hält die meisten davon ab, wie ein Schutzschild.",
+      "summarySources": [
+        {
+          "sourceId": "jpl-v2-2019",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "cosmic-rays.svg",
+        "alt": "Die Heliosphäre als Kreis um Sonne und Erde. Von zehn Teilchen, die von außen kommen, werden sieben abgelenkt, drei dringen ein."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Ein Regenschirm, der nicht ganz dicht ist. Drinnen merkst du, dass es regnet, aber nicht, wie stark. Dafür musst du den Arm hinausstrecken. Voyager 1 war dieser Arm.",
+          "sources": []
+        },
+        {
+          "title": "Was Voyager gemessen hat",
+          "text": "Der Schild hält mehr als 70 Prozent der kosmischen Strahlung ab. Das weiß man erst, seit Voyager 1 die Strahlung davor und dahinter gezählt hat.",
+          "sources": [
+            {
+              "sourceId": "jpl-v2-2019",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Neue Teilchenschübe",
+          "text": "2020 berichteten Forschende von einer unbekannten Art von Elektronenschüben im interstellaren Raum. Auslöser sind Stoßwellen von Sonnenausbrüchen. Sie schleudern Elektronen fast auf Lichtgeschwindigkeit, etwa 670-mal schneller als die Stoßwelle selbst.",
+          "sources": [
+            {
+              "sourceId": "iowa-2020",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "cosmic-ray"
+      ],
+      "related": [
+        "heliopause",
+        "heliosphere"
+      ]
+    },
+    {
+      "id": "plasma-tone",
+      "group": "edge",
+      "name": {
+        "de": "Der Klang des Plasmas",
+        "en": "Plasma oscillations"
+      },
+      "question": "Wie hört man, wie dicht der Weltraum ist?",
+      "summary": "Plasma ist ein Gas aus geladenen Teilchen. Stößt man es an, schwingen seine Elektronen. Je dichter das Plasma, desto schneller schwingen sie und desto höher ist der Ton.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-ism-sounds",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "plasma-tone.svg",
+        "alt": "Links wenige Teilchen, die langsam schwingen, mit einer langen Welle. Rechts viele Teilchen, die schnell schwingen, mit einer kurzen Welle. Darunter eine schwache, gleichmäßige Dauerwelle."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Eine Gitarre: Ein Sonnenausbruch zupft das Plasma an, und die Tonhöhe verrät die Dichte. Schall ist das nicht, denn Voyager misst elektrische Wellen. Ihre Frequenz liegt aber im hörbaren Bereich.",
+          "sources": [
+            {
+              "sourceId": "nasa-ism-sounds",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Der Beweis von 2013",
+          "text": "In der Blase lag der Ton bei etwa 300 Hertz. Im April 2013 zeichnete Voyager 1 einen viel höheren auf, zwischen 2000 und 3000 Hertz. Das Plasma war mehr als 40-mal dichter. Erst damit stand fest, dass die Sonde die Blase verlassen hatte.",
+          "sources": [
+            {
+              "sourceId": "nasa-ism-sounds",
+              "locator": null
+            },
+            {
+              "sourceId": "jpl-how-know",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Das Dauersummen",
+          "text": "2021 fanden Forschende in den Daten ab 2017 ein sehr schwaches, ständiges Summen. Seitdem braucht es keinen Sonnenausbruch mehr, um die Dichte abzulesen. Woher das Summen kommt, ist offen.",
+          "sources": [
+            {
+              "sourceId": "ocker-2021",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "plasma-wave"
+      ],
+      "related": [
+        "heliopause"
+      ]
+    },
+    {
+      "id": "magnetic-border",
+      "group": "edge",
+      "name": {
+        "de": "Magnetfeld hinter der Grenze",
+        "en": "Interstellar magnetic field"
+      },
+      "question": "Wie weit reicht der Einfluss der Sonne?",
+      "summary": "Ein Magnetfeld hat an jedem Ort eine Stärke und eine Richtung, wie bei einer Kompassnadel. Man erwartete, dass die Nadel beim Verlassen der Blase umschwenkt. Das tat sie nicht.",
+      "summarySources": [
+        {
+          "sourceId": "jpl-how-know",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "magnetic-border.svg",
+        "alt": "Zwei Reihen Kompassnadeln. Erwartet: Die Nadeln drehen sich jenseits der Heliopause in eine andere Richtung. Gemessen: Sie zeigen auf beiden Seiten fast gleich."
+      },
+      "sections": [
+        {
+          "title": "Was Voyager gemessen hat",
+          "text": "Als Voyager 1 im August 2012 die Grenze erreichte, wurde das Feld um 60 Prozent stärker. Seine Richtung änderte sich aber um weniger als 2 Grad. Deshalb war lange umstritten, ob die Sonde schon draußen war. Voyager 2 bestätigte später, dass das Feld auf beiden Seiten gleich ausgerichtet ist.",
+          "sources": [
+            {
+              "sourceId": "jpl-how-know",
+              "locator": null
+            },
+            {
+              "sourceId": "jpl-v2-2019",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Die Sonne reicht weiter als gedacht",
+          "text": "2020 traf Voyager 1 weit draußen auf eine Druckfront, und das Feld wurde schlagartig um etwa ein Drittel stärker. Anders als bei früheren Fronten ging es bis Mitte 2025 nicht auf den alten Wert zurück. Eine Auswertung von 2026 schließt daraus, dass die Sonde den ungestörten Raum zwischen den Sternen noch nicht erreicht hat.",
+          "sources": [
+            {
+              "sourceId": "park-2026",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "magnetometer"
+      ],
+      "related": [
+        "heliopause",
+        "tilted-magnets"
+      ]
+    },
+    {
+      "id": "particle-wind",
+      "group": "edge",
+      "name": {
+        "de": "Windmessung mit Teilchen",
+        "en": "Particle flow"
+      },
+      "question": "Wie misst man Wind, den man nicht fühlt?",
+      "summary": "Das Instrument LECP dreht sich und zählt in acht Richtungen, wie viele Teilchen eintreffen. Kommen von einer Seite mehr, weht dort der Wind her.",
+      "summarySources": [
+        {
+          "sourceId": "pds-lecp",
+          "locator": null
+        },
+        {
+          "sourceId": "jpl-wind-2010",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "particle-wind.svg",
+        "alt": "Oben strömen Teilchen von links auf einen drehbaren Sensor, seine Blätter sind links am längsten. Unten bewegen sich die Teilchen durcheinander, alle acht Blätter sind gleich lang."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Du läufst durch den Regen. Vorn wirst du nasser als hinten. Allein daran könntest du mit geschlossenen Augen ablesen, wie schnell du läufst.",
+          "sources": []
+        },
+        {
+          "title": "Was Voyager 1 gemessen hat",
+          "text": "Der Plasmasensor von Voyager 1 war schon 1980 ausgefallen. LECP sprang ein. Von 60 Kilometern pro Sekunde im August 2007 sank der Sonnenwind jedes Jahr um etwa 20. Im Jahr 2010 stand er still, zumindest nach außen hin.",
+          "sources": [
+            {
+              "sourceId": "jpl-how-know",
+              "locator": null
+            },
+            {
+              "sourceId": "jpl-wind-2010",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Stau vor der Grenze",
+          "text": "In dieser Flaute staute sich das Magnetfeld auf die doppelte Stärke. Teilchen aus der Blase wurden weniger, als würden sie hinaussickern. Elektronen von draußen nahmen auf das Hundertfache zu. Die Grenze war nah.",
+          "sources": [
+            {
+              "sourceId": "jpl-region-2011",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "low-energy-particles"
+      ],
+      "related": [
+        "termination-shock",
+        "heliopause"
+      ]
+    },
+    {
+      "id": "tilted-magnets",
+      "group": "planets",
+      "name": {
+        "de": "Schiefe Magnetfelder",
+        "en": "Tilted magnetic fields"
+      },
+      "question": "Warum zeigt ein Kompass nicht überall nach Norden?",
+      "summary": "Viele Planeten verhalten sich, als steckte ein Stabmagnet in ihnen. Bei Saturn steht er fast genau auf der Drehachse. Bei Uranus und Neptun liegt er schief und nicht einmal in der Mitte.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-fact-sheet",
+          "locator": null
+        },
+        {
+          "sourceId": "nasa-uranus-35",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "tilted-magnets.svg",
+        "alt": "Drei Planeten mit eingezeichnetem Stabmagneten. Bei Saturn liegt er auf der Drehachse, bei Uranus ist er um 59 Grad geneigt, bei Neptun um 47 Grad. Bei Uranus und Neptun sitzt er neben der Mitte."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Ein Kreisel, an den jemand schräg einen Magneten geklebt hat. Dreht sich der Kreisel, taumelt das Magnetfeld mit. Bei Uranus zieht es dadurch hinter dem Planeten einen Schweif her, der wie ein Korkenzieher verdreht ist.",
+          "sources": [
+            {
+              "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Was Voyager 2 gemessen hat",
+          "text": "Bei Uranus ist das Feld um 59 Grad gegen die Drehachse geneigt und um etwa ein Drittel des Planetenradius verschoben. Bei Neptun sind es 47 Grad und mindestens 0,55 Radien.",
+          "sources": [
+            {
+              "sourceId": "nasa-uranus-35",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Alte Daten, neue Antwort",
+          "text": "2024 wurden die Uranus-Daten von 1986 neu ausgewertet. Kurz vor dem Vorbeiflug hatte ein Schub Sonnenwind das Magnetfeld zusammengedrückt. So sieht es dort nur etwa 4 Prozent der Zeit aus. Unser Bild von Uranus war also ein Schnappschuss bei schlechtem Wetter.",
+          "sources": [
+            {
+              "sourceId": "jpl-uranus-2024",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "magnetometer"
+      ],
+      "related": [
+        "magnetic-border"
+      ]
+    },
+    {
+      "id": "volcanoes",
+      "group": "planets",
+      "name": {
+        "de": "Vulkane auf Io",
+        "en": "Volcanoes on Io"
+      },
+      "question": "Warum hat ein kalter Mond Vulkane?",
+      "summary": "Auf Fotos des Jupitermonds Io entdeckte man 1979 ausbrechende Vulkane. Ihre Wärme kommt nicht von der Sonne, sondern vom Kneten: Io wird auf seiner Bahn ständig verformt.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-fact-sheet",
+          "locator": null
+        },
+        {
+          "sourceId": "jpl-io",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "volcanoes.svg",
+        "alt": "Oben kreist Io um Jupiter und wird in dessen Nähe zusammengedrückt. Unten stößt ein Vulkan auf Io eine Wolke aus, die über 300 Kilometer hoch steigt."
+      },
+      "sections": [
+        {
+          "title": "Probier es selbst",
+          "text": "Bieg eine Büroklammer schnell hin und her und fass die Biegestelle an: Sie wird warm. Jupiter macht mit Io im Großen dasselbe.",
+          "sources": []
+        },
+        {
+          "title": "Was Voyager gesehen hat",
+          "text": "Am 8. März 1979, drei Tage nach dem Vorbeiflug, blickte Voyager 1 auf Io zurück. Das Foto zeigt Wolken, die mehr als 260 Kilometer hoch stehen. Zusammen beobachteten beide Sonden neun Ausbrüche. Manche Wolken stiegen über 300 Kilometer auf.",
+          "sources": [
+            {
+              "sourceId": "jpl-io",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Auch weit draußen",
+          "text": "Auf Neptuns Mond Triton fand Voyager 2 Ausbrüche, die Geysiren ähneln, obwohl seine Oberfläche die kälteste war, die man bis dahin kannte.",
+          "sources": [
+            {
+              "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "imaging-science"
+      ],
+      "related": [
+        "uv-glow"
+      ]
+    },
+    {
+      "id": "planet-heat",
+      "group": "planets",
+      "name": {
+        "de": "Die Wärme der Planeten",
+        "en": "Internal heat"
+      },
+      "question": "Haben Planeten eine eigene Heizung?",
+      "summary": "Jeder warme Körper gibt unsichtbares Infrarotlicht ab. Misst man es, kennt man seine Temperatur. So lässt sich vergleichen, wie viel Wärme ein Planet bekommt und wie viel er abgibt.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "planet-heat.svg",
+        "alt": "Neptun und Uranus bekommen gleich viel Sonnenlicht, auf 1 gesetzt. Neptun gibt 2,6-mal so viel Wärme ab, Uranus nach den Voyager-Daten 1,06-mal, nach einer Studie von 2025 1,15-mal so viel."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Ein Stein in der Sonne strahlt am Ende so viel Wärme ab, wie er aufnimmt. Strahlt er mehr ab, muss in ihm ein Ofen stecken.",
+          "sources": []
+        },
+        {
+          "title": "Was Voyager 2 gemessen hat",
+          "text": "Neptun gibt 2,6-mal so viel Energie ab, wie er von der Sonne aufnimmt. Er hat also eine kräftige innere Wärmequelle. Trotzdem ist er mit rund 59 Kelvin eisig, das sind etwa minus 214 Grad Celsius. Uranus gab nach diesen Daten kaum mehr ab, als er bekam.",
+          "sources": [
+            {
+              "sourceId": "pearl-1991",
+              "locator": null
+            },
+            {
+              "sourceId": "pearl-1990",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Korrektur nach fast 40 Jahren",
+          "text": "2025 zeigte eine neue Auswertung, dass auch Uranus eigene Wärme hat. Er gibt etwa 15 Prozent mehr ab, als er von der Sonne bekommt. Das alte Ergebnis beruhte auf einem einzigen Besuch.",
+          "sources": [
+            {
+              "sourceId": "nasa-uranus-2025",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "infrared-spectrometer"
+      ],
+      "related": [
+        "tilted-magnets"
+      ]
+    },
+    {
+      "id": "star-flicker",
+      "group": "planets",
+      "name": {
+        "de": "Sternenlicht hinter den Ringen",
+        "en": "Stellar occultation"
+      },
+      "question": "Wie vermisst man Ringe mit einem Stern?",
+      "summary": "Zieht ein Stern hinter den Saturnringen vorbei, flackert er. Wo viel Material liegt, wird er dunkel, in Lücken leuchtet er auf. Aus dem Flackern entsteht ein genaues Profil der Ringe.",
+      "summarySources": [
+        {
+          "sourceId": "pds-saturn",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "star-flicker.svg",
+        "alt": "Ein Stern wandert hinter den Saturnringen entlang. Darunter zeigt eine Kurve, wie hell er bei Voyager ankommt: hell in Lücken, dunkel hinter dichten Ringen."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Du fährst nachts an einem Lattenzaun entlang, dahinter brennt eine Lampe. Am Blinken erkennst du, wie breit Latten und Lücken sind, obwohl du den Zaun kaum siehst.",
+          "sources": []
+        },
+        {
+          "title": "Was Voyager 2 gemessen hat",
+          "text": "1981 verfolgte Voyager 2 den Stern Delta Scorpii durch die Ringe. So wurden Strukturen von etwa 100 Metern sichtbar. In den Daten fanden sich 13 Wellen, die Saturns Monde in den Ringen auslösen.",
+          "sources": [
+            {
+              "sourceId": "esposito-1983",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-saturn",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Hauchdünn",
+          "text": "Die Kanten der Ringe sind so scharf, dass ein Ring dort weniger als 200 Meter dick sein muss. Vielleicht sind es nur 10 Meter.",
+          "sources": [
+            {
+              "sourceId": "pds-saturn",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "photopolarimeter"
+      ],
+      "related": [
+        "uv-glow"
+      ]
+    },
+    {
+      "id": "uv-glow",
+      "group": "planets",
+      "name": {
+        "de": "Leuchten im Ultraviolett",
+        "en": "Ultraviolet glow"
+      },
+      "question": "Was sieht man, wenn man mehr sieht als das Auge?",
+      "summary": "Atome leuchten in ganz bestimmten Farben, an denen man sie erkennt wie an einem Strichcode. Viele davon liegen im Ultraviolett, das unser Auge nicht sieht.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "uv-glow.svg",
+        "alt": "Links Jupiter und Io, wie das Auge sie sieht. Rechts im Ultraviolett: Um Jupiter liegt ein leuchtender Ring, und an den Polen leuchten Polarlichter. Darunter Linien für Schwefel, Sauerstoff und Wasserstoff."
+      },
+      "sections": [
+        {
+          "title": "Der unsichtbare Ring",
+          "text": "Io speist einen Ring aus geladenem Schwefel und Sauerstoff um Jupiter. Voyager 1 sah ihn 1979 im Ultraviolett leuchten. Seine Elektronen sind rund 100.000 Kelvin heiß. An Jupiters Polen fand das Instrument starke Polarlichter.",
+          "sources": [
+            {
+              "sourceId": "broadfoot-1979",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Das Leuchten der Milchstraße",
+          "text": "Wasserstoff in der Milchstraße leuchtet im Ultraviolett. Von der Nähe der Erde aus überstrahlt die Sonne das völlig, so wie Straßenlampen die Sterne verblassen lassen. Erst die Voyager-Sonden waren weit genug weg. 2011 wurde der Nachweis veröffentlicht, mit Daten von 1993 bis 2003.",
+          "sources": [
+            {
+              "sourceId": "lallement-2011",
+              "locator": null
+            },
+            {
+              "sourceId": "bu-2011",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "ultraviolet-spectrometer"
+      ],
+      "related": [
+        "volcanoes"
+      ]
+    },
+    {
+      "id": "radio-clock",
+      "group": "planets",
+      "name": {
+        "de": "Radiouhr der Planeten",
+        "en": "Radio rotation period"
+      },
+      "question": "Wie lang ist ein Tag auf einem Planeten ohne Boden?",
+      "summary": "Gasplaneten haben keine feste Oberfläche, an der man eine Drehung ablesen könnte. Ihr Magnetfeld dreht sich aber mit dem Inneren und löst Radiosignale aus. Die kommen im Takt der Drehung.",
+      "summarySources": [
+        {
+          "sourceId": "jpl-saturn-day",
+          "locator": null
+        }
+      ],
+      "figure": {
+        "src": "radio-clock.svg",
+        "alt": "Saturn dreht sich, und bei jeder Umdrehung blitzt am Nordpol einmal ein Radiosignal auf. Voyager empfängt es. Darunter laufen die Pulse in gleichem Abstand, er beträgt 10 Stunden 39 Minuten."
+      },
+      "sections": [
+        {
+          "title": "Stell dir vor",
+          "text": "Ein Karussell im Dunkeln, das bei jeder Runde einmal hupt. Du siehst nichts, aber mit einer Stoppuhr weißt du, wie schnell es sich dreht.",
+          "sources": []
+        },
+        {
+          "title": "Was Voyager gemessen hat",
+          "text": "Ein Tag dauert auf Saturn 10 Stunden 39 Minuten, auf Uranus 17 Stunden 14 Minuten und auf Neptun 16 Stunden 7 Minuten.",
+          "sources": [
+            {
+              "sourceId": "jpl-saturn-day",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Blitze im Radio",
+          "text": "Bei Saturn empfing das Instrument außerdem kurze, kräftige Knackser. Sie stammen von Gewittern und sind im Kurzwellenbereich mindestens 10.000-mal stärker als die Radiosignale irdischer Blitze.",
+          "sources": [
+            {
+              "sourceId": "fischer-sed",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "instruments": [
+        "planetary-radio-astronomy"
+      ],
+      "related": [
+        "tilted-magnets"
+      ]
+    }
+  ],
+  "instruments": [
+    {
+      "id": "imaging-science",
+      "topic": "volcanoes",
+      "findings": [
+        {
+          "when": "1979",
+          "text": "Auf dem Jupitermond Io brechen Vulkane aus.",
+          "sources": [
+            {
+              "sourceId": "jpl-io",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ],
+          "topic": "volcanoes"
+        },
+        {
+          "when": "1989",
+          "text": "Auf Neptuns Mond Triton gibt es Ausbrüche, die Geysiren ähneln.",
+          "sources": [
+            {
+              "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ],
+          "topic": "volcanoes"
+        }
+      ]
+    },
+    {
+      "id": "infrared-spectrometer",
+      "topic": "planet-heat",
+      "findings": [
+        {
+          "when": "1989",
+          "text": "Neptun gibt 2,6-mal so viel Energie ab, wie er von der Sonne aufnimmt.",
+          "sources": [
+            {
+              "sourceId": "pearl-1991",
+              "locator": null
+            }
+          ],
+          "topic": "planet-heat"
+        },
+        {
+          "when": "2025",
+          "text": "Auch Uranus hat eigene Wärme. Die Messung von 1986 hatte das kaum gezeigt.",
+          "sources": [
+            {
+              "sourceId": "nasa-uranus-2025",
+              "locator": null
+            },
+            {
+              "sourceId": "pearl-1990",
+              "locator": null
+            }
+          ],
+          "topic": "planet-heat"
+        }
+      ]
+    },
+    {
+      "id": "photopolarimeter",
+      "topic": "star-flicker",
+      "findings": [
+        {
+          "when": "1981",
+          "text": "Saturns Ringe sind stellenweise weniger als 200 Meter dick.",
+          "sources": [
+            {
+              "sourceId": "pds-saturn",
+              "locator": null
+            }
+          ],
+          "topic": "star-flicker"
+        },
+        {
+          "when": "1981",
+          "text": "Saturns Monde lösen Wellen in den Ringen aus. 13 davon fanden sich in den Daten.",
+          "sources": [
+            {
+              "sourceId": "esposito-1983",
+              "locator": null
+            }
+          ],
+          "topic": "star-flicker"
+        }
+      ]
+    },
+    {
+      "id": "ultraviolet-spectrometer",
+      "topic": "uv-glow",
+      "findings": [
+        {
+          "when": "1979",
+          "text": "Um Jupiter liegt ein Ring aus Schwefel und Sauerstoff, der im Ultraviolett leuchtet.",
+          "sources": [
+            {
+              "sourceId": "broadfoot-1979",
+              "locator": null
+            }
+          ],
+          "topic": "uv-glow"
+        },
+        {
+          "when": "2011",
+          "text": "Zum ersten Mal wurde das Wasserstoffleuchten der Milchstraße nachgewiesen.",
+          "sources": [
+            {
+              "sourceId": "lallement-2011",
+              "locator": null
+            }
+          ],
+          "topic": "uv-glow"
+        }
+      ]
+    },
+    {
+      "id": "planetary-radio-astronomy",
+      "topic": "radio-clock",
+      "findings": [
+        {
+          "when": "1980",
+          "text": "Ein Saturntag dauert 10 Stunden 39 Minuten.",
+          "sources": [
+            {
+              "sourceId": "jpl-saturn-day",
+              "locator": null
+            }
+          ],
+          "topic": "radio-clock"
+        },
+        {
+          "when": "1980",
+          "text": "In Saturns Atmosphäre toben Gewitter, die man im Radio hört.",
+          "sources": [
+            {
+              "sourceId": "fischer-sed",
+              "locator": null
+            }
+          ],
+          "topic": "radio-clock"
+        }
+      ]
+    },
+    {
+      "id": "plasma-science",
+      "topic": "termination-shock",
+      "findings": [
+        {
+          "when": "2007",
+          "text": "Voyager 2 misst direkt, wie der Sonnenwind am Termination Shock abbremst. Dahinter ist es viel kühler als erwartet.",
+          "sources": [
+            {
+              "sourceId": "richardson-2012",
+              "locator": null
+            },
+            {
+              "sourceId": "mit-2007",
+              "locator": null
+            }
+          ],
+          "topic": "termination-shock"
+        },
+        {
+          "when": "2018",
+          "text": "Das Gas vor der Haustür der Sonne ist 30.000 bis 50.000 Kelvin heiß, mehr als gedacht.",
+          "sources": [
+            {
+              "sourceId": "richardson-2019",
+              "locator": null
+            }
+          ],
+          "topic": "heliopause"
+        }
+      ]
+    },
+    {
+      "id": "low-energy-particles",
+      "topic": "particle-wind",
+      "findings": [
+        {
+          "when": "2010",
+          "text": "Weit draußen kommt der Sonnenwind zum Stillstand.",
+          "sources": [
+            {
+              "sourceId": "jpl-wind-2010",
+              "locator": null
+            }
+          ],
+          "topic": "particle-wind"
+        },
+        {
+          "when": "2012",
+          "text": "Bei Voyager 1 verschwinden die Teilchen aus der Blase der Sonne fast ganz.",
+          "sources": [
+            {
+              "sourceId": "jpl-how-know",
+              "locator": null
+            }
+          ],
+          "topic": "heliopause"
+        },
+        {
+          "when": "2018",
+          "text": "Die Heliopause ist durchlässig. Bei Voyager 2 sickern Teilchen nach draußen.",
+          "sources": [
+            {
+              "sourceId": "jpl-v2-2019",
+              "locator": null
+            }
+          ],
+          "topic": "heliopause"
+        }
+      ]
+    },
+    {
+      "id": "cosmic-ray",
+      "topic": "cosmic-rays",
+      "findings": [
+        {
+          "when": "2012",
+          "text": "An der Heliopause steigt die kosmische Strahlung sprunghaft an.",
+          "sources": [
+            {
+              "sourceId": "stone-2013",
+              "locator": null
+            }
+          ],
+          "topic": "heliopause"
+        },
+        {
+          "when": "2019",
+          "text": "Die Heliosphäre hält mehr als 70 Prozent der kosmischen Strahlung ab.",
+          "sources": [
+            {
+              "sourceId": "jpl-v2-2019",
+              "locator": null
+            }
+          ],
+          "topic": "cosmic-rays"
+        },
+        {
+          "when": "2020",
+          "text": "Stoßwellen der Sonne beschleunigen Elektronen noch im interstellaren Raum.",
+          "sources": [
+            {
+              "sourceId": "iowa-2020",
+              "locator": null
+            }
+          ],
+          "topic": "cosmic-rays"
+        }
+      ]
+    },
+    {
+      "id": "magnetometer",
+      "topic": "magnetic-border",
+      "findings": [
+        {
+          "when": "1986",
+          "text": "Das Magnetfeld von Uranus ist um 59 Grad gekippt.",
+          "sources": [
+            {
+              "sourceId": "nasa-uranus-35",
+              "locator": null
+            }
+          ],
+          "topic": "tilted-magnets"
+        },
+        {
+          "when": "2012",
+          "text": "Hinter der Heliopause zeigt das Magnetfeld fast in dieselbe Richtung wie davor.",
+          "sources": [
+            {
+              "sourceId": "jpl-how-know",
+              "locator": null
+            }
+          ],
+          "topic": "magnetic-border"
+        },
+        {
+          "when": "2024",
+          "text": "Uranus wurde 1986 in einem seltenen Zustand besucht: Sonnenwind hatte sein Magnetfeld zusammengedrückt.",
+          "sources": [
+            {
+              "sourceId": "jpl-uranus-2024",
+              "locator": null
+            }
+          ],
+          "topic": "tilted-magnets"
+        },
+        {
+          "when": "2026",
+          "text": "Voyager 1 hat den Einfluss der Sonne noch immer nicht ganz verlassen.",
+          "sources": [
+            {
+              "sourceId": "park-2026",
+              "locator": null
+            }
+          ],
+          "topic": "magnetic-border"
+        }
+      ]
+    },
+    {
+      "id": "plasma-wave",
+      "topic": "plasma-tone",
+      "findings": [
+        {
+          "when": "2013",
+          "text": "Ein hoher Ton im Plasma beweist, dass Voyager 1 im interstellaren Raum ist.",
+          "sources": [
+            {
+              "sourceId": "nasa-ism-sounds",
+              "locator": null
+            },
+            {
+              "sourceId": "jpl-how-know",
+              "locator": null
+            }
+          ],
+          "topic": "plasma-tone"
+        },
+        {
+          "when": "2021",
+          "text": "Das Gas zwischen den Sternen summt leise und ohne Pause.",
+          "sources": [
+            {
+              "sourceId": "ocker-2021",
+              "locator": null
+            }
+          ],
+          "topic": "plasma-tone"
+        },
+        {
+          "when": "2024",
+          "text": "Seit einem Druckpuls im Jahr 2020 bleibt das Plasma um Voyager 1 etwa gleich dicht. Vielleicht hat die Sonde einen neuen Bereich erreicht.",
+          "sources": [
+            {
+              "sourceId": "kurth-2024",
+              "locator": null
+            }
+          ],
+          "topic": "plasma-tone"
+        }
+      ]
+    }
+  ]
+}

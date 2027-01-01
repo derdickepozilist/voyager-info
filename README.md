@@ -27,6 +27,12 @@ Wer weit genug in ein Teil hineinzoomt oder in der Infotafel „Genauer ansehen�
 
 Jede Baugruppe und jedes Instrument hat eine eigene Zeichnung mit Unterteilen. Bei der Schüssel, den Generatoren und dem Magnetometer-Ausleger geht es noch eine Stufe tiefer. Die Zeichnungen in `src/drawings/` entstehen mit `npm run draw` aus `scripts/draw-details.mjs` (Schüssel) und `scripts/draw-parts.mjs` (alle anderen Teile) und werden erst bei Bedarf geladen. Gestrichelte Linien zeigen angenommene Maße. Wie eine neue Stufe entsteht, steht in `src/data/README.md`.
 
+## Wissenschaft
+
+„Was Voyager entdeckt hat“ öffnet 13 Themen für Leute ohne Vorwissen, vom Termination Shock bis zur Radiouhr der Planeten. Jedes hat ein bewegtes Bild und belegte Messungen, die meisten auch einen Vergleich aus dem Alltag. Die Infotafel jedes Instruments zeigt sein wichtigstes Thema und seine Erkenntnisse nach Jahr. Themen haben eigene Adressen, zum Beispiel `#wissen/termination-shock`.
+
+Die Texte stehen in `src/data/science.json`, die Bilder entstehen mit `npm run draw` aus `scripts/draw-science.mjs`. Sie sind Schemata. Jede Bewegung lässt sich anhalten und beginnt angehalten, wenn das System weniger Bewegung wünscht.
+
 ## Voyager 1 und 2
 
 Beide Sonden sind baugleich, deshalb gibt es eine Zeichnung für beide. Der Wechsler ändert, welche Instrumente als laufend markiert sind, und hebt in der Infotafel die Werte der gewählten Sonde hervor. Weichen die Sonden ab, stehen immer die Werte beider nebeneinander.

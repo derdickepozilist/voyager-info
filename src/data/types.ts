@@ -81,6 +81,36 @@ export interface Part {
   status?: Record<Probe, Status>;
 }
 
+/** Erklärung einer Wissenschaft oder eines Begriffs, in science.json. */
+export interface Topic {
+  id: string;
+  group: string;
+  name: { de: string; en: string };
+  question: string;
+  summary: string;
+  summarySources: Citation[];
+  figure: Pick<Figure, 'src' | 'alt'>;
+  /** Abschnitte ohne Quelle enthalten nur einen Vergleich, keine Messwerte. */
+  sections: { title: string; text: string; sources: Citation[] }[];
+  /** IDs der Instrumente, die dazu gemessen haben. */
+  instruments: string[];
+  related: string[];
+}
+
+export interface Finding {
+  when: string;
+  text: string;
+  sources: Citation[];
+  topic: string;
+}
+
+export interface ScienceFile {
+  groups: { id: string; name: string }[];
+  topics: Topic[];
+  /** Je Instrument das wichtigste Thema und die Erkenntnisse nach Jahr. */
+  instruments: { id: string; topic: string; findings: Finding[] }[];
+}
+
 export interface PartsFile {
   schemaVersion: number;
   statusAsOf: string;

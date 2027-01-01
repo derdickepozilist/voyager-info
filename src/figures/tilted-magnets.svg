@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 244">
+<!-- Erzeugt von npm run draw, nicht von Hand ändern. -->
+<circle class="f-planet f-saturn" cx="56" cy="92" r="44"/>
+<path class="f-axis" d="M56 30V154"/>
+<g transform="translate(56 92)"><g><animateTransform attributeName="transform" type="scale" values="1 1;0.87 1;0.5 1;0 1;-0.5 1;-0.87 1;-1 1;-0.87 1;-0.5 1;0 1;0.5 1;0.87 1;1 1" dur="6s" begin="0s" repeatCount="indefinite"/><g transform="rotate(0) translate(0 0)"><path class="f-lead" d="M0 -62V62"/><rect class="f-mark" x="-5" y="-26" width="10" height="26"/><rect class="f-head" x="-5" width="10" height="26"/></g></g></g>
+<text class="f-title" x="56" y="178" text-anchor="middle">Saturn</text>
+<text x="56" y="196" text-anchor="middle">fast gerade</text>
+<circle class="f-planet f-uranus" cx="172" cy="92" r="44"/>
+<path class="f-axis" d="M172 30V154"/>
+<g transform="translate(172 92)"><g><animateTransform attributeName="transform" type="scale" values="1 1;0.87 1;0.5 1;0 1;-0.5 1;-0.87 1;-1 1;-0.87 1;-0.5 1;0 1;0.5 1;0.87 1;1 1" dur="6s" begin="0s" repeatCount="indefinite"/><g transform="rotate(59) translate(14.520000000000001 0)"><path class="f-lead" d="M0 -62V62"/><rect class="f-mark" x="-5" y="-26" width="10" height="26"/><rect class="f-head" x="-5" width="10" height="26"/></g></g></g>
+<text class="f-title" x="172" y="178" text-anchor="middle">Uranus</text>
+<text x="172" y="196" text-anchor="middle">59° geneigt</text>
+<circle class="f-planet f-neptune" cx="288" cy="92" r="44"/>
+<path class="f-axis" d="M288 30V154"/>
+<g transform="translate(288 92)"><g><animateTransform attributeName="transform" type="scale" values="1 1;0.87 1;0.5 1;0 1;-0.5 1;-0.87 1;-1 1;-0.87 1;-0.5 1;0 1;0.5 1;0.87 1;1 1" dur="6s" begin="0s" repeatCount="indefinite"/><g transform="rotate(47) translate(24.200000000000003 0)"><path class="f-lead" d="M0 -62V62"/><rect class="f-mark" x="-5" y="-26" width="10" height="26"/><rect class="f-head" x="-5" width="10" height="26"/></g></g></g>
+<text class="f-title" x="288" y="178" text-anchor="middle">Neptun</text>
+<text x="288" y="196" text-anchor="middle">47° geneigt</text>
+<path class="f-axis" d="M0 220H26"/>
+<text class="f-small" x="34" y="224">Drehachse, hier immer senkrecht gezeichnet</text>
+<text class="f-small" x="0" y="241">Stab: Lage des Magnetfelds im Planeten</text>
+</svg>
