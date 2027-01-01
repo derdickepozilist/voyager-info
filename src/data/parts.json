@@ -1,0 +1,3266 @@
+{
+  "schemaVersion": 1,
+  "statusAsOf": "2026-12-31",
+  "sources": {
+    "nasa-spacecraft": {
+      "title": "Voyager Spacecraft",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/spacecraft",
+      "retrieved": "2026-12-20"
+    },
+    "nasa-instruments": {
+      "title": "Voyager Instruments",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/instruments/",
+      "retrieved": "2026-12-20"
+    },
+    "nasa-status": {
+      "title": "Where Are Voyager 1 and Voyager 2 Now?",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/",
+      "retrieved": "2026-12-31"
+    },
+    "nasa-faq": {
+      "title": "Frequently Asked Questions",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/",
+      "retrieved": "2026-12-26"
+    },
+    "nasa-record-contents": {
+      "title": "Golden Record Contents",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/golden-record-contents/",
+      "retrieved": "2026-12-29"
+    },
+    "nasa-record-cover": {
+      "title": "Golden Record Cover",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/golden-record-cover/",
+      "retrieved": "2026-12-19"
+    },
+    "nasa-record-making": {
+      "title": "Making of the Golden Record",
+      "publisher": "NASA Science",
+      "year": null,
+      "url": "https://science.nasa.gov/mission/voyager/making-of-the-golden-record/",
+      "retrieved": "2026-12-12"
+    },
+    "nasa-blog-2026-04": {
+      "title": "NASA Shuts Off Instrument on Voyager 1 to Keep Spacecraft Operating",
+      "publisher": "NASA Science",
+      "year": 2026,
+      "url": "https://science.nasa.gov/blogs/voyager/2026/04/17/nasa-shuts-off-instrument-on-voyager-1-to-keep-spacecraft-operating/",
+      "retrieved": "2026-12-27"
+    },
+    "nasa-blog-2026-08": {
+      "title": "NASA Engineers Help Prolong Voyager 2's Science Mission",
+      "publisher": "NASA Science",
+      "year": 2026,
+      "url": "https://science.nasa.gov/blogs/voyager/2026/08/04/nasa-engineers-help-prolong-voyager-2s-science-mission/",
+      "retrieved": "2026-12-31"
+    },
+    "nasa-backgrounder-1980": {
+      "title": "Voyager Backgrounder, Release 80-160",
+      "publisher": "NASA",
+      "year": 1980,
+      "url": "https://ntrs.nasa.gov/api/citations/19810001583/downloads/19810001583.pdf",
+      "retrieved": "2026-11-19"
+    },
+    "nssdca-voyager-1": {
+      "title": "Voyager 1 (1977-084A)",
+      "publisher": "NASA NSSDCA",
+      "year": null,
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A",
+      "retrieved": "2026-12-18"
+    },
+    "descanso-4": {
+      "title": "Voyager Telecommunications (DESCANSO Design and Performance Summary Series, Article 4)",
+      "publisher": "NASA JPL",
+      "year": null,
+      "url": "https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf",
+      "retrieved": "2026-12-26"
+    },
+    "deepcomm-3": {
+      "title": "Deep Space Communications, Chapter 3: Voyager Telecommunications (Ludwig, Taylor)",
+      "publisher": "NASA JPL",
+      "year": null,
+      "url": "https://descanso.jpl.nasa.gov/monograph/series13/DeepCommo_Chapter3--141029.pdf",
+      "retrieved": "2026-12-26"
+    },
+    "jpl-15-6": {
+      "title": "Radioisotope Power Systems Reference Book for Mission Designers and Planners, JPL Publication 15-6 (Lee, Bairstow)",
+      "publisher": "NASA JPL",
+      "year": 2015,
+      "url": "https://ntrs.nasa.gov/api/citations/20160001769/downloads/20160001769.pdf",
+      "retrieved": "2026-11-16"
+    },
+    "miller-mag-boom": {
+      "title": "The Voyager Magnetometer Boom (Miller)",
+      "publisher": "NASA JPL",
+      "year": null,
+      "url": "https://ntrs.nasa.gov/api/citations/19790013187/downloads/19790013187.pdf",
+      "retrieved": "2026-11-16"
+    },
+    "pds-host-1": {
+      "title": "Voyager 1 Instrument Host Description (VG1HOST.CAT)",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/rss/vg1host.html",
+      "retrieved": "2027-01-01"
+    },
+    "pds-host-2": {
+      "title": "Voyager 2 Instrument Host Description (VG2HOST.CAT)",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/rss/vg2host.html",
+      "retrieved": "2027-01-01"
+    },
+    "pds-na1": {
+      "title": "Voyager 1 Narrow Angle Camera Description",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/iss/inst_cat_na1.html",
+      "retrieved": "2026-12-31"
+    },
+    "pds-wa1": {
+      "title": "Voyager 1 Wide Angle Camera Description",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/iss/inst_cat_wa1.html",
+      "retrieved": "2026-12-29"
+    },
+    "pds-na2": {
+      "title": "Voyager 2 Narrow Angle Camera Description",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/iss/inst_cat_na2.html",
+      "retrieved": "2026-12-24"
+    },
+    "pds-wa2": {
+      "title": "Voyager 2 Wide Angle Camera Description",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/iss/inst_cat_wa2.html",
+      "retrieved": "2027-01-01"
+    },
+    "pds-iris": {
+      "title": "IRIS Instrument Description",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/iris/inst_cat.html",
+      "retrieved": "2027-01-01"
+    },
+    "pds-pps": {
+      "title": "Voyager PPS INST.CAT",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/pps/inst_cat.html",
+      "retrieved": "2027-01-01"
+    },
+    "pds-uvs": {
+      "title": "Voyager UVS VG2INST.CAT",
+      "publisher": "NASA PDS Ring-Moon Systems Node",
+      "year": null,
+      "url": "https://pds-rings.seti.org/voyager/uvs/vg2inst.html",
+      "retrieved": "2027-01-01"
+    },
+    "pds-mag": {
+      "title": "Magnetic Field Experiment for Voyagers 1 and 2 (Behannon et al.)",
+      "publisher": "NASA PDS Planetary Plasma Interactions Node",
+      "year": null,
+      "url": "https://pds-ppi.igpp.ucla.edu/volume/VG_1501/DOCUMENT/MAG/MAGINST.HTM",
+      "retrieved": "2026-10-22"
+    },
+    "pds-lecp": {
+      "title": "The Low Energy Charged Particle (LECP) Experiment on the Voyager Spacecraft (LECPINST)",
+      "publisher": "NASA PDS Planetary Plasma Interactions Node",
+      "year": null,
+      "url": "https://pds-ppi.igpp.ucla.edu/volume/VG_1501/DOCUMENT/LECP/LECPINST.HTM",
+      "retrieved": "2027-01-01"
+    },
+    "pds-pls": {
+      "title": "The Plasma Experiment on the 1977 Voyager Mission (Bridge et al.)",
+      "publisher": "NASA PDS Planetary Plasma Interactions Node",
+      "year": null,
+      "url": "https://pds-ppi.igpp.ucla.edu/volume/VG_1501/DOCUMENT/PLS/PLSINST.HTM",
+      "retrieved": "2026-10-29"
+    },
+    "pds-pra": {
+      "title": "Planetary Radio Astronomy Experiment for Voyager Missions (Warwick et al., Space Science Reviews 21)",
+      "publisher": "NASA PDS Planetary Plasma Interactions Node",
+      "year": 1977,
+      "url": "https://pds-ppi.igpp.ucla.edu/volume/VG_1501/DOCUMENT/PRA/PRAINST.HTM",
+      "retrieved": "2027-01-01"
+    },
+    "pds-pws": {
+      "title": "A Plasma Wave Investigation for the Voyager Mission (Scarf, Gurnett)",
+      "publisher": "NASA PDS Planetary Plasma Interactions Node",
+      "year": null,
+      "url": "https://pds-ppi.igpp.ucla.edu/volume/VGPW_1002/DOCUMENT/PWSINST.HTM",
+      "retrieved": "2026-11-03"
+    },
+    "gsfc-crs": {
+      "title": "Cosmic Ray Subsystem Instruments",
+      "publisher": "NASA GSFC",
+      "year": null,
+      "url": "https://voyager.gsfc.nasa.gov/instruments.html",
+      "retrieved": "2026-10-29"
+    }
+  },
+  "parts": [
+    {
+      "id": "voyager",
+      "name": {
+        "de": "Voyager-Sonde",
+        "en": "Voyager spacecraft"
+      },
+      "parentId": null,
+      "kind": "spacecraft",
+      "summary": "Die beiden baugleichen Sonden starteten 1977. Sie tragen zehn Instrumente, dazu kommt die Radiowissenschaft über die Funkanlage.",
+      "summarySources": [
+        {
+          "sourceId": "pds-host-1",
+          "locator": null
+        },
+        {
+          "sourceId": "nasa-spacecraft",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "voyager.mass-launch",
+          "key": "mass-launch",
+          "label": "Startmasse mit Antriebsmodul",
+          "value": 2066,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 1"
+            }
+          ]
+        },
+        {
+          "id": "voyager.mass",
+          "key": "mass",
+          "label": "Masse der Sonde",
+          "value": 825,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 1"
+            }
+          ],
+          "note": "Missionsmodul nach dem Einschuss auf die Flugbahn, ohne Antriebsmodul. Andere Quellen nennen 815 und 721,9 kg."
+        },
+        {
+          "id": "voyager.mass.2",
+          "key": "mass",
+          "label": "Masse der Sonde",
+          "value": 815,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-faq",
+              "locator": null
+            }
+          ],
+          "note": "Laut NASA-FAQ Startgewicht einschließlich Hydrazin."
+        },
+        {
+          "id": "voyager.mass.3",
+          "key": "mass",
+          "label": "Masse der Sonde",
+          "value": 721.9,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": "Facts in Brief"
+            }
+          ],
+          "note": "Quelle ist die Seite zu Voyager 1. Sie nennt nicht, worauf sich der Wert bezieht."
+        },
+        {
+          "id": "voyager.mass-current",
+          "key": "mass-current",
+          "label": "Heutige Masse",
+          "value": 733,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "nasa-faq",
+              "locator": null
+            }
+          ],
+          "note": "Die Quelle nennt den Wert ungefähr und ohne Stichtag."
+        },
+        {
+          "id": "voyager.mass-current.2",
+          "key": "mass-current",
+          "label": "Heutige Masse",
+          "value": 735,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "nasa-faq",
+              "locator": null
+            }
+          ],
+          "note": "Die Quelle nennt den Wert ungefähr und ohne Stichtag."
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bus",
+      "name": {
+        "de": "Bus",
+        "en": "Bus"
+      },
+      "parentId": "voyager",
+      "kind": "assembly",
+      "summary": "Der zehneckige Grundkörper trägt die übrigen Teile. Seine zehn Fächer enthalten die Elektronik, Fach 1 zum Beispiel die Funksender.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-spacecraft",
+          "locator": null
+        },
+        {
+          "sourceId": "descanso-4",
+          "locator": "Abschnitt 3.1"
+        }
+      ],
+      "specs": [
+        {
+          "id": "bus.sides",
+          "key": "sides",
+          "label": "Seiten und Elektronikfächer",
+          "value": 10,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-spacecraft",
+              "locator": null
+            },
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.1"
+            }
+          ]
+        },
+        {
+          "id": "bus.height",
+          "key": "height",
+          "label": "Höhe",
+          "value": 47,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 4"
+            },
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ],
+          "note": "Das PDS nennt gerundet etwa 60 cm."
+        },
+        {
+          "id": "bus.height.2",
+          "key": "height",
+          "label": "Höhe",
+          "value": 60,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ],
+          "note": "In der Quelle als ungefährer Wert angegeben."
+        },
+        {
+          "id": "bus.width-flats",
+          "key": "width-flats",
+          "label": "Breite von Fläche zu Fläche",
+          "value": 178,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 4"
+            },
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ],
+          "note": "Das PDS nennt gerundet etwa 2 m Durchmesser."
+        },
+        {
+          "id": "bus.width-corners",
+          "key": "width-corners",
+          "label": "Breite von Längsholm zu Längsholm",
+          "value": 188,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 4"
+            }
+          ]
+        },
+        {
+          "id": "bus.thrusters",
+          "key": "thrusters",
+          "label": "Hydrazin-Triebwerke am Missionsmodul",
+          "value": 16,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 16"
+            },
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "bus.hydrazine-launch",
+          "key": "hydrazine-launch",
+          "label": "Hydrazin beim Start",
+          "value": 104,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 16"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "high-gain-antenna",
+      "name": {
+        "de": "Hochgewinnantenne (Schüssel)",
+        "en": "High-gain antenna"
+      },
+      "parentId": "voyager",
+      "kind": "assembly",
+      "summary": "Die große Parabolschüssel hält die Funkverbindung zur Erde. Sie sendet im X-Band und im S-Band und empfängt Befehle im S-Band.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-spacecraft",
+          "locator": null
+        },
+        {
+          "sourceId": "descanso-4",
+          "locator": "Abschnitt 3.4"
+        }
+      ],
+      "specs": [
+        {
+          "id": "high-gain-antenna.diameter",
+          "key": "diameter",
+          "label": "Durchmesser",
+          "value": 3.66,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.4"
+            },
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 4"
+            }
+          ],
+          "note": "NASA-Webseiten runden auf 3,7 m."
+        },
+        {
+          "id": "high-gain-antenna.material",
+          "key": "material",
+          "label": "Aufbau des Reflektors",
+          "value": "Aluminium-Wabenkern mit Deckschichten aus Graphit-Epoxid",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 4"
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.structure-mass",
+          "key": "structure-mass",
+          "label": "Masse der Antennenstruktur mit Reflektoren",
+          "value": 50.9,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "deepcomm-3",
+              "locator": "Tabelle 3-6"
+            }
+          ],
+          "note": "Gilt für die gesamte S/X-Band-Antennenstruktur, nicht für die Schüssel allein."
+        },
+        {
+          "id": "high-gain-antenna.gain-x",
+          "key": "gain-x",
+          "label": "Antennengewinn im X-Band",
+          "value": 48,
+          "unit": "dBi",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.4.1"
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.gain-s",
+          "key": "gain-s",
+          "label": "Antennengewinn im S-Band",
+          "value": 36,
+          "unit": "dBi",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.4.1"
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.beamwidth-x",
+          "key": "beamwidth-x",
+          "label": "Halbwertsbreite im X-Band",
+          "value": 0.6,
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.beamwidth-s",
+          "key": "beamwidth-s",
+          "label": "Halbwertsbreite im S-Band",
+          "value": 2.3,
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.downlink-x-coherent",
+          "key": "downlink-x-coherent",
+          "label": "X-Band-Sendefrequenz, kohärent",
+          "value": 8420.432097,
+          "unit": "MHz",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 2.2.2, Tabelle 2-1"
+            }
+          ],
+          "note": "Die Sonden nutzen die beiden Kanäle umgekehrt."
+        },
+        {
+          "id": "high-gain-antenna.downlink-x-noncoherent",
+          "key": "downlink-x-noncoherent",
+          "label": "X-Band-Sendefrequenz, nicht kohärent",
+          "value": 8415.0,
+          "unit": "MHz",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 2.2.2, Tabelle 2-1"
+            }
+          ],
+          "note": "Die Sonden nutzen die beiden Kanäle umgekehrt."
+        },
+        {
+          "id": "high-gain-antenna.downlink-x-coherent.2",
+          "key": "downlink-x-coherent",
+          "label": "X-Band-Sendefrequenz, kohärent",
+          "value": 8415.0,
+          "unit": "MHz",
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 2.2.2, Tabelle 2-1"
+            }
+          ],
+          "note": "Die Sonden nutzen die beiden Kanäle umgekehrt."
+        },
+        {
+          "id": "high-gain-antenna.downlink-x-noncoherent.2",
+          "key": "downlink-x-noncoherent",
+          "label": "X-Band-Sendefrequenz, nicht kohärent",
+          "value": 8420.432097,
+          "unit": "MHz",
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 2.2.2, Tabelle 2-1"
+            }
+          ],
+          "note": "Die Sonden nutzen die beiden Kanäle umgekehrt."
+        },
+        {
+          "id": "high-gain-antenna.tx-power-x-low",
+          "key": "tx-power-x-low",
+          "label": "X-Band-Sendeleistung, niedrige Stufe",
+          "value": 12,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.3.5, Fußnote 4"
+            }
+          ],
+          "note": "Leistung an der Antenne."
+        },
+        {
+          "id": "high-gain-antenna.tx-power-x-high",
+          "key": "tx-power-x-high",
+          "label": "X-Band-Sendeleistung, hohe Stufe",
+          "value": 18,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.3.5, Fußnote 4"
+            }
+          ],
+          "note": "Leistung an der Antenne."
+        },
+        {
+          "id": "high-gain-antenna.data-rate-cruise",
+          "key": "data-rate-cruise",
+          "label": "Datenrate im Reiseflug",
+          "value": 160,
+          "unit": "bit/s",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 7.1.3"
+            },
+            {
+              "sourceId": "nasa-spacecraft",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Eine Masse des Reflektors allein ist nicht belegt. Die 50,9 kg in der JPL-Tabelle gelten für die ganze Antennenstruktur."
+      ]
+    },
+    {
+      "id": "low-gain-antenna",
+      "name": {
+        "de": "Niedriggewinnantenne",
+        "en": "Low-gain antenna"
+      },
+      "parentId": "high-gain-antenna",
+      "kind": "component",
+      "summary": "Die kleine S-Band-Antenne strahlt viel breiter als die Schüssel. Sie sitzt auf der Rückseite der S-Band-Speisung.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-4",
+          "locator": "Abschnitte 3.4 und 3.4.2"
+        }
+      ],
+      "specs": [
+        {
+          "id": "low-gain-antenna.gain",
+          "key": "gain",
+          "label": "Antennengewinn",
+          "value": 7,
+          "unit": "dBi",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.4.2"
+            }
+          ]
+        },
+        {
+          "id": "low-gain-antenna.band",
+          "key": "band",
+          "label": "Frequenzband",
+          "value": "S-Band",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.4.2"
+            }
+          ]
+        },
+        {
+          "id": "low-gain-antenna.polarization",
+          "key": "polarization",
+          "label": "Polarisation",
+          "value": "rechtsdrehend zirkular",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.4.2"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Abmessungen und Masse sind in den geprüften Quellen nicht gefunden."
+      ]
+    },
+    {
+      "id": "golden-record",
+      "name": {
+        "de": "Golden Record",
+        "en": "Golden Record"
+      },
+      "parentId": "bus",
+      "kind": "component",
+      "summary": "Die vergoldete Schallplatte ist eine Botschaft an mögliche Finder. Sie enthält Bilder, Geräusche, Musik und Grüße und steckt in einer Aluminiumhülle mit Tonabnehmer und Nadel.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-record-contents",
+          "locator": null
+        },
+        {
+          "sourceId": "nasa-record-making",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "golden-record.diameter",
+          "key": "diameter",
+          "label": "Durchmesser",
+          "value": 30,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-record-making",
+              "locator": null
+            }
+          ],
+          "note": "Die Quelle nennt 12 Zoll (30 cm)."
+        },
+        {
+          "id": "golden-record.material",
+          "key": "material",
+          "label": "Material",
+          "value": "vergoldetes Kupfer",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-record-making",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "golden-record.cover-material",
+          "key": "cover-material",
+          "label": "Material der Hülle",
+          "value": "Aluminium",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-record-making",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-record-contents",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "golden-record.images",
+          "key": "images",
+          "label": "Bilder",
+          "value": 115,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-record-contents",
+              "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "golden-record.languages",
+          "key": "languages",
+          "label": "Sprachen der Grüße",
+          "value": 55,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-record-contents",
+              "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "golden-record.music-duration",
+          "key": "music-duration",
+          "label": "Dauer der Musikauswahl",
+          "value": 90,
+          "unit": "min",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-record-contents",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "golden-record.speed",
+          "key": "speed",
+          "label": "Abspielgeschwindigkeit",
+          "value": "16 2/3",
+          "unit": "U/min",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-record-contents",
+              "locator": null
+            }
+          ],
+          "note": "Passt zur Angabe auf der Hülle: 3,6 Sekunden je Umdrehung. Das NSSDCA nennt 1000 U/min."
+        },
+        {
+          "id": "golden-record.speed.2",
+          "key": "speed",
+          "label": "Abspielgeschwindigkeit",
+          "value": 1000,
+          "unit": "U/min",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ],
+          "note": "Weicht von den NASA-Seiten zur Platte ab und passt nicht zu 3,6 Sekunden je Umdrehung."
+        },
+        {
+          "id": "golden-record.rotation-time",
+          "key": "rotation-time",
+          "label": "Dauer einer Umdrehung laut Hülle",
+          "value": 3.6,
+          "unit": "s",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-record-cover",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "golden-record.uranium-half-life",
+          "key": "uranium-half-life",
+          "label": "Halbwertszeit des Uran-238 auf der Hülle",
+          "value": 4.468,
+          "unit": "Mrd. Jahre",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-record-making",
+              "locator": null
+            }
+          ],
+          "note": "Die NASA-Seite zur Hülle nennt 4,51 Mrd. Jahre."
+        },
+        {
+          "id": "golden-record.uranium-half-life.2",
+          "key": "uranium-half-life",
+          "label": "Halbwertszeit des Uran-238 auf der Hülle",
+          "value": 4.51,
+          "unit": "Mrd. Jahre",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-record-cover",
+              "locator": null
+            }
+          ],
+          "note": "Die NASA-Seite zur Herstellung nennt 4,468 Mrd. Jahre."
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rtg",
+      "name": {
+        "de": "Radionuklidbatterien (RTG)",
+        "en": "Radioisotope thermoelectric generators"
+      },
+      "parentId": "voyager",
+      "kind": "assembly",
+      "summary": "Drei Generatoren wandeln die Zerfallswärme von Plutonium-238 in Strom um. Sie sitzen auf einem eigenen Ausleger aus Stahl und Titan.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-spacecraft",
+          "locator": null
+        },
+        {
+          "sourceId": "jpl-15-6",
+          "locator": "Abschnitt 5.1"
+        },
+        {
+          "sourceId": "nasa-backgrounder-1980",
+          "locator": "S. 5"
+        }
+      ],
+      "specs": [
+        {
+          "id": "rtg.count",
+          "key": "count",
+          "label": "Anzahl",
+          "value": 3,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-spacecraft",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "rtg.power-launch-total",
+          "key": "power-launch-total",
+          "label": "Elektrische Leistung beim Start, gesamt",
+          "value": 475,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ],
+          "note": "Das NSSDCA nennt etwa 470 W, JPL 15-6 (Tabelle 16) 474 W."
+        },
+        {
+          "id": "rtg.power-launch-total.2",
+          "key": "power-launch-total",
+          "label": "Elektrische Leistung beim Start, gesamt",
+          "value": 474,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "jpl-15-6",
+              "locator": "Tabelle 16"
+            }
+          ]
+        },
+        {
+          "id": "rtg.power-launch-total.3",
+          "key": "power-launch-total",
+          "label": "Elektrische Leistung beim Start, gesamt",
+          "value": 470,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ],
+          "note": "In der Quelle als ungefährer Wert angegeben."
+        },
+        {
+          "id": "rtg.power-2023-total",
+          "key": "power-2023-total",
+          "label": "Elektrische Leistung 2023, gesamt",
+          "value": 225,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "nasa-spacecraft",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "rtg.power-loss",
+          "key": "power-loss",
+          "label": "Leistungsverlust pro Jahr",
+          "value": 4,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "nasa-blog-2026-04",
+              "locator": null
+            }
+          ],
+          "note": "Gilt für die ganze Sonde, nicht je Generator. Für die frühen Jahre nennt das PDS etwa 7 W."
+        },
+        {
+          "id": "rtg.mass-each",
+          "key": "mass-each",
+          "label": "Masse je Generator",
+          "value": 37.7,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "jpl-15-6",
+              "locator": "Abschnitt 5.1.3"
+            }
+          ],
+          "note": "Ältere NASA-Angaben nennen 39 kg."
+        },
+        {
+          "id": "rtg.mass-each.2",
+          "key": "mass-each",
+          "label": "Masse je Generator",
+          "value": 39,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 5"
+            },
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "rtg.length-each",
+          "key": "length-each",
+          "label": "Länge je Generator",
+          "value": 58,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "jpl-15-6",
+              "locator": "Abschnitt 5.1.3"
+            }
+          ],
+          "note": "Ältere NASA-Angaben nennen rund 51 cm. Der Grund der Abweichung ist ungeklärt."
+        },
+        {
+          "id": "rtg.length-each.2",
+          "key": "length-each",
+          "label": "Länge je Generator",
+          "value": 51,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 5"
+            }
+          ],
+          "note": "Das NSSDCA nennt 50,8 cm."
+        },
+        {
+          "id": "rtg.diameter-each",
+          "key": "diameter-each",
+          "label": "Durchmesser je Generator",
+          "value": 40.6,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 5"
+            },
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ],
+          "note": "JPL 15-6 nennt gerundet 0,40 m über die Kühlrippen."
+        },
+        {
+          "id": "rtg.thermal-power-each",
+          "key": "thermal-power-each",
+          "label": "Wärmeleistung je Generator zu Beginn",
+          "value": 2400,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "jpl-15-6",
+              "locator": "Abschnitt 5.1.4.2"
+            }
+          ]
+        },
+        {
+          "id": "rtg.fuel-spheres",
+          "key": "fuel-spheres",
+          "label": "Brennstoffkugeln je Generator",
+          "value": 24,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "jpl-15-6",
+              "locator": "Abschnitt 5.1.1"
+            }
+          ]
+        },
+        {
+          "id": "rtg.fuel",
+          "key": "fuel",
+          "label": "Brennstoff",
+          "value": "Plutoniumdioxid mit Plutonium-238",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "jpl-15-6",
+              "locator": "Abschnitt 5.1.1"
+            }
+          ]
+        },
+        {
+          "id": "rtg.unicouples",
+          "key": "unicouples",
+          "label": "Silizium-Germanium-Thermoelemente je Generator",
+          "value": 312,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "jpl-15-6",
+              "locator": "Abschnitt 5.1.2"
+            }
+          ]
+        },
+        {
+          "id": "rtg.boom-length",
+          "key": "boom-length",
+          "label": "Länge des RTG-Auslegers",
+          "value": 3.7,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-faq",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "magnetometer-boom",
+      "name": {
+        "de": "Magnetometer-Ausleger",
+        "en": "Magnetometer boom"
+      },
+      "parentId": "voyager",
+      "kind": "assembly",
+      "summary": "Der lange Gittermast entfaltete sich nach dem Start aus einem Behälter. Er hält die empfindlichen Magnetometer fern von der Sonde.",
+      "summarySources": [
+        {
+          "sourceId": "pds-host-1",
+          "locator": null
+        },
+        {
+          "sourceId": "miller-mag-boom",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "magnetometer-boom.length",
+          "key": "length",
+          "label": "Länge",
+          "value": 13,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "miller-mag-boom",
+              "locator": "S. 51"
+            },
+            {
+              "sourceId": "pds-mag",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-faq",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "magnetometer-boom.mast-diameter",
+          "key": "mast-diameter",
+          "label": "Durchmesser des Mastes",
+          "value": 9,
+          "unit": "Zoll",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "miller-mag-boom",
+              "locator": "S. 51"
+            }
+          ]
+        },
+        {
+          "id": "magnetometer-boom.stowed-length",
+          "key": "stowed-length",
+          "label": "Länge des gefalteten Maststapels",
+          "value": 12,
+          "unit": "Zoll",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "miller-mag-boom",
+              "locator": "S. 51"
+            }
+          ],
+          "note": "Ohne das 14 Zoll lange Übergangsstück."
+        },
+        {
+          "id": "magnetometer-boom.material",
+          "key": "material",
+          "label": "Material",
+          "value": "S-Glas-Epoxid mit Beschlägen aus Aluminium 6061-T6",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "miller-mag-boom",
+              "locator": "S. 52"
+            }
+          ]
+        },
+        {
+          "id": "magnetometer-boom.bays",
+          "key": "bays",
+          "label": "Segmente des Mastes",
+          "value": 91,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "miller-mag-boom",
+              "locator": "S. 55"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Die Masse des Auslegers ist in den geprüften Quellen nicht angegeben."
+      ]
+    },
+    {
+      "id": "science-boom",
+      "name": {
+        "de": "Instrumentenausleger",
+        "en": "Science boom"
+      },
+      "parentId": "voyager",
+      "kind": "assembly",
+      "summary": "Der Ausleger trägt die Plasma-, Teilchen- und Höhenstrahlungsdetektoren. An ihm sitzt auch die schwenkbare Instrumentenplattform.",
+      "summarySources": [
+        {
+          "sourceId": "pds-host-1",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "science-boom.length",
+          "key": "length",
+          "label": "Länge",
+          "value": 2.3,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 5"
+            }
+          ],
+          "note": "Das NSSDCA nennt etwa 2,5 m, die NASA-FAQ 3 m."
+        },
+        {
+          "id": "science-boom.length.2",
+          "key": "length",
+          "label": "Länge",
+          "value": 2.5,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nssdca-voyager-1",
+              "locator": null
+            }
+          ],
+          "note": "Die Quelle beschreibt, wie weit der Ausleger von der Sonde absteht."
+        },
+        {
+          "id": "science-boom.length.3",
+          "key": "length",
+          "label": "Länge",
+          "value": 3,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-faq",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "science-boom.material",
+          "key": "material",
+          "label": "Material",
+          "value": "Gitterwerk aus Graphit-Epoxid-Rohren",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 5"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "scan-platform",
+      "name": {
+        "de": "Schwenkplattform",
+        "en": "Scan platform"
+      },
+      "parentId": "science-boom",
+      "kind": "assembly",
+      "summary": "Die bewegliche Plattform richtet die Kameras, IRIS, das Photopolarimeter und das Ultraviolett-Spektrometer aus.",
+      "summarySources": [
+        {
+          "sourceId": "pds-host-1",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "scan-platform.mass",
+          "key": "mass",
+          "label": "Masse",
+          "value": 103,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 5"
+            }
+          ],
+          "note": "S. 19 derselben Quelle nennt 102,5 kg."
+        },
+        {
+          "id": "scan-platform.range-azimuth",
+          "key": "range-azimuth",
+          "label": "Schwenkbereich Azimut",
+          "value": 360,
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 19"
+            }
+          ]
+        },
+        {
+          "id": "scan-platform.range-elevation",
+          "key": "range-elevation",
+          "label": "Schwenkbereich Elevation",
+          "value": 210,
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 19"
+            }
+          ]
+        },
+        {
+          "id": "scan-platform.pointing-error",
+          "key": "pointing-error",
+          "label": "Ausrichtungsfehler je Achse",
+          "value": "±0,1",
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            }
+          ],
+          "note": "Nennwert (2 Sigma). Laut Quelle traten zumindest bei Jupiter und Saturn größere Fehler auf."
+        },
+        {
+          "id": "scan-platform.slew-rate-max",
+          "key": "slew-rate-max",
+          "label": "Höchste Schwenkrate",
+          "value": 1,
+          "unit": "°/s",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ],
+          "note": "Bei Voyager 2 klemmte der Azimutantrieb kurz nach dem Saturn-Vorbeiflug. Danach wurde diese Rate nicht mehr genutzt."
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "radio-astronomy-antennas",
+      "name": {
+        "de": "Stabantennen",
+        "en": "Radio astronomy and plasma wave antennas"
+      },
+      "parentId": "voyager",
+      "kind": "component",
+      "summary": "Zwei lange Stäbe bilden ein V. Planetare Radioastronomie und Plasmawellen-Instrument nutzen sie gemeinsam.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        },
+        {
+          "sourceId": "pds-pws",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "radio-astronomy-antennas.count",
+          "key": "count",
+          "label": "Anzahl",
+          "value": 2,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-pws",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-faq",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "radio-astronomy-antennas.length",
+          "key": "length",
+          "label": "Länge je Antenne",
+          "value": 10,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-pws",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-pra",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 5"
+            }
+          ]
+        },
+        {
+          "id": "radio-astronomy-antennas.material",
+          "key": "material",
+          "label": "Material",
+          "value": "Beryllium-Kupfer-Rohr",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 5"
+            }
+          ]
+        },
+        {
+          "id": "radio-astronomy-antennas.effective-length",
+          "key": "effective-length",
+          "label": "Wirksame Länge des V für Plasmawellen",
+          "value": 7,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "pds-pws",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "imaging-science",
+      "name": {
+        "de": "Kamerasystem (ISS)",
+        "en": "Imaging Science Subsystem"
+      },
+      "parentId": "scan-platform",
+      "kind": "instrument",
+      "summary": "Zwei fernsehartige Kameras, eine mit Weitwinkel und eine mit Teleobjektiv, nahmen die Bilder der Planeten und Monde auf.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "imaging-science.na-focal-length",
+          "key": "na-focal-length",
+          "label": "Brennweite der Telekamera",
+          "value": 1500,
+          "unit": "mm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-na1",
+              "locator": null
+            }
+          ],
+          "note": "Nennwert. Der Text der PDS-Seite zu Voyager 2 nennt 150 mm, ihr Tabellenwert 1,503490 spricht für einen Tippfehler."
+        },
+        {
+          "id": "imaging-science.na-f-number",
+          "key": "na-f-number",
+          "label": "Blendenzahl der Telekamera",
+          "value": 8.5,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-na1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-na2",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "imaging-science.na-field-of-view",
+          "key": "na-field-of-view",
+          "label": "Bildfeld der Telekamera",
+          "value": "0,424 × 0,424",
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "pds-na1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-na2",
+              "locator": null
+            }
+          ],
+          "note": "Die Quelle nennt keine Einheit. Grad ist aus der Größenordnung abgeleitet."
+        },
+        {
+          "id": "imaging-science.wa-focal-length",
+          "key": "wa-focal-length",
+          "label": "Brennweite der Weitwinkelkamera",
+          "value": 200,
+          "unit": "mm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-wa1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-wa2",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "imaging-science.wa-f-number",
+          "key": "wa-f-number",
+          "label": "Blendenzahl der Weitwinkelkamera",
+          "value": 3.5,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "pds-wa1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-wa2",
+              "locator": null
+            }
+          ],
+          "note": "Die NASA-Instrumentenseite nennt f/3."
+        },
+        {
+          "id": "imaging-science.wa-f-number.2",
+          "key": "wa-f-number",
+          "label": "Blendenzahl der Weitwinkelkamera",
+          "value": 3,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "imaging-science.wa-field-of-view",
+          "key": "wa-field-of-view",
+          "label": "Bildfeld der Weitwinkelkamera",
+          "value": "3,169 × 3,169",
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "pds-wa1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-wa2",
+              "locator": null
+            }
+          ],
+          "note": "Die Quelle nennt keine Einheit. Grad ist aus der Größenordnung abgeleitet."
+        },
+        {
+          "id": "imaging-science.image-size",
+          "key": "image-size",
+          "label": "Bildgröße",
+          "value": "800 × 800",
+          "unit": "Pixel",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-na1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-wa1",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "imaging-science.filters",
+          "key": "filters",
+          "label": "Filter je Kamera",
+          "value": 8,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "off",
+          "since": "1990-02-14",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "off",
+          "since": "1989-12-05",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ],
+          "note": "Die Kameras gingen am 10. Oktober und am 5. Dezember 1989 aus. Die Quelle ordnet die Daten hier nicht eindeutig zu."
+        }
+      }
+    },
+    {
+      "id": "infrared-spectrometer",
+      "name": {
+        "de": "Infrarot-Spektrometer (IRIS)",
+        "en": "Infrared Interferometer Spectrometer and Radiometer"
+      },
+      "parentId": "scan-platform",
+      "kind": "instrument",
+      "summary": "IRIS misst Wärmestrahlung und reflektiertes Sonnenlicht. Daraus lassen sich Temperaturen und bestimmte Stoffe bestimmen.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "infrared-spectrometer.telescope-diameter",
+          "key": "telescope-diameter",
+          "label": "Teleskopdurchmesser",
+          "value": 50,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-iris",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "infrared-spectrometer.field-of-view",
+          "key": "field-of-view",
+          "label": "Bildfeld",
+          "value": 0.25,
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-iris",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "infrared-spectrometer.range-interferometer",
+          "key": "range-interferometer",
+          "label": "Spektralbereich des Interferometers",
+          "value": {
+            "min": 4,
+            "max": 55
+          },
+          "unit": "µm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "pds-iris",
+              "locator": null
+            }
+          ],
+          "note": "Umgerechnet in der Quelle aus 180 bis 2500 cm⁻¹. Die NASA-Instrumentenseite nennt 2,5 bis 50 µm."
+        },
+        {
+          "id": "infrared-spectrometer.range-interferometer.2",
+          "key": "range-interferometer",
+          "label": "Spektralbereich des Interferometers",
+          "value": {
+            "min": 2.5,
+            "max": 50
+          },
+          "unit": "µm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "infrared-spectrometer.range-radiometer",
+          "key": "range-radiometer",
+          "label": "Spektralbereich des Radiometers",
+          "value": {
+            "min": 0.33,
+            "max": 2
+          },
+          "unit": "µm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-iris",
+              "locator": null
+            }
+          ],
+          "note": "Die NASA-Instrumentenseite rundet auf 0,3 bis 2,0 µm."
+        },
+        {
+          "id": "infrared-spectrometer.operating-temperature",
+          "key": "operating-temperature",
+          "label": "Betriebstemperatur",
+          "value": 200,
+          "unit": "K",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-iris",
+              "locator": null
+            }
+          ],
+          "note": "Auf ±0,5 K geregelt."
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "off",
+          "since": "1998-06-03",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "off",
+          "since": "2007-02-01",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "photopolarimeter",
+      "name": {
+        "de": "Photopolarimeter (PPS)",
+        "en": "Photopolarimeter Subsystem"
+      },
+      "parentId": "scan-platform",
+      "kind": "instrument",
+      "summary": "Das Gerät misst Helligkeit und Polarisation von gestreutem Sonnenlicht. Das verrät Eigenschaften von Teilchen in Atmosphären und Ringen.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "photopolarimeter.telescope-diameter",
+          "key": "telescope-diameter",
+          "label": "Teleskopdurchmesser",
+          "value": 6,
+          "unit": "Zoll",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "pds-pps",
+              "locator": null
+            }
+          ],
+          "note": "Etwa 15 cm. Die NASA-Instrumentenseite nennt 0,2 m."
+        },
+        {
+          "id": "photopolarimeter.telescope-diameter.2",
+          "key": "telescope-diameter",
+          "label": "Teleskopdurchmesser",
+          "value": 0.2,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "photopolarimeter.wavelengths",
+          "key": "wavelengths",
+          "label": "Wellenlängenbereich, acht Filter",
+          "value": {
+            "min": 235,
+            "max": 750
+          },
+          "unit": "nm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-pps",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "photopolarimeter.mass",
+          "key": "mass",
+          "label": "Masse",
+          "value": 2.55,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-pps",
+              "locator": null
+            }
+          ],
+          "note": "Darin 0,78 kg Abschirmung."
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "off",
+          "since": "1980-01-29",
+          "reason": "degraded",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "off",
+          "since": "1991-04-03",
+          "reason": "degraded",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ultraviolet-spectrometer",
+      "name": {
+        "de": "Ultraviolett-Spektrometer (UVS)",
+        "en": "Ultraviolet Spectrometer"
+      },
+      "parentId": "scan-platform",
+      "kind": "instrument",
+      "summary": "Das Spektrometer zerlegt ultraviolettes Licht und weist damit bestimmte Atome und Ionen nach.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "ultraviolet-spectrometer.range",
+          "key": "range",
+          "label": "Wellenlängenbereich",
+          "value": {
+            "min": 53.5,
+            "max": 170.2
+          },
+          "unit": "nm",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-uvs",
+              "locator": null
+            }
+          ],
+          "note": "Die NASA-Instrumentenseite nennt für beide Sonden gerundet 40 bis 180 nm."
+        },
+        {
+          "id": "ultraviolet-spectrometer.range.2",
+          "key": "range",
+          "label": "Wellenlängenbereich",
+          "value": {
+            "min": 51.3,
+            "max": 168.0
+          },
+          "unit": "nm",
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-uvs",
+              "locator": null
+            }
+          ],
+          "note": "Die NASA-Instrumentenseite nennt für beide Sonden gerundet 40 bis 180 nm."
+        },
+        {
+          "id": "ultraviolet-spectrometer.field-of-view",
+          "key": "field-of-view",
+          "label": "Hauptbildfeld",
+          "value": "0,10 × 0,87",
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-uvs",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "ultraviolet-spectrometer.channels",
+          "key": "channels",
+          "label": "Kanäle",
+          "value": 128,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-uvs",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "ultraviolet-spectrometer.mass",
+          "key": "mass",
+          "label": "Masse",
+          "value": 4.52,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "pds-uvs",
+              "locator": null
+            }
+          ],
+          "note": "Die Quelle nennt keine Einheit. Kilogramm ist abgeleitet."
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "off",
+          "since": "2016-04-19",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "off",
+          "since": "1998-11-12",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cosmic-ray",
+      "name": {
+        "de": "Höhenstrahlungsdetektor (CRS)",
+        "en": "Cosmic Ray Subsystem"
+      },
+      "parentId": "science-boom",
+      "kind": "instrument",
+      "summary": "Der Detektor misst sehr energiereiche Teilchen, von Elektronen bis zu Eisenkernen.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "cosmic-ray.range-electrons",
+          "key": "range-electrons",
+          "label": "Energiebereich Elektronen",
+          "value": {
+            "min": 3,
+            "max": 110
+          },
+          "unit": "MeV",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "cosmic-ray.range-nuclei",
+          "key": "range-nuclei",
+          "label": "Energiebereich Atomkerne",
+          "value": {
+            "min": 1,
+            "max": 500
+          },
+          "unit": "MeV/Nukleon",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "cosmic-ray.telescopes",
+          "key": "telescopes",
+          "label": "Teleskope",
+          "value": "2 HET, 4 LET, 1 TET",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "gsfc-crs",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "off",
+          "since": "2025-02-25",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "on",
+          "since": null,
+          "reason": null,
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-blog-2026-08",
+              "locator": null
+            }
+          ],
+          "note": "Die NASA-Instrumentenseite kündigte eine Abschaltung für 2026 an. Im August 2026 meldete die NASA weiter drei laufende Instrumente."
+        }
+      }
+    },
+    {
+      "id": "low-energy-particles",
+      "name": {
+        "de": "Detektor für niederenergetische Teilchen (LECP)",
+        "en": "Low-Energy Charged Particles"
+      },
+      "parentId": "science-boom",
+      "kind": "instrument",
+      "summary": "Das Instrument misst geladene Teilchen oberhalb des Bereichs des Plasma-Instruments. Eine drehbare Plattform schaut in acht Richtungen.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        },
+        {
+          "sourceId": "pds-lecp",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "low-energy-particles.range-electrons",
+          "key": "range-electrons",
+          "label": "Energiebereich Elektronen",
+          "value": "etwa 10 keV bis über 11 MeV",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "pds-lecp",
+              "locator": "Abstract"
+            }
+          ]
+        },
+        {
+          "id": "low-energy-particles.range-ions",
+          "key": "range-ions",
+          "label": "Energiebereich Protonen und schwerere Ionen",
+          "value": "etwa 15 keV bis mindestens 150 MeV",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "pds-lecp",
+              "locator": "Abstract"
+            }
+          ]
+        },
+        {
+          "id": "low-energy-particles.sectors",
+          "key": "sectors",
+          "label": "Winkelsektoren je Umdrehung",
+          "value": 8,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-lecp",
+              "locator": "Abstract"
+            }
+          ]
+        },
+        {
+          "id": "low-energy-particles.motor-power",
+          "key": "motor-power",
+          "label": "Leistung des Drehmotors",
+          "value": 0.5,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-blog-2026-04",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "off",
+          "since": "2026-04-17",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            },
+            {
+              "sourceId": "nasa-blog-2026-04",
+              "locator": null
+            }
+          ],
+          "note": "Der kleine Drehmotor bleibt eingeschaltet."
+        },
+        "voyager-2": {
+          "state": "off",
+          "since": "2025-03-24",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "plasma-science",
+      "name": {
+        "de": "Plasma-Instrument (PLS)",
+        "en": "Plasma Science"
+      },
+      "parentId": "science-boom",
+      "kind": "instrument",
+      "summary": "Das Instrument misst langsame Ionen und Elektronen. Daraus ergeben sich Geschwindigkeit, Dichte und Temperatur des Plasmas.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "plasma-science.range",
+          "key": "range",
+          "label": "Energiebereich Protonen und Elektronen",
+          "value": {
+            "min": 10,
+            "max": 5950
+          },
+          "unit": "eV",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-pls",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "plasma-science.detectors",
+          "key": "detectors",
+          "label": "Detektoren",
+          "value": 2,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-pls",
+              "locator": null
+            }
+          ],
+          "note": "Einer zeigt zur Erde und besteht aus drei Faraday-Bechern, der andere steht im rechten Winkel dazu."
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "off",
+          "since": "2007-02-01",
+          "reason": "degraded",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "off",
+          "since": "2024-09-26",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "magnetometer",
+      "name": {
+        "de": "Magnetometer (MAG)",
+        "en": "Magnetometer"
+      },
+      "parentId": "magnetometer-boom",
+      "kind": "instrument",
+      "summary": "Vier Sensoren messen Magnetfelder der Sonne und der Planeten. Zwei sind für schwache und zwei für starke Felder gebaut.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        },
+        {
+          "sourceId": "pds-mag",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "magnetometer.sensors",
+          "key": "sensors",
+          "label": "Dreiachsige Sensoren",
+          "value": 4,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-mag",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "magnetometer.range-low-field",
+          "key": "range-low-field",
+          "label": "Messbereich schwache Felder",
+          "value": "±0,5",
+          "unit": "G",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-mag",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "magnetometer.range-high-field",
+          "key": "range-high-field",
+          "label": "Messbereich starke Felder",
+          "value": "±20",
+          "unit": "G",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-mag",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "magnetometer.mass",
+          "key": "mass",
+          "label": "Masse mit Elektronik",
+          "value": 5.6,
+          "unit": "kg",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-mag",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "magnetometer.power",
+          "key": "power",
+          "label": "Leistungsbedarf",
+          "value": 2.2,
+          "unit": "W",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-mag",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "magnetometer.inner-sensor-position",
+          "key": "inner-sensor-position",
+          "label": "Abstand des inneren Sensors vom Auslegerfuß",
+          "value": 7,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "miller-mag-boom",
+              "locator": "S. 51"
+            }
+          ],
+          "note": "Passt grob zu 0,57 der Strecke bis zum äußeren Sensor laut PDS-Instrumentenbeschreibung. Die PDS-Sondenbeschreibung nennt dagegen etwa 3 m Abstand vom äußeren Sensor."
+        },
+        {
+          "id": "magnetometer.inner-sensor-position.2",
+          "key": "inner-sensor-position",
+          "label": "Abstand des inneren Sensors vom äußeren Sensor",
+          "value": 3,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ],
+          "note": "Widerspricht den beiden anderen Angaben, nach denen es rund 6 m sind."
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "on",
+          "since": null,
+          "reason": null,
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "on",
+          "since": null,
+          "reason": null,
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "plasma-wave",
+      "name": {
+        "de": "Plasmawellen-Instrument (PWS)",
+        "en": "Plasma Wave Subsystem"
+      },
+      "parentId": "radio-astronomy-antennas",
+      "kind": "instrument",
+      "summary": "Das Instrument erfasst elektrische Schwingungen im Plasma um die Sonde.",
+      "summarySources": [
+        {
+          "sourceId": "pds-pws",
+          "locator": null
+        },
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "plasma-wave.range",
+          "key": "range",
+          "label": "Frequenzbereich",
+          "value": "10 Hz bis 56 kHz",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-pws",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "plasma-wave.channels",
+          "key": "channels",
+          "label": "Kanäle des Spektrumanalysators",
+          "value": 16,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-pws",
+              "locator": null
+            }
+          ]
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "on",
+          "since": null,
+          "reason": null,
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "on",
+          "since": null,
+          "reason": null,
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "planetary-radio-astronomy",
+      "name": {
+        "de": "Planetare Radioastronomie (PRA)",
+        "en": "Planetary Radio Astronomy"
+      },
+      "parentId": "radio-astronomy-antennas",
+      "kind": "instrument",
+      "summary": "Der Empfänger lauschte den Radiosignalen der Planeten über die gemeinsamen Stabantennen.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-instruments",
+          "locator": null
+        },
+        {
+          "sourceId": "pds-pra",
+          "locator": null
+        }
+      ],
+      "specs": [
+        {
+          "id": "planetary-radio-astronomy.range",
+          "key": "range",
+          "label": "Frequenzbereich",
+          "value": "20,4 bis 1300 kHz und 2,3 bis 40,5 MHz",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "nasa-instruments",
+              "locator": null
+            }
+          ],
+          "note": "Die Instrumentenbeschreibung im PDS nennt 1,2 kHz bis 40,5 MHz."
+        },
+        {
+          "id": "planetary-radio-astronomy.range.2",
+          "key": "range",
+          "label": "Frequenzbereich",
+          "value": "1,2 kHz bis 40,5 MHz",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "conflicting",
+          "sources": [
+            {
+              "sourceId": "pds-pra",
+              "locator": "Abstract"
+            }
+          ]
+        }
+      ],
+      "gaps": [],
+      "status": {
+        "voyager-1": {
+          "state": "off",
+          "since": "2008-01-15",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        },
+        "voyager-2": {
+          "state": "off",
+          "since": "2008-02-21",
+          "reason": "power",
+          "sources": [
+            {
+              "sourceId": "nasa-status",
+              "locator": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
