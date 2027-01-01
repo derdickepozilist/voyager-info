@@ -14,15 +14,18 @@ const BUS = { apothem: 1.78 / 2, height: 0.47 }; // [Q]
 const DISH = {
   radius: 3.66 / 2, // [Q]
   supportRadius: 1.78 / 2, // [Q] Stützring, 178 cm
-  depth: 0.68, // [A] entspricht einem f/D von etwa 0,34
+  depth: 0.6736, // [Q] DESCANSO 8, Abb. 3-14
   vertexZ: 0.86, // [A] Abstand des Scheitels von der Busunterseite
-  focus: 1.24, // [A]
+  focus: 1.2351, // [Q] DESCANSO 8, Abb. 3-14, dort sitzt die S-Band-Speisung
+  sub: { radius: 0.3205, apex: 1.1303, rise: 0.1225 }, // [Q] DESCANSO 8, Abb. 3-14
+  horn: { top: 0.505, radius: 0.0623 }, // [Q] DESCANSO 8, Abb. 3-14 und S. 144
+  lga: { z: 1.598, radius: 0.076, feed: 0.0343, depth: 0.0432 }, // [Q] DESCANSO 8, S. 149
 };
 const RTG = { radius: 0.406 / 2, length: 0.51, count: 3 }; // [Q]
 const SCIENCE_BOOM = 2.3; // [Q]
 const MAG = { length: 13, innerSensor: 7, canisterRadius: 0.228 / 2, canisterLength: 0.66 }; // [Q]
 const WHIP = 10; // [Q] zwei Antennen im rechten Winkel
-const RECORD_RADIUS = 0.3048 / 2; // [A] Schallplatte mit 12 Zoll
+const RECORD_RADIUS = 0.3048 / 2; // [Q] 12 Zoll, NASA „Making of the Golden Record“
 
 // Richtungen der Ausleger: dass RTG und Instrumente sich gegenüberliegen und die
 // Antennen einen rechten Winkel bilden, ist belegt [Q]. Die genauen Winkel sind [A].
@@ -348,23 +351,29 @@ function highGainAntenna() {
   const w = 0.55 + AZ;
   out += poly([onDish(1.02, w - 0.05), onDish(1.2, w - 0.045), onDish(1.2, w + 0.045), onDish(1.02, w + 0.05)], '#39454b');
   // X-Band-Horn in der Mitte [Q]
-  out += tube(V, add(V, Z, 0.34), 0.1, 0.14, '#cfd3cf', { cap: '#39454b' });
-  // Dreibein, Subreflektor und S-Band-Horn [Q], Maße [A]
-  const top = DISH.vertexZ + DISH.focus;
+  out += tube(V, add(V, Z, DISH.horn.top - 0.29), 0.026, 0.026, '#cfd3cf');
+  out += tube(add(V, Z, DISH.horn.top - 0.29), add(V, Z, DISH.horn.top), 0.026, DISH.horn.radius, '#cfd3cf', { cap: '#39454b' });
+  // Streben ab dem halben Radius, 1,9 cm dick [Q], die Zahl drei ist vereinfacht [A]
+  const { sub } = DISH;
+  const edge = DISH.vertexZ + sub.apex + sub.rise;
   const legs = [90, 210, 330].map((a) => (a * Math.PI) / 180 + AZ);
-  const leg = (a) => [onDish(0.8, a), [0.2 * Math.cos(a), 0.2 * Math.sin(a), top]];
-  out += struts([leg(legs[0])], 0.035, '#efede4');
-  out += tube(C(top - 0.16), C(top - 0.02), 0.1, 0.27, '#e9e6db');
-  out += tube(C(top - 0.02), C(top + 0.03), 0.27, 0.27, '#f2efe6');
-  out += struts([leg(legs[1]), leg(legs[2])], 0.035, '#efede4');
+  const leg = (a) => [onDish(DISH.radius / 2, a), [sub.radius * Math.cos(a), sub.radius * Math.sin(a), edge]];
+  out += struts([leg(legs[0])], 0.019, '#efede4');
+  // Subreflektor, zur Schüssel hin gewölbt, als Kegelstumpf vereinfacht
+  out += tube(C(DISH.vertexZ + sub.apex), C(edge), 0.09, sub.radius, '#e9e6db', { cap: '#f2efe6' });
+  out += struts([leg(legs[1]), leg(legs[2])], 0.019, '#efede4');
   return out;
 }
 
 function lowGainAntenna() {
-  const z = DISH.vertexZ + DISH.focus + 0.03;
+  const { z, radius, feed, depth } = DISH.lga;
+  const at = (h) => C(DISH.vertexZ + h);
+  // Mast zwischen S-Band-Speisung und Antenne [A]
   return (
-    tube(C(z), C(z + 0.2), 0.1, 0.1, '#c2c8c5') +
-    tube(C(z + 0.2), C(z + 0.34), 0.07, 0.13, '#dedbd0', { cap: '#39454b' })
+    tube(at(DISH.sub.apex + DISH.sub.rise), at(DISH.focus + depth), feed, feed, '#c2c8c5') +
+    tube(at(DISH.focus + depth), at(z - depth), 0.022, 0.022, '#c2c8c5') +
+    tube(at(z - depth), at(z), feed, feed, '#8f9896') +
+    tube(at(z), at(z + 0.0127), radius, radius, '#dedbd0')
   );
 }
 

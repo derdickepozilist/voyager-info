@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import drawing from '../src/assets/voyager.svg?raw';
-import { data, hasDrawing, homeOf, partById, pathTo, ROOT_ID, specRows } from '../src/data';
+import { childrenOf, data, hasDrawing, homeOf, partById, pathTo, ROOT_ID, specRows } from '../src/data';
 import { PROBES, type Part, type Spec } from '../src/data/types';
 import { around, fit, scaleBar, shouldEnter, shouldLeave, zoomAt } from '../src/viewport';
 
@@ -80,6 +80,15 @@ describe('Zeichnung und Daten', () => {
     expect(pathTo('hga-subreflector-dipole-layer').map((p) => p.id)).toEqual([ROOT_ID, 'high-gain-antenna', 'hga-subreflector', 'hga-subreflector-dipole-layer']);
     expect(homeOf('hga-subreflector-dipole-layer')).toBe('hga-subreflector');
     expect(hasDrawing('hga-subreflector-dipole-layer')).toBe(false);
+  });
+
+  it('arbeitet jede Baugruppe und jedes Instrument mit eigener Zeichnung und Unterteilen aus', () => {
+    // Funkanlage und Bordcomputer sind in der Zeichnung des Busses schon Einzelteile.
+    const flat = ['bus-telecom', 'bus-computers'];
+    for (const part of data.parts.filter((p) => ['assembly', 'instrument'].includes(p.kind) && !flat.includes(p.id))) {
+      expect(hasDrawing(part.id), part.id).toBe(true);
+      expect(childrenOf(part.id).length, part.id).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it('findet jede erklärende Zeichnung', () => {
