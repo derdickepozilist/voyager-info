@@ -5,24 +5,7 @@
 //
 // [Q] = belegtes Maß, Quelle steht am Teil in src/data/parts.json
 // [A] = Annahme, in der Zeichnung gestrichelt (Klasse "assumed")
-import { mkdirSync, writeFileSync } from 'node:fs';
-
-const INK = '#26323a';
-const n = (v) => String(+v.toFixed(2));
-const pts = (list) => list.map(([x, y]) => `${n(x)} ${n(y)}`).join('L');
-const poly = (list, fill, cls = 'ink') => `<path class="${cls}" d="M${pts(list)}Z" fill="${fill}" stroke="${INK}" stroke-linejoin="round"/>`;
-const rect = (x, y, w, h, fill, cls) => poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], fill, cls);
-const group = (id, body) => `<g data-part-id="${id}" class="part">${body}</g>`;
-
-function write(name, [x, y, w, h], groups) {
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[x, y, w, h].map(n).join(' ')}">\n` +
-    `<!-- Erzeugt von scripts/draw-details.mjs, nicht von Hand ändern. -->\n${groups.join('\n')}\n</svg>\n`;
-  const dir = new URL('../src/drawings/', import.meta.url);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(new URL(`${name}.svg`, dir), svg);
-  console.log(`${name}.svg: ${(svg.length / 1024).toFixed(0)} KiB`);
-}
+import { INK, n, poly, pts, rect, group, write } from './svg.mjs';
 
 // ---------- Schüssel im Schnitt ----------
 // Nullpunkt im Scheitel, 1 Einheit = 1 mm, nach oben geht es zur Erde.

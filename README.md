@@ -17,7 +17,7 @@ npm run dev
 
 Jedes Teil aus `src/data/parts.json` ist eine Gruppe mit derselben ID. Die Instrumente tragen zusätzlich einen Punkt, der zeigt, ob sie in Betrieb sind.
 
-Belegt sind die Maße von Bus, Schüssel, Generatoren, Instrumentenausleger, Magnetometerausleger und Radioantennen ([NASA-Pressemappe von 1980](https://ntrs.nasa.gov/api/citations/19810001583/downloads/19810001583.pdf)). Angenommen sind vor allem die Tiefe der Schüssel, die Maße von Dreibein und Hörnern, die genauen Winkel der Ausleger und die Form der einzelnen Instrumente.
+Belegt sind die Maße von Bus, Schüssel, Generatoren, Instrumentenausleger, Magnetometerausleger und Radioantennen ([NASA-Pressemappe von 1980](https://ntrs.nasa.gov/api/citations/19810001583/downloads/19810001583.pdf)). Die Maße von Schüssel, Subreflektor und X-Band-Horn stammen aus [DESCANSO 8, Kapitel 3](https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_03.pdf). Angenommen sind vor allem die Zahl der Streben, die genauen Winkel der Ausleger und die Form der einzelnen Instrumente.
 
 Im Dark Mode des Systems steht die Sonde vor einem Sternenhimmel aus `src/stars.ts`. Die Sterne sind zufällig verteilt und zeigen keine echten Sternbilder.
 
@@ -25,7 +25,7 @@ Im Dark Mode des Systems steht die Sonde vor einem Sternenhimmel aus `src/stars.
 
 Wer weit genug in ein Teil hineinzoomt oder in der Infotafel „Genauer ansehen“ wählt, kommt zu dessen eigener Zeichnung. Zurück geht es durch Herauszoomen oder über den Pfad oben links. Die Adresse zeigt immer das aktuelle Teil, zum Beispiel `#hga-subreflector`.
 
-Bisher gibt es diese Stufen für die Schüssel, ihren Hauptreflektor und ihren Subreflektor. Die Zeichnungen in `src/drawings/` entstehen mit `npm run draw` aus `scripts/draw-details.mjs` und werden erst bei Bedarf geladen. Gestrichelte Linien zeigen angenommene Maße. Wie eine neue Stufe entsteht, steht in `src/data/README.md`.
+Jede Baugruppe und jedes Instrument hat eine eigene Zeichnung mit Unterteilen. Bei der Schüssel, den Generatoren und dem Magnetometer-Ausleger geht es noch eine Stufe tiefer. Die Zeichnungen in `src/drawings/` entstehen mit `npm run draw` aus `scripts/draw-details.mjs` (Schüssel) und `scripts/draw-parts.mjs` (alle anderen Teile) und werden erst bei Bedarf geladen. Gestrichelte Linien zeigen angenommene Maße. Wie eine neue Stufe entsteht, steht in `src/data/README.md`.
 
 ## Voyager 1 und 2
 

@@ -51,7 +51,7 @@ export interface Gap {
 /** Eigene, feinere Zeichnung eines Teils in src/drawings. */
 export interface Drawing {
   src: string;
-  view: 'front' | 'side' | 'section' | 'cutaway';
+  view: 'front' | 'side' | 'section' | 'cutaway' | 'schematic';
   /** SVG-Einheiten je Meter, null bei nicht maßstäblichen Zeichnungen. */
   unitsPerMeter: number | null;
   note: string;
