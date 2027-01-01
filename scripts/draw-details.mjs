@@ -28,15 +28,21 @@ function write(name, [x, y, w, h], groups) {
 // Nullpunkt im Scheitel, 1 Einheit = 1 mm, nach oben geht es zur Erde.
 function dish() {
   const R = 1830; // [Q]
-  const F = 1235.1; // [Q] Brennweite der passenden Parabel
+  const F = 1235.1; // [Q] Brennpunkt der passenden Parabel, dort sitzt die S-Band-Speisung
+  const DEPTH = 673.6; // [Q]
   const RING = 890; // [Q]
   const HALF = R / 2; // [Q] Ansatz der Streben beim halben Radius
   const STRUT = 19; // [Q]
   const THICK = 45; // [A]
-  const SUB = { r: 252, apex: 1130, rise: 45, thick: 26 }; // [A]
-  const HORN = { top: 560, bottom: -113 }; // [A]
+  const SUB = { r: 320.5, apex: 1130.3, rise: 122.5 }; // [Q]
+  const SUB_THICK = 13; // [A] die Quelle nennt am Rand 0,517 ohne Einheit
+  const HORN_TOP = 505; // [Q] Phasenzentrum, es liegt ungefähr in der Hornöffnung [A]
+  // Abschnitte des Horns von der Öffnung nach unten: Länge, Durchmesser oben und unten [Q]
+  const HORN = [[290, 124.6, 52.1], [91.2, 52.1, 52.1], [91.3, 41.6, 41.6], [12.1, 30.9, 30.9], [25.4, 27.4, 27.4], [162.9, 27.4, 27.4]];
+  const LGA = { z: 1598, r: 76 }; // [Q]
+  const CAVITY = { w: 68.6, d: 43.2 }; // [Q]
   const TRUSS = { foot: 820, height: 390 }; // [A]
-  const z = (r) => (r * r) / (4 * F);
+  const z = (r) => DEPTH * (r / R) ** 2;
   const curve = (from, to, offset, steps = 60) =>
     Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps).map((r) => [r, -z(r) + offset]);
 
@@ -58,21 +64,33 @@ function dish() {
       bar([s * RING, -z(RING) + THICK], [s * 420, TRUSS.height], 28, 'ink assumed') +
       rect(s * RING - 35, -z(RING) + THICK - 5, 70, 40, '#8f9896')) +
     rect(-TRUSS.foot - 30, TRUSS.height, 2 * TRUSS.foot + 60, 26, '#8f9896', 'ink assumed');
-  const struts = mirror((s) => bar([s * HALF, -z(HALF)], [s * 70, -F - 20], STRUT));
+  // Nach dem Foto in Abb. 3-21 enden die Streben am Rand des Subreflektors.
+  const struts = mirror((s) => bar([s * HALF, -z(HALF)], [s * (SUB.r + 12), -SUB.apex - SUB.rise], STRUT));
 
-  // Horn: Die Durchmesser sind belegt, die Längen nicht.
-  const horn =
-    poly([[-26, -HORN.bottom], [-26, -HORN.top + 210], [-62.3, -HORN.top], [62.3, -HORN.top], [26, -HORN.top + 210], [26, -HORN.bottom]], '#d3b56a', 'ink assumed');
+  let top = -HORN_TOP;
+  const horn = HORN.map(([l, a, b]) => {
+    const part = poly([[-a / 2, top], [a / 2, top], [b / 2, top + l], [-b / 2, top + l]], '#d3b56a');
+    top += l;
+    return part;
+  }).join('');
 
-  const cap = (o) => Array.from({ length: 25 }, (_, i) => -1 + i / 12).map((t) => [t * SUB.r, -SUB.apex - SUB.rise * t * t + o]);
-  const sub = poly([...cap(0), ...cap(-SUB.thick).reverse()], '#e0bd4f', 'ink assumed');
+  // Gewölbte Mitte, nach außen kegelförmig auslaufend wie in Abb. 3-20.
+  const bulge = (t) => SUB.rise * (Math.sqrt(0.16 + t * t) - 0.4) / (Math.sqrt(1.16) - 0.4);
+  const cap = (o) => Array.from({ length: 41 }, (_, i) => -1 + i / 20).map((t) => [t * SUB.r, -SUB.apex - bulge(t) + o]);
+  const sub =
+    `<path d="M${pts([...cap(0), ...cap(-SUB_THICK).reverse()])}Z" fill="#e0bd4f"/>` +
+    `<path class="ink" d="M${pts(cap(0))}" fill="none" stroke="${INK}"/>` +
+    `<path class="ink assumed" d="M${pts(cap(-SUB_THICK))}" fill="none" stroke="${INK}"/>` +
+    // Unsichtbarer breiter Rand, damit die dünne Schale leicht zu treffen ist.
+    `<path class="hit" d="M${pts(cap(-SUB_THICK / 2))}" fill="none" stroke="transparent" stroke-width="60"/>`;
 
-  // Grundplatte und Hohlraum öffnen sich zum Hauptreflektor.
-  const feed = rect(-34.3, -F - 43.2, 68.6, 43.2, '#8f9896') + rect(-76.2, -F - 49.2, 152.4, 6, '#cfd3cf') + rect(-26, -F - 14, 52, 6, '#d3b56a');
-  const y = -F - 49.2;
-  const lga = rect(-40, y - 150, 80, 150, '#c2c8c5', 'ink assumed') + poly([[-40, y - 150], [-75, y - 290], [75, y - 290], [40, y - 150]], '#dedbd0', 'ink assumed');
+  // Beide Antennen sind gleich gebaut. Nur der Niedriggewinnantenne gehört die runde Platte.
+  const radiator = (y, s) => rect(-CAVITY.w / 2, Math.min(y, y + s * CAVITY.d), CAVITY.w, CAVITY.d, '#8f9896') + rect(-26, y - 3, 52, 6, '#d3b56a');
+  const feed = radiator(-F, -1);
+  const post = rect(-22, -LGA.z + CAVITY.d, 44, LGA.z - F - 2 * CAVITY.d, '#c2c8c5', 'ink assumed');
+  const lga = post + radiator(-LGA.z, 1) + rect(-LGA.r, -LGA.z, 2 * LGA.r, 12.7, '#dedbd0');
 
-  write('high-gain-antenna', [-2000, -1700, 4000, 2230], [
+  write('high-gain-antenna', [-2000, -1680, 4000, 2160], [
     group('hga-support-truss', truss),
     group('hga-x-band-feed', horn),
     group('hga-main-reflector', shell + face),

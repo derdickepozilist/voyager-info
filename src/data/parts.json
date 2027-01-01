@@ -224,7 +224,7 @@
       "publisher": "JPL DESCANSO",
       "year": null,
       "url": "https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_03.pdf",
-      "retrieved": "2026-10-13"
+      "retrieved": "2027-01-01"
     },
     "nasa-presskit-1977": {
       "title": "Voyager Press Kit, Release 77-136",
@@ -1165,27 +1165,25 @@
               "sourceId": "descanso-8-ch3",
               "locator": "S. 141, Abb. 3-14"
             }
-          ],
-          "note": "Aus der Beschriftung der Abbildung gelesen."
+          ]
         },
         {
           "id": "hga-main-reflector.depth",
           "key": "depth",
           "label": "Tiefe der Schale",
-          "value": 0.68,
-          "unit": "m",
+          "value": 67.36,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
           ],
-          "certainty": "approximate",
+          "certainty": "documented",
           "sources": [
             {
               "sourceId": "descanso-8-ch3",
-              "locator": "S. 138–141"
+              "locator": "S. 141, Abb. 3-14"
             }
-          ],
-          "note": "Berechnet aus Durchmesser und Brennweite der passenden Parabel."
+          ]
         }
       ],
       "gaps": [
@@ -1373,6 +1371,61 @@
       },
       "specs": [
         {
+          "id": "hga-subreflector.diameter",
+          "key": "diameter",
+          "label": "Durchmesser",
+          "value": 64.1,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 141, Abb. 3-14"
+            }
+          ],
+          "note": "Die Abbildung nennt den Radius von 32,05 cm."
+        },
+        {
+          "id": "hga-subreflector.height",
+          "key": "height",
+          "label": "Abstand vom Scheitel des Hauptreflektors",
+          "value": 113.03,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 141, Abb. 3-14"
+            }
+          ]
+        },
+        {
+          "id": "hga-subreflector.depth",
+          "key": "depth",
+          "label": "Tiefe der Wölbung",
+          "value": 12.25,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 141, Abb. 3-14"
+            }
+          ]
+        },
+        {
           "id": "hga-subreflector.edge-angle",
           "key": "edge-angle",
           "label": "Halber Öffnungswinkel, vom X-Band-Horn aus",
@@ -1448,18 +1501,7 @@
           ]
         }
       ],
-      "gaps": [
-        {
-          "question": "Welchen Durchmesser hat der Subreflektor?",
-          "status": "source-located",
-          "checkedSources": [
-            "descanso-8-ch3",
-            "nasa-presskit-1977"
-          ],
-          "checkedAt": "2027-01-01",
-          "leadSourceId": "stonier-1977"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "hga-subreflector-dipole-layer",
@@ -1517,7 +1559,7 @@
           "id": "hga-subreflector-dipole-layer.position",
           "key": "position",
           "label": "Lage",
-          "value": "Nur auf dem gewölbten Mittelteil, Mylar nach außen",
+          "value": "Je eine Folie vorn und hinten, nur auf dem gewölbten Mittelteil, Mylar nach außen",
           "unit": null,
           "appliesTo": [
             "voyager-1",
@@ -1529,8 +1571,7 @@
               "sourceId": "descanso-8-ch3",
               "locator": "S. 152, Abb. 3-20"
             }
-          ],
-          "note": "Aus der Beschriftung der Abbildung gelesen."
+          ]
         }
       ],
       "gaps": [
@@ -1581,27 +1622,26 @@
               "sourceId": "descanso-8-ch3",
               "locator": "S. 152, Abb. 3-20"
             }
-          ],
-          "note": "Aus der Beschriftung der Abbildung gelesen."
+          ]
         },
         {
           "id": "hga-subreflector-skins.plies",
           "key": "plies",
-          "label": "Gewebelagen",
+          "label": "Gewebelagen der vorderen Haut",
           "value": 3,
           "unit": null,
           "appliesTo": [
             "voyager-1",
             "voyager-2"
           ],
-          "certainty": "approximate",
+          "certainty": "documented",
           "sources": [
             {
               "sourceId": "descanso-8-ch3",
               "locator": "S. 152, Abb. 3-20"
             }
           ],
-          "note": "Die Textfassung lässt offen, ob die Angabe für jede Haut einzeln gilt."
+          "note": "Die Abbildung zeigt sie an der vorderen Haut. Für die hintere nennt sie keine Zahl."
         }
       ],
       "gaps": [
@@ -1666,8 +1706,7 @@
               "sourceId": "descanso-8-ch3",
               "locator": "S. 152, Abb. 3-20"
             }
-          ],
-          "note": "Aus der Beschriftung der Abbildung gelesen."
+          ]
         },
         {
           "id": "hga-subreflector-core.cell-size",
@@ -1685,8 +1724,7 @@
               "sourceId": "descanso-8-ch3",
               "locator": "S. 152, Abb. 3-20"
             }
-          ],
-          "note": "Aus der Beschriftung der Abbildung gelesen."
+          ]
         },
         {
           "id": "hga-subreflector-core.venting",
@@ -1704,13 +1742,12 @@
               "sourceId": "descanso-8-ch3",
               "locator": "S. 152, Abb. 3-20"
             }
-          ],
-          "note": "Aus der Beschriftung der Abbildung gelesen."
+          ]
         }
       ],
       "gaps": [
         {
-          "question": "Wie dick ist der Kern?",
+          "question": "Wie dick ist der Kern? Abb. 3-20 nennt am Rand 0,517, aber keine Einheit.",
           "status": "source-located",
           "checkedSources": [
             "descanso-8-ch3"
@@ -1741,6 +1778,24 @@
       ],
       "specs": [
         {
+          "id": "hga-x-band-feed.length",
+          "key": "length",
+          "label": "Länge mit Polarisator und Anschlüssen",
+          "value": 67.28,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 144, Abb. 3-15"
+            }
+          ]
+        },
+        {
           "id": "hga-x-band-feed.aperture",
           "key": "aperture",
           "label": "Durchmesser der Hornöffnung",
@@ -1755,6 +1810,24 @@
             {
               "sourceId": "descanso-8-ch3",
               "locator": "S. 144"
+            }
+          ]
+        },
+        {
+          "id": "hga-x-band-feed.flare-length",
+          "key": "flare-length",
+          "label": "Länge des Horntrichters",
+          "value": 29.0,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 144, Abb. 3-15"
             }
           ]
         },
@@ -1793,18 +1866,27 @@
               "locator": "S. 143"
             }
           ]
+        },
+        {
+          "id": "hga-x-band-feed.phase-center",
+          "key": "phase-center",
+          "label": "Phasenzentrum über dem Scheitel des Hauptreflektors",
+          "value": 50.5,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 141, Abb. 3-14"
+            }
+          ]
         }
       ],
-      "gaps": [
-        {
-          "question": "Welche Länge hat die Speisung insgesamt? Die Abbildung nennt mehrere Längen, deren Zuordnung noch zu prüfen ist.",
-          "status": "open",
-          "checkedSources": [
-            "descanso-8-ch3"
-          ],
-          "checkedAt": "2027-01-01"
-        }
-      ]
+      "gaps": []
     },
     {
       "id": "hga-s-band-feed",
@@ -1836,7 +1918,7 @@
           "sources": [
             {
               "sourceId": "descanso-8-ch3",
-              "locator": "S. 146–147, Abb. 3-17"
+              "locator": "S. 146–149, Abb. 3-17"
             }
           ]
         },
@@ -1854,28 +1936,9 @@
           "sources": [
             {
               "sourceId": "descanso-8-ch3",
-              "locator": "S. 146–147, Abb. 3-17"
+              "locator": "S. 146–149, Abb. 3-17"
             }
           ]
-        },
-        {
-          "id": "hga-s-band-feed.ground-plane",
-          "key": "ground-plane",
-          "label": "Durchmesser der Grundplatte",
-          "value": 15.2,
-          "unit": "cm",
-          "appliesTo": [
-            "voyager-1",
-            "voyager-2"
-          ],
-          "certainty": "documented",
-          "sources": [
-            {
-              "sourceId": "descanso-8-ch3",
-              "locator": "Abb. 3-17"
-            }
-          ],
-          "note": "6 Zoll in der Quelle. Aus der Beschriftung der Abbildung gelesen."
         },
         {
           "id": "hga-s-band-feed.cavity",
@@ -1891,10 +1954,10 @@
           "sources": [
             {
               "sourceId": "descanso-8-ch3",
-              "locator": "Abb. 3-17"
+              "locator": "S. 149, Abb. 3-17"
             }
           ],
-          "note": "2,70 Zoll in der Quelle. Aus der Beschriftung der Abbildung gelesen."
+          "note": "2,70 Zoll in der Quelle."
         },
         {
           "id": "hga-s-band-feed.cavity-depth",
@@ -1910,10 +1973,29 @@
           "sources": [
             {
               "sourceId": "descanso-8-ch3",
-              "locator": "Abb. 3-17"
+              "locator": "S. 149, Abb. 3-17"
             }
           ],
-          "note": "1,70 Zoll in der Quelle. Aus der Beschriftung der Abbildung gelesen."
+          "note": "1,70 Zoll in der Quelle."
+        },
+        {
+          "id": "hga-s-band-feed.height",
+          "key": "height",
+          "label": "Abstand vom Scheitel des Hauptreflektors",
+          "value": 1.2351,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 141, Abb. 3-14"
+            }
+          ],
+          "note": "Brennweite der passenden Parabel. Die Speisung sitzt in deren Brennpunkt."
         }
       ],
       "gaps": []
@@ -1992,7 +2074,7 @@
       ],
       "gaps": [
         {
-          "question": "Wie viele Streben sind es? Die Zeichnung der ganzen Sonde nimmt drei an.",
+          "question": "Wie viele Streben sind es genau? Das Foto in Abb. 3-21 zeigt Paare an mehreren Haltepunkten, der Text nennt keine Zahl. Die Zeichnung der ganzen Sonde zeigt vereinfacht drei.",
           "status": "open",
           "checkedSources": [
             "descanso-8-ch3",
@@ -2118,10 +2200,48 @@
               "locator": "Abschnitt 3.4.2"
             }
           ]
+        },
+        {
+          "id": "low-gain-antenna.diameter",
+          "key": "diameter",
+          "label": "Durchmesser der Grundplatte",
+          "value": 15.2,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 149, Abb. 3-17"
+            }
+          ],
+          "note": "6 Zoll in der Quelle. Der S-Band-Speisung fehlt diese Platte, sonst ist sie gleich gebaut."
+        },
+        {
+          "id": "low-gain-antenna.height",
+          "key": "height",
+          "label": "Abstand vom Hauptreflektor",
+          "value": 159.8,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 149"
+            }
+          ],
+          "note": "Gewählter Abstand des Prototyps."
         }
       ],
       "gaps": [
-        "Abmessungen und Masse sind in den geprüften Quellen nicht gefunden."
+        "Die Masse ist in den geprüften Quellen nicht gefunden."
       ]
     },
     {
