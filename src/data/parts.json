@@ -1124,7 +1124,7 @@
         "src": "hga-main-reflector.svg",
         "view": "cutaway",
         "unitsPerMeter": null,
-        "note": "Schichten stufenweise freigelegt. Dicken und Zellgröße sind nicht belegt."
+        "note": "Schichten stufenweise freigelegt. Dicken, Zellgröße und die Form des Sonnensensors sind nicht belegt."
       },
       "specs": [
         {
@@ -1328,12 +1328,15 @@
       },
       "parentId": "hga-main-reflector",
       "kind": "feature",
-      "summary": "Durch diese Öffnung in der Schale ragt der Sonnensensor.",
+      "summary": "Durch diese Öffnung in der Schale blickt der Sonnensensor zur Sonne. Mit seiner Hilfe hält die Sonde ihre Ausrichtung.",
       "summarySources": [
         {
           "sourceId": "nasa-presskit-1977",
-          "locator": "S. 18"
+          "locator": "S. 18 und 34"
         }
+      ],
+      "related": [
+        "sun-sensor"
       ],
       "specs": [],
       "gaps": [
@@ -2126,6 +2129,199 @@
           "checkedSources": [
             "descanso-8-ch3",
             "nasa-presskit-1977"
+          ],
+          "checkedAt": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "sun-sensor",
+      "name": {
+        "de": "Sonnensensor",
+        "en": "Sun sensor"
+      },
+      "parentId": "high-gain-antenna",
+      "kind": "component",
+      "summary": "Der Sonnensensor misst, in welcher Richtung die Sonne steht. Weicht die Sonde von ihrer Sollrichtung ab, meldet er das der Lageregelung, und kleine Triebwerke drehen sie zurück. So bleibt die Schüssel auf die Erde gerichtet.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-presskit-1977",
+          "locator": "S. 34"
+        },
+        {
+          "sourceId": "pds-host-1",
+          "locator": null
+        },
+        {
+          "sourceId": "pds-host-2",
+          "locator": null
+        }
+      ],
+      "related": [
+        "hga-reflector-sun-sensor-cutout"
+      ],
+      "specs": [
+        {
+          "id": "sun-sensor.type",
+          "key": "type",
+          "label": "Bauart",
+          "value": "Optisches Potentiometer mit Cadmiumsulfid-Detektor",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ],
+          "note": "Ein lichtempfindliches Bauteil, das die Richtung des Sonnenlichts in ein elektrisches Signal umsetzt."
+        },
+        {
+          "id": "sun-sensor.axes",
+          "key": "axes",
+          "label": "Geregelte Achsen",
+          "value": "Nicken und Gieren",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 34"
+            }
+          ],
+          "note": "Das legt fest, wohin die Schüssel zeigt. Die Drehung um die eigene Achse regelt ein zweiter Sensor, der den Stern Canopus verfolgt."
+        },
+        {
+          "id": "sun-sensor.bias",
+          "key": "bias",
+          "label": "Einstellbarer Versatz",
+          "value": "±20° je Achse",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 34"
+            }
+          ],
+          "note": "Sonne und Erde stehen von der Sonde aus nicht genau in derselben Richtung. Mit dem Versatz zielt die Schüssel auf die Erde, obwohl der Sensor die Sonne anpeilt."
+        },
+        {
+          "id": "sun-sensor.error",
+          "key": "error",
+          "label": "Messfehler",
+          "value": "weniger als 0,01°",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "id": "sun-sensor.limit-cycle",
+          "key": "limit-cycle",
+          "label": "Pendeln um die Sollrichtung",
+          "value": "±0,05°",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-host-1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-host-2",
+              "locator": null
+            }
+          ],
+          "note": "Die Triebwerke greifen erst ein, wenn die Abweichung zu groß wird. Dazwischen pendelt die Sonde leicht."
+        },
+        {
+          "id": "sun-sensor.redundancy",
+          "key": "redundancy",
+          "label": "Ausführung",
+          "value": "mehrfach vorhanden, falls einer ausfällt",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 32–34"
+            }
+          ]
+        },
+        {
+          "id": "sun-sensor.temperature",
+          "key": "temperature",
+          "label": "Temperaturregelung",
+          "value": "Kleine Lamellen und Radioisotop-Heizelemente",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 37–38"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie groß ist der Sensor, und wie ist er innen aufgebaut?",
+          "status": "open",
+          "checkedSources": [
+            "nasa-presskit-1977",
+            "pds-host-1",
+            "pds-host-2"
+          ],
+          "checkedAt": "2027-01-01"
+        },
+        {
+          "question": "Wie viele Sonnensensoren sind es genau, und blicken alle durch denselben Ausschnitt?",
+          "status": "open",
+          "checkedSources": [
+            "nasa-presskit-1977",
+            "pds-host-1",
+            "pds-host-2"
           ],
           "checkedAt": "2027-01-01"
         }

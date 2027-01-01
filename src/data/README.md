@@ -15,6 +15,7 @@
 
 - `kind`: `spacecraft`, `assembly`, `component`, `instrument`, `layer` oder `feature`. Das ist nur eine Beschriftung, die Tiefe des Baums ist frei.
 - `drawing`: eigene, feinere Zeichnung des Teils in `src/drawings/`. `unitsPerMeter` ist `null`, wenn sie nicht maßstäblich ist. `note` steht neben der Zeichnung.
+- `related`: IDs verwandter Teile an anderen Ästen, in der Infotafel unter „Siehe auch“.
 - Offene Frage in `gaps`: `question`, `checkedSources` (wo gesucht wurde) und `checkedAt`. `status` ist `open` oder `source-located`. Im zweiten Fall nennt `leadSourceId` eine bekannte, aber nicht zugängliche Quelle.
 
 **Neue Stufe anlegen:** Teile mit `parentId` eintragen, eine Zeichnung mit `<g data-part-id="…" class="part">` je Teil in `src/drawings/` ablegen und beim übergeordneten Teil `drawing` setzen. Am Programm ändert sich nichts.

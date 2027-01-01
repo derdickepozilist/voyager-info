@@ -139,6 +139,8 @@ export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (
 
   const children = childrenOf(part.id);
   if (children.length) nodes.push(el('h3', '', 'Teile davon'), el('ul', 'children', ...children.map((c) => el('li', '', partLink(c)))));
+  const related = (part.related ?? []).flatMap((id) => partById(id) ?? []);
+  if (related.length) nodes.push(el('h3', '', 'Siehe auch'), el('ul', 'children', ...related.map((p) => el('li', '', partLink(p)))));
   if (part.gaps.length) nodes.push(el('h3', '', 'Nicht belegt'), ...part.gaps.map(gapNode));
   if (!hasDrawing(part.id)) nodes.push(el('p', 'note deeper', 'Eine genauere Zeichnung dieses Teils gibt es noch nicht.'));
 

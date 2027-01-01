@@ -59,7 +59,10 @@ describe('Zeichnung und Daten', () => {
   it('kennt jedes gezeichnete Teil und jede Datei', () => {
     for (const [id, svg] of drawings) {
       expect(drawn(svg).length, id).toBeGreaterThan(0);
-      for (const p of drawn(svg)) expect(pathTo(p).map((x) => x.id), p).toContain(id);
+      // Gezeichnet sind eigene Teile oder solche, auf die eines davon verweist.
+      const own = drawn(svg).filter((p) => pathTo(p).some((x) => x.id === id));
+      const linked = own.flatMap((p) => partById(p)!.related ?? []);
+      for (const p of drawn(svg)) expect([...own, ...linked], p).toContain(p);
     }
     expect(Object.keys(files)).toHaveLength(drawings.size - 1);
     const ids = drawn(drawing);
@@ -77,6 +80,10 @@ describe('Zeichnung und Daten', () => {
     expect(pathTo('hga-subreflector-dipole-layer').map((p) => p.id)).toEqual([ROOT_ID, 'high-gain-antenna', 'hga-subreflector', 'hga-subreflector-dipole-layer']);
     expect(homeOf('hga-subreflector-dipole-layer')).toBe('hga-subreflector');
     expect(hasDrawing('hga-subreflector-dipole-layer')).toBe(false);
+  });
+
+  it('verweist nur auf vorhandene Teile', () => {
+    for (const part of data.parts) for (const id of part.related ?? []) expect(partById(id), id).toBeDefined();
   });
 
   it('nennt bei jeder offenen Frage, wo gesucht wurde', () => {

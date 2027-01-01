@@ -84,6 +84,10 @@ function dish() {
     // Unsichtbarer breiter Rand, damit die dünne Schale leicht zu treffen ist.
     `<path class="hit" d="M${pts(cap(-SUB_THICK / 2))}" fill="none" stroke="transparent" stroke-width="60"/>`;
 
+  // Der Sensor ragt durch die Schale [Q], Ort und Größe sind [A].
+  const SUN = { r: 1100, w: 90, above: 70, below: 110 };
+  const sun = rect(SUN.r - SUN.w / 2, -z(SUN.r) - SUN.above, SUN.w, SUN.above + SUN.below, '#b8a06a', 'ink assumed');
+
   // Beide Antennen sind gleich gebaut. Nur der Niedriggewinnantenne gehört die runde Platte.
   const radiator = (y, s) => rect(-CAVITY.w / 2, Math.min(y, y + s * CAVITY.d), CAVITY.w, CAVITY.d, '#8f9896') + rect(-26, y - 3, 52, 6, '#d3b56a');
   const feed = radiator(-F, -1);
@@ -94,6 +98,7 @@ function dish() {
     group('hga-support-truss', truss),
     group('hga-x-band-feed', horn),
     group('hga-main-reflector', shell + face),
+    group('sun-sensor', sun),
     group('hga-feed-struts', struts),
     group('hga-subreflector', sub),
     group('hga-s-band-feed', feed),
@@ -136,12 +141,20 @@ function mainReflector() {
   // Der Ausschnitt geht durch alle Schichten und zeigt deshalb ins Dunkle.
   const hole = [[70, 130], [210, 130], [210, 290], [70, 290]].map(([u, v]) => iso(u, v, 130));
   const inner = [iso(70, 290, 130), iso(210, 290, 130), iso(210, 290, 60), iso(70, 290, 60)];
+  // Sonnensensor: dass er durch den Ausschnitt ragt, ist belegt [Q], die Form ist [A].
+  const s = { u0: 105, u1: 175, v0: 170, v1: 240, top: 185, foot: 128 };
+  const sensor =
+    poly([iso(s.u0, s.v0, s.top), iso(s.u1, s.v0, s.top), iso(s.u1, s.v0, s.foot), iso(s.u0, s.v0, s.foot)], '#a08850', 'ink assumed') +
+    poly([iso(s.u1, s.v0, s.top), iso(s.u1, s.v1, s.top), iso(s.u1, s.v1, s.foot), iso(s.u1, s.v0, s.foot)], '#86703e', 'ink assumed') +
+    poly([iso(s.u0, s.v0, s.top), iso(s.u1, s.v0, s.top), iso(s.u1, s.v1, s.top), iso(s.u0, s.v1, s.top)], '#c9b27a', 'ink assumed') +
+    poly([iso(128, 182, s.top), iso(152, 182, s.top), iso(152, 228, s.top), iso(128, 228, s.top)], '#1c262c');
   write('hga-main-reflector', [-60, -400, 1120, 660], [
     group('hga-reflector-skins', slab(0, 840, 12, 12, ...skin)),
     group('hga-reflector-core', core(0, 600, 320, 118, 106, 44, ['#dfe4e4', '#8d989c'])),
     group('hga-reflector-skins', slab(0, 320, 130, 12, ...skin)),
     group('hga-reflector-sun-sensor-cutout', `<clipPath id="cutout"><path d="M${pts(hole)}Z"/></clipPath>` + poly(hole, '#10171c', 'ink assumed') +
       `<g clip-path="url(#cutout)">${poly(inner, '#9aa5a8')}</g>` + poly(hole, 'transparent', 'ink assumed')),
+    group('sun-sensor', sensor),
   ]);
 }
 

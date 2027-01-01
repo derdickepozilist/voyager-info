@@ -67,6 +67,8 @@ export interface Part {
   specs: Spec[];
   gaps: (string | Gap)[];
   drawing?: Drawing;
+  /** IDs verwandter Teile an anderen Ästen des Baums. */
+  related?: string[];
   status?: Record<Probe, Status>;
 }
 
