@@ -1,0 +1,90 @@
+:root {
+  --ground: #c3cbc8;
+  --sheet: #eef0ec;
+  --ink: #26323a;
+  --muted: #55636a;
+  --rule: #c9cfca;
+  --mark: #c2410c;
+  --link: #1d4f73;
+  --hover: #ffffff;
+  --veil: rgb(195 203 200 / 0.88);
+  color-scheme: light dark;
+  color: var(--ink);
+  background: var(--ground);
+  font: 16px/1.5 'Avenir Next', Avenir, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: flex; overflow: hidden; }
+main { position: relative; flex: 1; min-width: 0; min-height: 0; }
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+
+#sky { display: none; position: absolute; inset: 0; }
+#sky svg { display: block; width: 100%; height: 100%; }
+#stage { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+#stage.dragging, #stage.dragging .part { cursor: grabbing; }
+#stage svg { display: block; width: 100%; height: 100%; }
+.hairline, .ink { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.ink { stroke-width: 0.8px; }
+.part { cursor: pointer; outline: none; }
+.part:hover { filter: brightness(1.07); }
+.part:focus-visible, .part.selected { filter: drop-shadow(0 0 1px var(--mark)) drop-shadow(0 0 1px var(--mark)) drop-shadow(0 0 2px var(--mark)); }
+
+header { position: absolute; top: 16px; left: 16px; padding: 8px 12px; border-radius: 4px; background: var(--veil); pointer-events: none; }
+h1 { font-size: 28px; line-height: 1.2; font-weight: 600; }
+#hint { max-width: 30ch; margin-top: 4px; }
+
+#controls { position: absolute; left: 28px; bottom: 24px; display: flex; align-items: flex-end; gap: 6px; }
+button { font: inherit; color: inherit; background: var(--sheet); border: 1px solid var(--ink); border-radius: 4px; min-width: 40px; height: 40px; padding: 0 12px; cursor: pointer; }
+button:hover { background: var(--hover); }
+:is(button, a, h2):focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+#scale { width: 140px; margin-right: 12px; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
+#scale span { display: block; }
+#scale i { display: block; height: 7px; border: solid var(--ink); border-width: 0 1.5px 1.5px; }
+
+#panel { position: relative; width: 400px; flex: none; overflow-y: auto; background: var(--sheet); padding: 28px 28px 36px; }
+#close { position: absolute; top: 20px; right: 20px; border-color: transparent; background: none; font-size: 24px; line-height: 1; padding: 0; }
+h2 { font-size: 24px; line-height: 1.25; font-weight: 600; padding-right: 44px; text-wrap: balance; outline: none; }
+.english { color: var(--muted); }
+.summary, .empty { margin-top: 16px; }
+dl { margin-top: 20px; }
+.spec { padding: 10px 0; border-top: 1px solid var(--rule); }
+dt { font-size: 14px; color: var(--muted); }
+dd { font-size: 19px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+dd.text { font-size: 16px; }
+dd.note { font-size: 14px; color: var(--muted); margin-top: 2px; }
+a { color: var(--link); }
+.refs { white-space: nowrap; }
+.refs a { font-size: 12px; margin-left: 6px; padding: 2px 3px; vertical-align: 0.35em; text-decoration: none; }
+.refs a:hover { text-decoration: underline; }
+h3 { font-size: 16px; font-weight: 600; margin-top: 16px; }
+.sources { padding-left: 20px; font-size: 14px; }
+.sources li { margin-top: 8px; }
+.sources span { display: block; color: var(--muted); }
+
+@media (max-width: 760px) {
+  body { flex-direction: column; }
+  #panel { width: auto; height: 52dvh; padding: 20px 20px 28px; }
+  #close { top: 12px; right: 12px; }
+  header { top: 8px; left: 8px; }
+  #controls { left: 20px; bottom: 16px; }
+  #scale { width: 100px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #06080d;
+    --sheet: #151b22;
+    --ink: #e4e8e6;
+    --muted: #a0abb0;
+    --rule: #303a43;
+    --mark: #ff9a5c;
+    --link: #93c5ea;
+    --hover: #26303a;
+    --veil: rgb(6 8 13 / 0.75);
+  }
+  #sky { display: block; }
+  /* Dunkle Haarlinien wären vor dem Weltraum unsichtbar. */
+  .hairline { stroke: #cdb987; }
+  button { border-color: #66737b; }
+}
