@@ -29,6 +29,8 @@ export function formatStatus({ state, since, reason }: Status): string {
   return `Abgeschaltet${since ? ` seit ${formatDate(since)}` : ''}${why}`;
 }
 
+const figures = import.meta.glob<string>('./figures/*.svg', { query: '?raw', import: 'default', eager: true });
+
 const BASIS = { measured: 'gemessen', specified: 'gefordert' } as const;
 
 export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (id: string) => void, enter?: () => void): void {
@@ -119,6 +121,15 @@ export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (
     b.type = 'button';
     b.addEventListener('click', enter);
     nodes.push(b);
+  }
+
+  if (part.figure) {
+    const { src, alt, caption, sources } = part.figure;
+    const image = el('div');
+    image.innerHTML = figures[`./figures/${src}`] ?? '';
+    image.setAttribute('role', 'img');
+    image.setAttribute('aria-label', alt);
+    nodes.push(el('figure', '', image, el('figcaption', '', `${caption} `, refs(sources))));
   }
 
   const list = el('dl');

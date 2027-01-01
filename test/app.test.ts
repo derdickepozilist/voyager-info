@@ -82,6 +82,16 @@ describe('Zeichnung und Daten', () => {
     expect(hasDrawing('hga-subreflector-dipole-layer')).toBe(false);
   });
 
+  it('findet jede erklärende Zeichnung', () => {
+    const figures = import.meta.glob('../src/figures/*.svg');
+    const used = data.parts.flatMap((p) => p.figure ?? []);
+    for (const f of used) {
+      expect(figures).toHaveProperty([`../src/figures/${f.src}`]);
+      for (const c of f.sources) expect(data.sources).toHaveProperty([c.sourceId]);
+    }
+    expect(Object.keys(figures)).toHaveLength(new Set(used.map((f) => f.src)).size);
+  });
+
   it('verweist nur auf vorhandene Teile', () => {
     for (const part of data.parts) for (const id of part.related ?? []) expect(partById(id), id).toBeDefined();
   });

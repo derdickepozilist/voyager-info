@@ -239,6 +239,20 @@
       "year": 1977,
       "url": "https://ntrs.nasa.gov/citations/19780041303",
       "retrieved": "2026-10-29"
+    },
+    "skytel-canopus": {
+      "title": "Meet Canopus, the Second-Brightest Star (Johnson)",
+      "publisher": "Sky & Telescope",
+      "year": 2019,
+      "url": "https://skyandtelescope.org/astronomy-resources/meet-canopus-second-brightest-star/",
+      "retrieved": "2027-01-01"
+    },
+    "canopus-patent-1967": {
+      "title": "Canopus Detector Including Automatic Gain Control of Photomultiplier Tube (US-Patent 3,317,731)",
+      "publisher": "NASA NTRS",
+      "year": 1967,
+      "url": "https://ntrs.nasa.gov/api/citations/19710001297/downloads/19710001297.pdf",
+      "retrieved": "2027-01-01"
     }
   },
   "parts": [
@@ -2160,6 +2174,17 @@
       "related": [
         "hga-reflector-sun-sensor-cutout"
       ],
+      "figure": {
+        "src": "sun-canopus.svg",
+        "alt": "Schema in zwei Schritten. Erstens: Der Sonnensensor peilt die Sonne an, Nicken und Gieren stehen damit fest. Zweitens: Die Sonde rollt um diese Achse, bis der Sternsensor Canopus findet.",
+        "caption": "Zwei Sensoren teilen sich die Arbeit: Der Sonnensensor sieht nur die Sonne, ein eigener Sternsensor verfolgt Canopus. Zusammen verraten sie der Sonde, wie sie im Raum ausgerichtet ist, aber nicht, wo sie ist.",
+        "sources": [
+          {
+            "sourceId": "nasa-presskit-1977",
+            "locator": "S. 18 und 34"
+          }
+        ]
+      },
       "specs": [
         {
           "id": "sun-sensor.type",
@@ -2201,7 +2226,34 @@
               "locator": "S. 34"
             }
           ],
-          "note": "Das legt fest, wohin die Schüssel zeigt. Die Drehung um die eigene Achse regelt ein zweiter Sensor, der den Stern Canopus verfolgt."
+          "note": "Das legt fest, wohin die Schüssel zeigt. Die Drehung um die eigene Achse, das Rollen, regelt ein eigener Sternsensor."
+        },
+        {
+          "id": "sun-sensor.roll-reference",
+          "key": "roll-reference",
+          "label": "Zweiter Bezugspunkt",
+          "value": "der Stern Canopus",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 34"
+            },
+            {
+              "sourceId": "skytel-canopus",
+              "locator": null
+            },
+            {
+              "sourceId": "canopus-patent-1967",
+              "locator": "Spalte 1"
+            }
+          ],
+          "note": "Canopus ist nach Sirius der hellste Stern am Nachthimmel. Seine Richtung steht fast senkrecht zur Bahnebene der Erde. Deshalb liegt er immer weit neben der Sonne."
         },
         {
           "id": "sun-sensor.bias",
