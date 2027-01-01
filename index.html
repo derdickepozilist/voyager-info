@@ -13,6 +13,11 @@
       <div id="stage"></div>
       <header>
         <h1>Voyager</h1>
+        <div id="probes" role="group" aria-label="Sonde wählen">
+          <button type="button" data-probe="voyager-1">Voyager 1</button>
+          <button type="button" data-probe="voyager-2">Voyager 2</button>
+        </div>
+        <p id="legend" aria-live="polite"><i class="dot on"></i><span id="running"></span><span id="as-of"></span></p>
         <p id="hint">Klicke auf ein Teil der Sonde, zum Beispiel auf die Schüssel.</p>
       </header>
       <div id="controls">

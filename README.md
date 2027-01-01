@@ -15,13 +15,16 @@ npm run dev
 
 `src/assets/voyager.svg` entsteht mit `npm run draw` aus `scripts/draw-voyager.mjs`. Dort stehen alle Maße in Metern. `[Q]` markiert belegte Maße, `[A]` Annahmen. 100 SVG-Einheiten entsprechen einem Meter.
 
-Jedes Hauptteil ist eine Gruppe mit fester ID:
-`high-gain-antenna`, `low-gain-antenna`, `bus`, `golden-record`, `rtg`, `magnetometer-boom`, `science-boom`, `scan-platform`, `radio-astronomy-antennas`.
+Jedes Teil aus `src/data/parts.json` ist eine Gruppe mit derselben ID. Die Instrumente tragen zusätzlich einen Punkt, der zeigt, ob sie in Betrieb sind.
 
 Belegt sind die Maße von Bus, Schüssel, Generatoren, Instrumentenausleger, Magnetometerausleger und Radioantennen ([NASA-Pressemappe von 1980](https://ntrs.nasa.gov/api/citations/19810001583/downloads/19810001583.pdf)). Angenommen sind vor allem die Tiefe der Schüssel, die Maße von Dreibein und Hörnern, die genauen Winkel der Ausleger und die Form der einzelnen Instrumente.
 
 Im Dark Mode des Systems steht die Sonde vor einem Sternenhimmel aus `src/stars.ts`. Die Sterne sind zufällig verteilt und zeigen keine echten Sternbilder.
 
+## Voyager 1 und 2
+
+Beide Sonden sind baugleich, deshalb gibt es eine Zeichnung für beide. Der Wechsler ändert, welche Instrumente als laufend markiert sind, und hebt in der Infotafel die Werte der gewählten Sonde hervor. Weichen die Sonden ab, stehen immer die Werte beider nebeneinander.
+
 ## Daten
 
-`src/data/types.ts` beschreibt das Schema. Bis `src/data/parts.json` vorliegt, liest die Infotafel aus `src/data/placeholder-parts.ts`, das nur die Schüssel enthält.
+Alle Angaben stehen in `src/data/parts.json`. Die Felder erklärt `src/data/README.md`, die Typen stehen in `src/data/types.ts`.
