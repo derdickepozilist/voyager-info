@@ -11,6 +11,10 @@ npm run dev
 
 `npm test` prüft Zoom, IDs und Quellen, `npm run build` prüft die Typen und baut die App nach `dist/`.
 
+## Veröffentlichung
+
+Jede Änderung auf `main` wird getestet, gebaut und auf <https://derdickepozilist.github.io/voyager-info/> veröffentlicht. Das erledigt `.github/workflows/deploy.yml`. In den Einstellungen des Repositorys muss dafür unter „Pages“ als Quelle „GitHub Actions“ gewählt sein.
+
 ## Zeichnung
 
 `src/assets/voyager.svg` entsteht mit `npm run draw` aus `scripts/draw-voyager.mjs`. Dort stehen alle Maße in Metern. `[Q]` markiert belegte Maße, `[A]` Annahmen. 100 SVG-Einheiten entsprechen einem Meter.
