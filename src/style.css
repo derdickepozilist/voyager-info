@@ -56,6 +56,8 @@ button:hover { background: var(--hover); }
 #probes button:first-child { border-radius: 4px 0 0 4px; }
 #probes button:last-child { border-radius: 0 4px 4px 0; margin-left: -1px; }
 #probes button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
+#science { display: block; margin-top: 10px; pointer-events: auto; }
+#science[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
 #legend { margin-top: 10px; font-size: 14px; }
 #as-of { display: block; color: var(--muted); }
 .dot { display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 50%; background: #26323a; border: 2px solid #dfe4e1; outline: 1px solid var(--muted); }
@@ -81,6 +83,15 @@ h2 { font-size: 24px; line-height: 1.25; font-weight: 600; padding-right: 44px; 
 .gap { margin-top: 8px; font-size: 14px; }
 figure { margin: 20px 0 0; }
 figure svg { display: block; width: 100%; height: auto; }
+#panel .motion { display: block; min-width: 0; height: 32px; margin-top: 8px; padding: 0 10px; border-color: var(--rule); font-size: 14px; }
+.question { margin-top: 16px; font-size: 19px; line-height: 1.35; }
+.section { margin-top: 4px; }
+#panel .more { display: block; margin-top: 10px; }
+.topics, .findings { margin: 8px 0 0; padding: 0; list-style: none; }
+.topics li { padding: 8px 0; border-top: 1px solid var(--rule); }
+.topics .part-link { display: block; }
+.findings li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.findings b { font-weight: 600; font-variant-numeric: tabular-nums; }
 figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 figure text { font-size: 13px; fill: var(--ink); }
 figure .f-title { font-size: 15px; font-weight: 600; }
@@ -98,6 +109,43 @@ figure .f-accent { fill: var(--mark); font-weight: 600; }
 .f-head { fill: var(--ink); }
 .f-sun, .f-star { fill: #e0a52e; }
 .f-ray { stroke: #e0a52e; stroke-width: 2px; stroke-linecap: round; }
+/* Erklärbilder zu den Wissenschaften, siehe scripts/draw-science.mjs. */
+.f-wind { fill: #d08a12; }
+.f-inter { fill: var(--link); }
+.f-outline { stroke: var(--sheet); stroke-width: 1px; }
+.f-zone-inner { fill: rgb(224 165 46 / 0.14); }
+.f-zone-sheath { fill: rgb(214 110 40 / 0.16); }
+.f-zone-outer { fill: rgb(60 120 170 / 0.15); }
+.f-edge { stroke: var(--link); stroke-width: 2px; }
+.f-edge-thin { stroke: var(--rule); stroke-width: 1px; }
+.f-shock { stroke: var(--mark); stroke-width: 3px; }
+.f-graph { fill: none; stroke: var(--mark); stroke-width: 2.5px; stroke-linejoin: round; }
+.f-graph-sun { stroke: #d08a12; }
+.f-graph-inter { stroke: var(--link); }
+.f-trace { fill: none; stroke: var(--link); stroke-width: 1px; opacity: 0.35; }
+.f-trace-in { stroke: var(--mark); }
+.f-petal { fill: var(--sheet); stroke: var(--ink); stroke-width: 1px; fill-opacity: 0.85; }
+.f-planet { stroke: var(--ink); stroke-width: 1px; }
+.f-saturn { fill: #d9c08a; }
+.f-uranus { fill: #a5d3d6; }
+.f-neptune { fill: #6f95d8; }
+.f-jupiter { fill: #d8b48c; }
+.f-io { fill: #e3c95a; }
+.f-band { fill: none; stroke: #a8744c; stroke-width: 3px; opacity: 0.6; }
+.f-vent { fill: #7a2c12; }
+.f-ash { fill: #cfd6dc; }
+.f-night { fill: #0b1018; }
+.f-night-star { fill: #aab4bc; }
+.f-night-line { fill: none; stroke: #e4e8e6; stroke-width: 1px; }
+figure .f-night-text { fill: #e4e8e6; }
+.f-ring { fill: #cbb68a; }
+.f-ring-line { fill: none; stroke: #b79c62; stroke-width: 7px; opacity: 0.75; }
+.f-beam { fill: none; stroke: #ffd77a; stroke-width: 2px; }
+.f-uv { fill: none; stroke: #b38cff; stroke-width: 9px; stroke-opacity: 0.7; }
+.f-aurora { fill: none; stroke: #b38cff; stroke-width: 4px; stroke-linecap: round; }
+.f-spectral { stroke: #ffd24a; stroke-width: 3px; }
+.f-oxygen { stroke: #7fd1ff; }
+.f-hydrogen { stroke: #ff8f8f; }
 dl { margin-top: 20px; }
 .spec { padding: 10px 0; border-top: 1px solid var(--rule); }
 dt { font-size: 14px; color: var(--muted); }

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 290">
+<!-- Erzeugt von npm run draw, nicht von Hand ändern. -->
+<text class="f-title" x="0" y="16">Für unser Auge</text>
+<text class="f-title" x="178" y="16">Im Ultraviolett</text>
+<clipPath id="uv-0"><rect x="0" y="28" width="166" height="128" rx="4"/></clipPath><g clip-path="url(#uv-0)"><rect class="f-night" x="0" y="28" width="166" height="128"/>,,<g class="f-planet f-io"><circle r="4"><animateMotion dur="9s" begin="-0.9s" repeatCount="indefinite" calcMode="linear" values="149,92;143.98,99.65;129.67,106.14;108.26,110.48;83,112;57.74,110.48;36.33,106.14;22.02,99.65;17,92;22.02,84.35;36.33,77.86;57.74,73.52;83,72;108.26,73.52;129.67,77.86;143.98,84.35;149,92"/><animate attributeName="opacity" calcMode="discrete" values="0;1" keyTimes="0;0.5" dur="9s" begin="-0.9s" repeatCount="indefinite"/></circle></g>,<circle class="f-planet f-jupiter" cx="83" cy="92" r="26"/>,<path class="f-band" d="M59 84H107M57 94H109M60 103H106"/>,,<g class="f-planet f-io"><circle r="4"><animateMotion dur="9s" begin="-0.9s" repeatCount="indefinite" calcMode="linear" values="149,92;143.98,99.65;129.67,106.14;108.26,110.48;83,112;57.74,110.48;36.33,106.14;22.02,99.65;17,92;22.02,84.35;36.33,77.86;57.74,73.52;83,72;108.26,73.52;129.67,77.86;143.98,84.35;149,92"/><animate attributeName="opacity" calcMode="discrete" values="1;0" keyTimes="0;0.5" dur="9s" begin="-0.9s" repeatCount="indefinite"/></circle></g></g>
+<clipPath id="uv-178"><rect x="178" y="28" width="166" height="128" rx="4"/></clipPath><g clip-path="url(#uv-178)"><rect class="f-night" x="178" y="28" width="166" height="128"/>,<g><animate attributeName="opacity" values="0.75;1;0.75" dur="5s" begin="0s" repeatCount="indefinite"/><path class="f-uv" d="M195 92A66 20 0 0 1 327 92"/></g>,<g class="f-planet f-io"><circle r="4"><animateMotion dur="9s" begin="-0.9s" repeatCount="indefinite" calcMode="linear" values="327,92;321.98,99.65;307.67,106.14;286.26,110.48;261,112;235.74,110.48;214.33,106.14;200.02,99.65;195,92;200.02,84.35;214.33,77.86;235.74,73.52;261,72;286.26,73.52;307.67,77.86;321.98,84.35;327,92"/><animate attributeName="opacity" calcMode="discrete" values="0;1" keyTimes="0;0.5" dur="9s" begin="-0.9s" repeatCount="indefinite"/></circle></g>,<circle class="f-planet f-jupiter" cx="261" cy="92" r="26"/>,<path class="f-band" d="M237 84H285M235 94H287M238 103H284"/>,<g><animate attributeName="opacity" values="0.75;1;0.75" dur="5s" begin="0s" repeatCount="indefinite"/><path class="f-uv" d="M195 92A66 20 0 0 0 327 92"/><path class="f-aurora" d="M250 70Q261 62 272 70M250 114Q261 122 272 114"/></g>,<g class="f-planet f-io"><circle r="4"><animateMotion dur="9s" begin="-0.9s" repeatCount="indefinite" calcMode="linear" values="327,92;321.98,99.65;307.67,106.14;286.26,110.48;261,112;235.74,110.48;214.33,106.14;200.02,99.65;195,92;200.02,84.35;214.33,77.86;235.74,73.52;261,72;286.26,73.52;307.67,77.86;321.98,84.35;327,92"/><animate attributeName="opacity" calcMode="discrete" values="1;0" keyTimes="0;0.5" dur="9s" begin="-0.9s" repeatCount="indefinite"/></circle></g></g>
+<text x="0" y="184">Jedes Element leuchtet in eigenen Linien:</text>
+<rect class="f-night" x="0" y="196" width="344" height="36"/>
+<path class="f-spectral" d="M50 196V232"/>
+<text x="50" y="250" text-anchor="middle">Schwefel</text>
+<path class="f-spectral" d="M66 196V232"/>
+<text x="66" y="250" text-anchor="middle"></text>
+<path class="f-spectral f-oxygen" d="M128 196V232"/>
+<text x="128" y="250" text-anchor="middle"></text>
+<path class="f-spectral f-oxygen" d="M168 196V232"/>
+<text x="168" y="250" text-anchor="middle">Sauerstoff</text>
+<path class="f-spectral f-hydrogen" d="M292 196V232"/>
+<text x="292" y="250" text-anchor="middle">Wasserstoff</text>
+<text class="f-small" x="0" y="282">Schema, Linien nicht an echter Stelle</text>
+</svg>

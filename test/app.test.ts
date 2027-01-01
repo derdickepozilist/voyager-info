@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import drawing from '../src/assets/voyager.svg?raw';
-import { childrenOf, data, hasDrawing, homeOf, partById, pathTo, ROOT_ID, specRows } from '../src/data';
+import { childrenOf, data, hasDrawing, homeOf, partById, pathTo, ROOT_ID, science, scienceOf, specRows, topicById } from '../src/data';
 import { PROBES, type Part, type Spec } from '../src/data/types';
 import { around, fit, scaleBar, shouldEnter, shouldLeave, zoomAt } from '../src/viewport';
 
@@ -93,12 +93,36 @@ describe('Zeichnung und Daten', () => {
 
   it('findet jede erklärende Zeichnung', () => {
     const figures = import.meta.glob('../src/figures/*.svg');
-    const used = data.parts.flatMap((p) => p.figure ?? []);
+    const used = [...data.parts.flatMap((p) => p.figure ?? []), ...science.topics.map((t) => ({ ...t.figure, sources: t.summarySources }))];
     for (const f of used) {
       expect(figures).toHaveProperty([`../src/figures/${f.src}`]);
       for (const c of f.sources) expect(data.sources).toHaveProperty([c.sourceId]);
     }
     expect(Object.keys(figures)).toHaveLength(new Set(used.map((f) => f.src)).size);
+  });
+
+  it('erklärt zu jedem Instrument die Wissenschaft und belegt jede Erkenntnis', () => {
+    for (const part of data.parts.filter((p) => p.kind === 'instrument')) {
+      const known = scienceOf(part.id);
+      expect(topicById(known?.topic ?? '')?.instruments, part.id).toContain(part.id);
+      expect(known!.findings.length, part.id).toBeGreaterThanOrEqual(2);
+      for (const f of known!.findings) {
+        expect(topicById(f.topic)?.instruments, f.text).toContain(part.id);
+        expect(f.sources.length, f.text).toBeGreaterThan(0);
+        for (const c of f.sources) expect(data.sources).toHaveProperty([c.sourceId]);
+      }
+    }
+  });
+
+  it('verknüpft Themen nur mit vorhandenen Instrumenten, Themen und Quellen', () => {
+    for (const t of science.topics) {
+      expect(science.groups.map((g) => g.id)).toContain(t.group);
+      for (const id of t.instruments) expect(partById(id)?.kind, id).toBe('instrument');
+      for (const id of t.related) expect(topicById(id), id).toBeDefined();
+      for (const c of [...t.summarySources, ...t.sections.flatMap((s) => s.sources)]) expect(data.sources).toHaveProperty([c.sourceId]);
+      // Nur Vergleiche aus dem Alltag kommen ohne Quelle aus.
+      for (const s of t.sections) if (!s.sources.length) expect(['Stell dir vor', 'Probier es selbst'], t.id).toContain(s.title);
+    }
   });
 
   it('verweist nur auf vorhandene Teile', () => {

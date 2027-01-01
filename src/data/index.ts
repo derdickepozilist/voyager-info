@@ -1,12 +1,17 @@
 import json from './parts.json';
-import type { Part, PartsFile, Probe, Spec } from './types';
+import scienceJson from './science.json';
+import type { Part, PartsFile, Probe, ScienceFile, Spec, Topic } from './types';
 
 // TypeScript leitet aus JSON nur weite Typen ab, etwa string statt 'voyager-1'.
 export const data = json as unknown as PartsFile;
+export const science: ScienceFile = scienceJson;
 
 const byId = new Map(data.parts.map((p) => [p.id, p]));
 export const partById = (id: string): Part | undefined => byId.get(id);
 export const childrenOf = (id: string): Part[] => data.parts.filter((p) => p.parentId === id);
+
+export const topicById = (id: string): Topic | undefined => science.topics.find((t) => t.id === id);
+export const scienceOf = (partId: string) => science.instruments.find((i) => i.id === partId);
 
 /** Die Sonde selbst. Ihre Zeichnung ist die oberste Ebene. */
 export const ROOT_ID = data.parts.find((p) => p.parentId === null)!.id;

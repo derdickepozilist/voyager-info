@@ -11,6 +11,13 @@
 - `sources[]` an Werten: `sourceId` und, wenn bekannt, `locator` (Seite, Abschnitt oder Tabelle).
 - `status`: Zustand eines Instruments je Sonde. Stand siehe `statusAsOf`.
 
+## Wissenschaft
+
+`science.json` nutzt die Quellen aus `parts.json`.
+
+- `topics[]`: Themen mit `question`, `summary`, `figure` und `sections`. Abschnitte ohne `sources` sind Vergleiche aus dem Alltag und enthalten keine Messwerte.
+- `instruments[]`: je Instrument das wichtigste `topic` und die Erkenntnisse in `findings`. `when` ist das Jahr der Messung oder, bei späteren Auswertungen, das der Veröffentlichung.
+
 ## Detailstufen
 
 - `kind`: `spacecraft`, `assembly`, `component`, `instrument`, `layer` oder `feature`. Das ist nur eine Beschriftung, die Tiefe des Baums ist frei.
