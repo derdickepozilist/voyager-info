@@ -1,5 +1,5 @@
-import { childrenOf, data, partById, specRows, type SpecRow } from './data';
-import { PROBES, PROBE_NAMES, type Citation, type Part, type Probe, type Spec, type Status } from './data/types';
+import { childrenOf, data, hasDrawing, partById, specRows, type SpecRow } from './data';
+import { PROBES, PROBE_NAMES, type Citation, type Gap, type Part, type Probe, type Spec, type Status } from './data/types';
 
 const number = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 6 });
 
@@ -29,7 +29,9 @@ export function formatStatus({ state, since, reason }: Status): string {
   return `Abgeschaltet${since ? ` seit ${formatDate(since)}` : ''}${why}`;
 }
 
-export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (id: string) => void): void {
+const BASIS = { measured: 'gemessen', specified: 'gefordert' } as const;
+
+export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (id: string) => void, enter?: () => void): void {
   // Quellen in der Reihenfolge nummerieren, in der sie vorkommen.
   const order: string[] = [];
   const locators = new Map<string, Set<string>>();
@@ -55,6 +57,7 @@ export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (
   const valueNodes = (spec: Spec, { tag = '', note = true } = {}): Node[] => {
     const value = el('span', typeof spec.value === 'string' && spec.value.length > 24 ? 'value text' : 'value', formatValue(spec), refs(spec.sources));
     if (tag) value.append(el('span', 'tag', tag));
+    if (spec.basis && !spec.label.includes(BASIS[spec.basis])) value.append(el('span', 'tag', BASIS[spec.basis]));
     return note && spec.note ? [value, el('span', 'note', spec.note)] : [value];
   };
   const both = (cell: (p: Probe) => Node[]) =>
@@ -85,6 +88,22 @@ export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (
     return b;
   };
 
+  const sourceLink = (id: string) => {
+    const source = data.sources[id]!;
+    const a = el('a', '', source.title);
+    a.href = source.url;
+    a.target = '_blank';
+    a.rel = 'noreferrer';
+    return a;
+  };
+  const gapNode = (gap: string | Gap): HTMLElement => {
+    if (typeof gap === 'string') return el('p', 'gap', gap);
+    const links = gap.checkedSources.flatMap((id, i) => [i ? '; ' : '', sourceLink(id)]);
+    const node = el('div', 'gap open', el('p', '', gap.question), el('p', 'note', `Nicht gefunden, geprüft am ${formatDate(gap.checkedAt)}: `, ...links));
+    if (gap.leadSourceId) node.append(el('p', 'note', 'Nächste Spur: ', sourceLink(gap.leadSourceId)));
+    return node;
+  };
+
   const title = el('h2', '', part.name.de);
   title.tabIndex = -1;
   const english = el('p', 'english', part.name.en);
@@ -94,6 +113,13 @@ export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (
   const parent = part.parentId ? partById(part.parentId) : undefined;
   if (parent) nodes.push(el('p', 'parent', 'Gehört zu: ', partLink(parent)));
   nodes.push(el('p', 'summary', `${part.summary} `, refs(part.summarySources)));
+
+  if (enter) {
+    const b = el('button', 'enter', 'Genauer ansehen');
+    b.type = 'button';
+    b.addEventListener('click', enter);
+    nodes.push(b);
+  }
 
   const list = el('dl');
   const { status } = part;
@@ -113,17 +139,14 @@ export function renderPanel(body: HTMLElement, part: Part, probe: Probe, open: (
 
   const children = childrenOf(part.id);
   if (children.length) nodes.push(el('h3', '', 'Teile davon'), el('ul', 'children', ...children.map((c) => el('li', '', partLink(c)))));
-  if (part.gaps.length) nodes.push(el('h3', '', 'Nicht belegt'), ...part.gaps.map((g) => el('p', 'gap', g)));
+  if (part.gaps.length) nodes.push(el('h3', '', 'Nicht belegt'), ...part.gaps.map(gapNode));
+  if (!hasDrawing(part.id)) nodes.push(el('p', 'note deeper', 'Eine genauere Zeichnung dieses Teils gibt es noch nicht.'));
 
   const sources = el('ol', 'sources');
   for (const id of order) {
     const source = data.sources[id]!;
-    const a = el('a', '', source.title);
-    a.href = source.url;
-    a.target = '_blank';
-    a.rel = 'noreferrer';
     const details = [source.publisher, source.year, ...(locators.get(id) ?? [])].filter(Boolean).join(', ');
-    sources.append(el('li', '', a, el('span', '', details)));
+    sources.append(el('li', '', sourceLink(id), el('span', '', details)));
   }
   nodes.push(el('h3', '', 'Quellen'), sources);
   body.replaceChildren(...nodes);

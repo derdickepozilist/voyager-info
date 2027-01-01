@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "draw": "node scripts/draw-voyager.mjs",
+    "draw": "node scripts/draw-voyager.mjs && node scripts/draw-details.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

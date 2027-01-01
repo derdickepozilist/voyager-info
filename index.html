@@ -13,12 +13,15 @@
       <div id="stage"></div>
       <header>
         <h1>Voyager</h1>
+        <nav id="path" aria-label="Pfad" hidden></nav>
         <div id="probes" role="group" aria-label="Sonde wählen">
           <button type="button" data-probe="voyager-1">Voyager 1</button>
           <button type="button" data-probe="voyager-2">Voyager 2</button>
         </div>
         <p id="legend" aria-live="polite"><i class="dot on"></i><span id="running"></span><span id="as-of"></span></p>
-        <p id="hint">Klicke auf ein Teil der Sonde, zum Beispiel auf die Schüssel.</p>
+        <p id="drawing-note" hidden></p>
+        <p id="hint"></p>
+        <p id="error" role="alert" hidden></p>
       </header>
       <div id="controls">
         <div id="scale"><i></i><span></span></div>

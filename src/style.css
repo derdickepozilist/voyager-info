@@ -26,6 +26,8 @@ h1, h2, h3, p, dl, dd, ol { margin: 0; }
 #stage svg { display: block; width: 100%; height: 100%; }
 .hairline, .ink { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .ink { stroke-width: 0.8px; }
+/* Angenommene Form, weil die Quellen kein Maß nennen. */
+.assumed { stroke-width: 1.4px; stroke-dasharray: 6 4; }
 /* Punkte mit fester Größe zeigen den Betriebszustand der Instrumente. */
 .marker, .marker-edge { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .marker-edge { stroke: #dfe4e1; stroke-width: 9px; }
@@ -39,6 +41,13 @@ h1, h2, h3, p, dl, dd, ol { margin: 0; }
 header { position: absolute; top: 16px; left: 16px; padding: 8px 12px; border-radius: 4px; background: var(--veil); pointer-events: none; }
 h1 { font-size: 28px; line-height: 1.2; font-weight: 600; }
 #hint { max-width: 30ch; margin-top: 10px; }
+
+#drawing-note { max-width: 34ch; margin-top: 10px; font-size: 14px; color: var(--muted); }
+#error { max-width: 34ch; margin-top: 10px; color: var(--mark); }
+#path { display: flex; flex-wrap: wrap; max-width: 40ch; margin-top: 4px; font-size: 14px; pointer-events: auto; }
+#path button { min-width: 0; height: auto; min-height: 24px; padding: 0; border: 0; background: none; color: var(--link); text-align: left; text-decoration: underline; }
+#path button + button::before { content: '›'; display: inline-block; margin: 0 6px; color: var(--muted); text-decoration: none; }
+#path button[aria-current] { color: inherit; text-decoration: none; }
 
 #controls { position: absolute; left: 28px; bottom: 24px; display: flex; align-items: flex-end; gap: 6px; }
 button { font: inherit; color: inherit; background: var(--sheet); border: 1px solid var(--ink); border-radius: 4px; min-width: 40px; height: 40px; padding: 0 12px; cursor: pointer; }
@@ -66,6 +75,9 @@ h2 { font-size: 24px; line-height: 1.25; font-weight: 600; padding-right: 44px; 
 .part-link:hover { background: none; }
 .children { margin: 8px 0 0; padding: 0; list-style: none; }
 .children li { margin-top: 4px; }
+#panel .enter { display: block; margin-top: 16px; background: var(--ink); color: var(--sheet); }
+.note.deeper { margin-top: 16px; }
+.gap.open { padding-left: 10px; border-left: 2px dashed var(--muted); }
 .gap { margin-top: 8px; font-size: 14px; }
 dl { margin-top: 20px; }
 .spec { padding: 10px 0; border-top: 1px solid var(--rule); }
@@ -100,6 +112,8 @@ h3 { font-size: 16px; font-weight: 600; margin-top: 16px; }
   header { top: 8px; left: 8px; }
   #controls { left: 20px; bottom: 16px; }
   #scale { width: 100px; }
+  /* Neben der Infotafel ist auf dem Telefon kein Platz für beides. */
+  body:has(#panel:not([hidden])) #drawing-note { display: none; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -117,5 +131,6 @@ h3 { font-size: 16px; font-weight: 600; margin-top: 16px; }
   #sky { display: block; }
   /* Dunkle Haarlinien wären vor dem Weltraum unsichtbar. */
   .hairline { stroke: #cdb987; }
+  .assumed { stroke: #cdb987; }
   button { border-color: #66737b; }
 }

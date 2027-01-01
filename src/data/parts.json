@@ -218,6 +218,27 @@
       "year": null,
       "url": "https://voyager.gsfc.nasa.gov/instruments.html",
       "retrieved": "2026-10-29"
+    },
+    "descanso-8-ch3": {
+      "title": "Spaceborne Antennas for Planetary Exploration, Chapter 3: The Planetary Flybys (Imbriale)",
+      "publisher": "JPL DESCANSO",
+      "year": null,
+      "url": "https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_03.pdf",
+      "retrieved": "2026-10-13"
+    },
+    "nasa-presskit-1977": {
+      "title": "Voyager Press Kit, Release 77-136",
+      "publisher": "NASA, abgelegt im Internet Archive",
+      "year": 1977,
+      "url": "https://ia600401.us.archive.org/13/items/voyager-docs/Voyager%20Documents/NASA%20Voyager%20Press%20Kit%2077-136.pdf",
+      "retrieved": "2026-12-15"
+    },
+    "stonier-1977": {
+      "title": "Development of a low expansion, composite antenna subreflector with a frequency selective surface (Stonier)",
+      "publisher": "NASA NTRS, nur Eintrag ohne Volltext",
+      "year": 1977,
+      "url": "https://ntrs.nasa.gov/citations/19780041303",
+      "retrieved": "2026-10-29"
     }
   },
   "parts": [
@@ -566,6 +587,12 @@
           "locator": "Abschnitt 3.4"
         }
       ],
+      "drawing": {
+        "src": "high-gain-antenna.svg",
+        "view": "section",
+        "unitsPerMeter": 1000,
+        "note": "Schnitt durch die Mitte. Gestrichelt: Maß oder Lage ist angenommen."
+      },
       "specs": [
         {
           "id": "high-gain-antenna.diameter",
@@ -670,6 +697,87 @@
               "locator": "Abschnitt 3.4.1"
             }
           ]
+        },
+        {
+          "id": "high-gain-antenna.gain-x-required",
+          "key": "gain-x-required",
+          "label": "X-Band-Gewinn, mindestens gefordert",
+          "value": 48.3,
+          "unit": "dB",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "basis": "specified",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 145, Tab. 3-3"
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.gain-x-measured",
+          "key": "gain-x-measured",
+          "label": "X-Band-Gewinn, gemessen",
+          "value": {
+            "min": 47.96,
+            "max": 47.98
+          },
+          "unit": "dB",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "basis": "measured",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 145, Tab. 3-3"
+            }
+          ],
+          "note": "Ein Wert je Drehsinn der Polarisation. Die Quelle nennt nicht, an welchem Exemplar gemessen wurde."
+        },
+        {
+          "id": "high-gain-antenna.gain-s-required",
+          "key": "gain-s-required",
+          "label": "S-Band-Gewinn bei 2295 MHz, mindestens gefordert",
+          "value": 36.3,
+          "unit": "dB",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "basis": "specified",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151, Tab. 3-6"
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.gain-s-measured",
+          "key": "gain-s-measured",
+          "label": "S-Band-Gewinn bei 2295 MHz, gemessen",
+          "value": 36.14,
+          "unit": "dB",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "basis": "measured",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151, Tab. 3-6"
+            }
+          ],
+          "note": "Die Quelle nennt nicht, an welchem Exemplar gemessen wurde."
         },
         {
           "id": "high-gain-antenna.beamwidth-x",
@@ -991,6 +1099,954 @@
       ],
       "gaps": [
         "Eine Masse des Reflektors allein ist nicht belegt. Die 50,9 kg in der JPL-Tabelle gelten für die ganze Antennenstruktur."
+      ]
+    },
+    {
+      "id": "hga-main-reflector",
+      "name": {
+        "de": "Hauptreflektor",
+        "en": "Main reflector"
+      },
+      "parentId": "high-gain-antenna",
+      "kind": "component",
+      "summary": "Die große Schale bündelt die Funkwellen. Ihre Form weicht leicht von einem Paraboloid ab, damit die Antenne mehr Leistung nutzt.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-8-ch3",
+          "locator": "S. 140–141"
+        },
+        {
+          "sourceId": "nasa-presskit-1977",
+          "locator": "S. 18"
+        }
+      ],
+      "drawing": {
+        "src": "hga-main-reflector.svg",
+        "view": "cutaway",
+        "unitsPerMeter": null,
+        "note": "Schichten stufenweise freigelegt. Dicken und Zellgröße sind nicht belegt."
+      },
+      "specs": [
+        {
+          "id": "hga-main-reflector.diameter",
+          "key": "diameter",
+          "label": "Durchmesser",
+          "value": 3.66,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 138"
+            },
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 18"
+            }
+          ]
+        },
+        {
+          "id": "hga-main-reflector.focal-length",
+          "key": "focal-length",
+          "label": "Brennweite der am besten passenden Parabel",
+          "value": 1.2351,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 141, Abb. 3-14"
+            }
+          ],
+          "note": "Aus der Beschriftung der Abbildung gelesen."
+        },
+        {
+          "id": "hga-main-reflector.depth",
+          "key": "depth",
+          "label": "Tiefe der Schale",
+          "value": 0.68,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 138–141"
+            }
+          ],
+          "note": "Berechnet aus Durchmesser und Brennweite der passenden Parabel."
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie schwer ist der Hauptreflektor allein?",
+          "status": "open",
+          "checkedSources": [
+            "descanso-8-ch3",
+            "nasa-presskit-1977",
+            "deepcomm-3"
+          ],
+          "checkedAt": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hga-reflector-skins",
+      "name": {
+        "de": "Deckhäute des Hauptreflektors",
+        "en": "Main reflector skins"
+      },
+      "parentId": "hga-main-reflector",
+      "kind": "layer",
+      "summary": "Zwei dünne Häute schließen den Wabenkern vorn und hinten ab und machen die Schale steif.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-presskit-1977",
+          "locator": "S. 18"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-reflector-skins.material",
+          "key": "material",
+          "label": "Werkstoff",
+          "value": "Graphit-Epoxid-Laminat",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 18"
+            },
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 4"
+            }
+          ]
+        },
+        {
+          "id": "hga-reflector-skins.count",
+          "key": "count",
+          "label": "Anzahl",
+          "value": 2,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 18"
+            }
+          ],
+          "note": "Eine Haut auf jeder Seite des Kerns."
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie dick sind die Häute, und wie viele Lagen haben sie?",
+          "status": "open",
+          "checkedSources": [
+            "descanso-8-ch3",
+            "nasa-presskit-1977"
+          ],
+          "checkedAt": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hga-reflector-core",
+      "name": {
+        "de": "Wabenkern des Hauptreflektors",
+        "en": "Main reflector core"
+      },
+      "parentId": "hga-main-reflector",
+      "kind": "layer",
+      "summary": "Der leichte Wabenkern hält die beiden Häute auf Abstand.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-presskit-1977",
+          "locator": "S. 18"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-reflector-core.material",
+          "key": "material",
+          "label": "Werkstoff",
+          "value": "Aluminiumwaben",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 18"
+            },
+            {
+              "sourceId": "nasa-backgrounder-1980",
+              "locator": "S. 4"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie dick ist der Kern, und wie groß sind seine Zellen?",
+          "status": "open",
+          "checkedSources": [
+            "descanso-8-ch3",
+            "nasa-presskit-1977"
+          ],
+          "checkedAt": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hga-reflector-sun-sensor-cutout",
+      "name": {
+        "de": "Ausschnitt für den Sonnensensor",
+        "en": "Sun sensor cutout"
+      },
+      "parentId": "hga-main-reflector",
+      "kind": "feature",
+      "summary": "Durch diese Öffnung in der Schale ragt der Sonnensensor.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-presskit-1977",
+          "locator": "S. 18"
+        }
+      ],
+      "specs": [],
+      "gaps": [
+        {
+          "question": "Wo genau liegt der Ausschnitt, und wie groß ist er?",
+          "status": "open",
+          "checkedSources": [
+            "descanso-8-ch3",
+            "nasa-presskit-1977"
+          ],
+          "checkedAt": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hga-subreflector",
+      "name": {
+        "de": "Subreflektor",
+        "en": "Subreflector"
+      },
+      "parentId": "high-gain-antenna",
+      "kind": "component",
+      "summary": "Der Gegenspiegel wirft das X-Band auf den Hauptreflektor und lässt das S-Band durch. So teilen sich beide Bänder eine Schüssel.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-8-ch3",
+          "locator": "S. 138–141"
+        }
+      ],
+      "drawing": {
+        "src": "hga-subreflector.svg",
+        "view": "cutaway",
+        "unitsPerMeter": null,
+        "note": "Schichten stufenweise freigelegt, nicht maßstäblich. Form und Größe der Dipole sind angenommen."
+      },
+      "specs": [
+        {
+          "id": "hga-subreflector.edge-angle",
+          "key": "edge-angle",
+          "label": "Halber Öffnungswinkel, vom X-Band-Horn aus",
+          "value": 23.2,
+          "unit": "°",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 141–144"
+            }
+          ]
+        },
+        {
+          "id": "hga-subreflector.loss-x",
+          "key": "loss-x",
+          "label": "Verlust im X-Band",
+          "value": {
+            "min": 0.1,
+            "max": 0.2
+          },
+          "unit": "dB",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151"
+            }
+          ]
+        },
+        {
+          "id": "hga-subreflector.loss-s",
+          "key": "loss-s",
+          "label": "Verlust im S-Band",
+          "value": "weniger als 0,1 dB",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151"
+            }
+          ]
+        },
+        {
+          "id": "hga-subreflector.construction",
+          "key": "construction",
+          "label": "Aufbau",
+          "value": "Nomex-Waben zwischen Häuten aus Kevlar-49 und Epoxid",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151–152, Abb. 3-20"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Welchen Durchmesser hat der Subreflektor?",
+          "status": "source-located",
+          "checkedSources": [
+            "descanso-8-ch3",
+            "nasa-presskit-1977"
+          ],
+          "checkedAt": "2027-01-01",
+          "leadSourceId": "stonier-1977"
+        }
+      ]
+    },
+    {
+      "id": "hga-subreflector-dipole-layer",
+      "name": {
+        "de": "Dipolfolien",
+        "en": "Dipole layers"
+      },
+      "parentId": "hga-subreflector",
+      "kind": "layer",
+      "summary": "Gekreuzte Aluminiumdipole auf Mylar-Folie schwingen im X-Band mit und werfen es zurück. Für das S-Band sind sie fast durchsichtig.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-8-ch3",
+          "locator": "S. 138–151"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-subreflector-dipole-layer.layer-count",
+          "key": "layer-count",
+          "label": "Lagen",
+          "value": 2,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151"
+            }
+          ]
+        },
+        {
+          "id": "hga-subreflector-dipole-layer.material",
+          "key": "material",
+          "label": "Werkstoff",
+          "value": "Aluminium auf Mylar",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151"
+            }
+          ]
+        },
+        {
+          "id": "hga-subreflector-dipole-layer.position",
+          "key": "position",
+          "label": "Lage",
+          "value": "Nur auf dem gewölbten Mittelteil, Mylar nach außen",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 152, Abb. 3-20"
+            }
+          ],
+          "note": "Aus der Beschriftung der Abbildung gelesen."
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie groß ist ein einzelner Dipol, und wie weit liegen die Dipole auseinander?",
+          "status": "source-located",
+          "checkedSources": [
+            "descanso-8-ch3"
+          ],
+          "checkedAt": "2027-01-01",
+          "leadSourceId": "stonier-1977"
+        }
+      ]
+    },
+    {
+      "id": "hga-subreflector-skins",
+      "name": {
+        "de": "Deckhäute des Subreflektors",
+        "en": "Subreflector skins"
+      },
+      "parentId": "hga-subreflector",
+      "kind": "layer",
+      "summary": "Kevlar leitet keinen Strom und dehnt sich bei Wärme kaum. Deshalb stören die Häute das S-Band nicht, und die Form bleibt stabil.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-8-ch3",
+          "locator": "S. 151–152"
+        },
+        {
+          "sourceId": "stonier-1977",
+          "locator": "Kurzfassung"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-subreflector-skins.material",
+          "key": "material",
+          "label": "Werkstoff",
+          "value": "Kevlar-49 und Epoxid, Gewebe Style 120",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 152, Abb. 3-20"
+            }
+          ],
+          "note": "Aus der Beschriftung der Abbildung gelesen."
+        },
+        {
+          "id": "hga-subreflector-skins.plies",
+          "key": "plies",
+          "label": "Gewebelagen",
+          "value": 3,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 152, Abb. 3-20"
+            }
+          ],
+          "note": "Die Textfassung lässt offen, ob die Angabe für jede Haut einzeln gilt."
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie dick sind die Häute?",
+          "status": "source-located",
+          "checkedSources": [
+            "descanso-8-ch3"
+          ],
+          "checkedAt": "2027-01-01",
+          "leadSourceId": "stonier-1977"
+        }
+      ]
+    },
+    {
+      "id": "hga-subreflector-core",
+      "name": {
+        "de": "Wabenkern des Subreflektors",
+        "en": "Subreflector core"
+      },
+      "parentId": "hga-subreflector",
+      "kind": "layer",
+      "summary": "Anders als beim Hauptreflektor besteht der Kern aus Nomex, einem nicht leitenden Werkstoff.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-8-ch3",
+          "locator": "S. 151–152"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-subreflector-core.material",
+          "key": "material",
+          "label": "Werkstoff",
+          "value": "Nomex-Waben",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151–152"
+            }
+          ]
+        },
+        {
+          "id": "hga-subreflector-core.density",
+          "key": "density",
+          "label": "Dichte",
+          "value": 24,
+          "unit": "kg/m³",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 152, Abb. 3-20"
+            }
+          ],
+          "note": "Aus der Beschriftung der Abbildung gelesen."
+        },
+        {
+          "id": "hga-subreflector-core.cell-size",
+          "key": "cell-size",
+          "label": "Zellgröße",
+          "value": 0.95,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 152, Abb. 3-20"
+            }
+          ],
+          "note": "Aus der Beschriftung der Abbildung gelesen."
+        },
+        {
+          "id": "hga-subreflector-core.venting",
+          "key": "venting",
+          "label": "Entlüftung",
+          "value": "Jede Zelle ist zur vorderen Haut hin geschlitzt",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 152, Abb. 3-20"
+            }
+          ],
+          "note": "Aus der Beschriftung der Abbildung gelesen."
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie dick ist der Kern?",
+          "status": "source-located",
+          "checkedSources": [
+            "descanso-8-ch3"
+          ],
+          "checkedAt": "2027-01-01",
+          "leadSourceId": "stonier-1977"
+        }
+      ]
+    },
+    {
+      "id": "hga-x-band-feed",
+      "name": {
+        "de": "X-Band-Speisung",
+        "en": "X-band feed"
+      },
+      "parentId": "high-gain-antenna",
+      "kind": "component",
+      "summary": "Das Horn in der Mitte der Schüssel strahlt das X-Band auf den Subreflektor. Zwei Anschlüsse liefern die beiden Drehrichtungen der Polarisation.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-8-ch3",
+          "locator": "S. 141–145"
+        },
+        {
+          "sourceId": "nasa-presskit-1977",
+          "locator": "S. 18"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-x-band-feed.aperture",
+          "key": "aperture",
+          "label": "Durchmesser der Hornöffnung",
+          "value": 12.46,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 144"
+            }
+          ]
+        },
+        {
+          "id": "hga-x-band-feed.phasing-diameter",
+          "key": "phasing-diameter",
+          "label": "Durchmesser des Phasenabschnitts",
+          "value": 5.21,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 144"
+            }
+          ]
+        },
+        {
+          "id": "hga-x-band-feed.type",
+          "key": "type",
+          "label": "Bauart",
+          "value": "Zweimodenhorn",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 143"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Welche Länge hat die Speisung insgesamt? Die Abbildung nennt mehrere Längen, deren Zuordnung noch zu prüfen ist.",
+          "status": "open",
+          "checkedSources": [
+            "descanso-8-ch3"
+          ],
+          "checkedAt": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hga-s-band-feed",
+      "name": {
+        "de": "S-Band-Speisung",
+        "en": "S-band feed"
+      },
+      "parentId": "high-gain-antenna",
+      "kind": "component",
+      "summary": "Die Speisung sitzt im Brennpunkt und strahlt durch den Subreflektor hindurch direkt auf den Hauptreflektor.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-8-ch3",
+          "locator": "S. 138–147"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-s-band-feed.type",
+          "key": "type",
+          "label": "Bauart",
+          "value": "Gekreuzte Dipole, gespeist über drei Hybridkoppler",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 146–147, Abb. 3-17"
+            }
+          ]
+        },
+        {
+          "id": "hga-s-band-feed.radiators",
+          "key": "radiators",
+          "label": "Strahlerelemente",
+          "value": 4,
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 146–147, Abb. 3-17"
+            }
+          ]
+        },
+        {
+          "id": "hga-s-band-feed.ground-plane",
+          "key": "ground-plane",
+          "label": "Durchmesser der Grundplatte",
+          "value": 15.2,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "Abb. 3-17"
+            }
+          ],
+          "note": "6 Zoll in der Quelle. Aus der Beschriftung der Abbildung gelesen."
+        },
+        {
+          "id": "hga-s-band-feed.cavity",
+          "key": "cavity",
+          "label": "Kantenlänge des Hohlraums",
+          "value": 6.86,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "Abb. 3-17"
+            }
+          ],
+          "note": "2,70 Zoll in der Quelle. Aus der Beschriftung der Abbildung gelesen."
+        },
+        {
+          "id": "hga-s-band-feed.cavity-depth",
+          "key": "cavity-depth",
+          "label": "Tiefe des Hohlraums",
+          "value": 4.32,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "Abb. 3-17"
+            }
+          ],
+          "note": "1,70 Zoll in der Quelle. Aus der Beschriftung der Abbildung gelesen."
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "hga-feed-struts",
+      "name": {
+        "de": "Streben der Speisung",
+        "en": "Feed struts"
+      },
+      "parentId": "high-gain-antenna",
+      "kind": "component",
+      "summary": "Die Streben halten Subreflektor und S-Band-Speisung über der Schüssel. Kevlar-Streben waren mechanisch zu knapp ausgelegt.",
+      "summarySources": [
+        {
+          "sourceId": "descanso-8-ch3",
+          "locator": "S. 149–151"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-feed-struts.material",
+          "key": "material",
+          "label": "Werkstoff",
+          "value": "Graphit",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151"
+            }
+          ],
+          "note": "Als Standard gewählt. Die Messwerte auf S. 149 stammen mit Metallstreben."
+        },
+        {
+          "id": "hga-feed-struts.diameter",
+          "key": "diameter",
+          "label": "Dicke",
+          "value": 1.9,
+          "unit": "cm",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 151"
+            }
+          ]
+        },
+        {
+          "id": "hga-feed-struts.attachment",
+          "key": "attachment",
+          "label": "Ansatzpunkt",
+          "value": "beim halben Radius des Hauptreflektors",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-8-ch3",
+              "locator": "S. 149"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie viele Streben sind es? Die Zeichnung der ganzen Sonde nimmt drei an.",
+          "status": "open",
+          "checkedSources": [
+            "descanso-8-ch3",
+            "nasa-presskit-1977"
+          ],
+          "checkedAt": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "hga-support-truss",
+      "name": {
+        "de": "Tragwerk",
+        "en": "Support truss"
+      },
+      "parentId": "high-gain-antenna",
+      "kind": "component",
+      "summary": "Ein Fachwerk aus Rohren trägt die Schüssel über dem Bus. Es greift an einem Ring auf der Rückseite an.",
+      "summarySources": [
+        {
+          "sourceId": "nasa-presskit-1977",
+          "locator": "S. 18"
+        }
+      ],
+      "specs": [
+        {
+          "id": "hga-support-truss.ring-diameter",
+          "key": "ring-diameter",
+          "label": "Durchmesser des Tragrings",
+          "value": 1.78,
+          "unit": "m",
+          "appliesTo": [
+            "voyager-1",
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "nasa-presskit-1977",
+              "locator": "S. 18"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "question": "Wie hoch ist das Tragwerk, und aus welchem Werkstoff sind die Rohre?",
+          "status": "open",
+          "checkedSources": [
+            "descanso-8-ch3",
+            "nasa-presskit-1977"
+          ],
+          "checkedAt": "2027-01-01"
+        }
       ]
     },
     {

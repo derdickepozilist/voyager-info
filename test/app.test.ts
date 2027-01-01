@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import drawing from '../src/assets/voyager.svg?raw';
-import { data, partById, specRows } from '../src/data';
+import { data, hasDrawing, homeOf, partById, pathTo, ROOT_ID, specRows } from '../src/data';
 import { PROBES, type Part, type Spec } from '../src/data/types';
-import { fit, scaleBar, zoomAt } from '../src/viewport';
+import { around, fit, scaleBar, shouldEnter, shouldLeave, zoomAt } from '../src/viewport';
 
 describe('Ausschnitt', () => {
   const box = { x: -100, y: -50, w: 200, h: 100 };
@@ -28,15 +28,64 @@ describe('Ausschnitt', () => {
     expect(scaleBar(1, 140)).toEqual({ px: 100, label: '1 m' });
     expect(scaleBar(0.01, 140)).toEqual({ px: 100, label: '1 cm' });
     expect(scaleBar(0.001, 140).label).toBe('1 mm');
+    expect(scaleBar(10, 140, 1000).label).toBe('1 m');
+  });
+
+  it('öffnet die feinere Zeichnung ab 70 % und springt beim Zurückgehen nicht wieder hinein', () => {
+    const part = { x: 0, y: 0, w: 70, h: 70 };
+    expect(shouldEnter(part, { x: 0, y: 0, w: 101, h: 101 })).toBe(false);
+    expect(shouldEnter(part, { x: 0, y: 0, w: 100, h: 100 })).toBe(true);
+    for (const aspect of [0.5, 1, 2.2]) {
+      expect(shouldEnter(part, around(part, aspect))).toBe(false);
+      expect(shouldLeave(part, fit(part, aspect))).toBe(false);
+    }
+    expect(shouldLeave(part, { x: 0, y: 0, w: 176, h: 176 })).toBe(true);
   });
 });
 
 describe('Zeichnung und Daten', () => {
-  const ids = [...drawing.matchAll(/<g id="([^"]+)" class="part">/g)].map((m) => m[1]!);
+  const files = import.meta.glob<string>('../src/drawings/*.svg', { query: '?raw', import: 'default', eager: true });
+  const drawings = new Map([[ROOT_ID, drawing]]);
+  for (const p of data.parts) if (p.drawing) drawings.set(p.id, files[`../src/drawings/${p.drawing.src}`] ?? '');
+  const drawn = (svg: string) => [...svg.matchAll(/<g (?:data-part-id|id)="([^"]+)" class="part">/g)].map((m) => m[1]!);
 
-  it('zeichnet jedes Teil aus den Daten genau einmal', () => {
-    const expected = data.parts.filter((p) => p.parentId !== null).map((p) => p.id);
-    expect([...ids].sort()).toEqual(expected.sort());
+  it('zeichnet jedes Teil in der Zeichnung, zu der es gehört', () => {
+    for (const part of data.parts) {
+      if (part.id === ROOT_ID) continue;
+      expect(drawn(drawings.get(homeOf(part.id))!), part.id).toContain(part.id);
+    }
+  });
+
+  it('kennt jedes gezeichnete Teil und jede Datei', () => {
+    for (const [id, svg] of drawings) {
+      expect(drawn(svg).length, id).toBeGreaterThan(0);
+      for (const p of drawn(svg)) expect(pathTo(p).map((x) => x.id), p).toContain(id);
+    }
+    expect(Object.keys(files)).toHaveLength(drawings.size - 1);
+    const ids = drawn(drawing);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('bildet einen Baum ohne Kreise und mit eindeutigen IDs', () => {
+    expect(new Set(data.parts.map((p) => p.id)).size).toBe(data.parts.length);
+    const specs = data.parts.flatMap((p) => p.specs.map((s) => s.id));
+    expect(new Set(specs).size).toBe(specs.length);
+    for (const p of data.parts) expect(pathTo(p.id)[0]!.id, p.id).toBe(ROOT_ID);
+  });
+
+  it('führt von der Sonde bis zur Dipolfolie', () => {
+    expect(pathTo('hga-subreflector-dipole-layer').map((p) => p.id)).toEqual([ROOT_ID, 'high-gain-antenna', 'hga-subreflector', 'hga-subreflector-dipole-layer']);
+    expect(homeOf('hga-subreflector-dipole-layer')).toBe('hga-subreflector');
+    expect(hasDrawing('hga-subreflector-dipole-layer')).toBe(false);
+  });
+
+  it('nennt bei jeder offenen Frage, wo gesucht wurde', () => {
+    for (const gap of data.parts.flatMap((p) => p.gaps)) {
+      if (typeof gap === 'string') continue;
+      expect(gap.checkedSources.length, gap.question).toBeGreaterThan(0);
+      expect(Boolean(gap.leadSourceId), gap.question).toBe(gap.status === 'source-located');
+      for (const id of [...gap.checkedSources, ...(gap.leadSourceId ? [gap.leadSourceId] : [])]) expect(data.sources).toHaveProperty([id]);
+    }
   });
 
   it('belegt jede Angabe mit einer vorhandenen Quelle', () => {
