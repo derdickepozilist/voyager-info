@@ -5,6 +5,7 @@
 - `sources`: Quellen nach ID. `retrieved` ist das Datum der gelesenen Fassung.
 - `parts[]`: `id` ist stabil und passt zur Gruppen-ID im SVG. `parentId` verweist auf das übergeordnete Teil. `gaps` nennt bekannte Lücken, als Text oder als offene Frage (siehe unten).
 - `specs[]`: `value` ist eine Zahl, ein Text oder `{ min, max }`. `unit` ist `null`, wenn der Wert eine Anzahl ist oder der Text die Einheit schon enthält.
+- Maße stehen metrisch da. Nennt die Quelle Zoll oder Pfund, steht der Originalwert in `note`.
 - `basis`: `measured` oder `specified`, wenn die Quelle Messung und Forderung unterscheidet.
 - `appliesTo`: nennt die Sonde, für die der Wert gilt oder belegt ist.
 - Abweichung zwischen den Sonden: Derselbe `key` steht je einmal mit `["voyager-1"]` und `["voyager-2"]` da. Jeder `key` deckt beide Sonden ab. Einzige Ausnahme ist `motor-power` bei `low-energy-particles`, siehe dort `gaps`.

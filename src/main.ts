@@ -97,9 +97,11 @@ function boxOf(id: string): Box | null {
 const aspect = () => stage.clientWidth / stage.clientHeight;
 let scene = mount(ROOT_ID, drawing);
 
-/** Ganze Zeichnung. Detailzeichnungen bleiben dabei frei von Kopfzeile und Knöpfen. */
+const narrow = window.matchMedia('(max-width: 760px)');
+
+/** Ganze Zeichnung. Detailzeichnungen bleiben dabei frei von Kopfzeile und Knöpfen, auf dem Telefon auch die Sonde. */
 function overview(): Box {
-  if (scene.id === ROOT_ID) return fit(scene.whole, aspect());
+  if (scene.id === ROOT_ID && !narrow.matches) return fit(scene.whole, aspect());
   const { clientWidth: w, clientHeight: h } = stage;
   const head = $<HTMLElement>('header').offsetHeight + 16;
   const foot = 80;
@@ -108,6 +110,8 @@ function overview(): Box {
   return { x: scene.whole.x + (scene.whole.w - w * k) / 2, y: scene.whole.y + scene.whole.h / 2 - (head + free / 2) * k, w: w * k, h: h * k };
 }
 let view = fit(scene.whole, aspect());
+/** Die Ansicht zeigt alles und passt sich an, bis jemand zoomt oder schiebt. */
+let showsAll = true;
 
 function show(next: Box): void {
   view = keepInside(next, scene.whole);
@@ -116,6 +120,11 @@ function show(next: Box): void {
   $<HTMLElement>('i', scale).hidden = !bar;
   if (bar) $<HTMLElement>('i', scale).style.width = `${bar.px}px`;
   $<HTMLElement>('span', scale).textContent = bar?.label ?? 'Nicht maßstäblich';
+}
+
+function showAll(): void {
+  showsAll = true;
+  show(overview());
 }
 
 function toDrawing(clientX: number, clientY: number): Point {
@@ -129,6 +138,7 @@ function toDrawing(clientX: number, clientY: number): Point {
 /** Zoomt um eine Stelle auf dem Bildschirm und wechselt dabei, wenn nötig, die Zeichnung. */
 function zoom(clientX: number, clientY: number, factor: number): void {
   if (switching) return;
+  showsAll = false;
   show(zoomAt(view, toDrawing(clientX, clientY), factor, scene.limits));
   followZoom(clientX, clientY, factor);
 }
@@ -151,12 +161,17 @@ const zoomCenter = (factor: number) => {
 
 $('#zoom-in').addEventListener('click', () => zoomCenter(1.6));
 $('#zoom-out').addEventListener('click', () => zoomCenter(1 / 1.6));
-$('#zoom-all').addEventListener('click', () => show(overview()));
+$('#zoom-all').addEventListener('click', () => showAll());
 
 // Beim Ändern der Fenstergröße bleiben Bildmitte und Maßstab erhalten.
 let stageWidth = stage.clientWidth;
 new ResizeObserver(() => {
   if (!stage.clientWidth || !stage.clientHeight) return;
+  if (showsAll) {
+    stageWidth = stage.clientWidth;
+    showAll();
+    return;
+  }
   const w = (view.w * stage.clientWidth) / stageWidth;
   const h = w / aspect();
   stageWidth = stage.clientWidth;
@@ -220,6 +235,7 @@ window.addEventListener('pointermove', (e) => {
     if (d0 > 0 && d1 > 0) factor = d1 / d0;
     next = zoomAt(next, at, factor, scene.limits);
   }
+  showsAll = false;
   show(next);
   followZoom(m1.x, m1.y, factor);
 });
@@ -270,6 +286,9 @@ function render(): void {
   }
 
   renderPath();
+  const shown = partById(selected ?? scene.id);
+  const page = explained?.name.de ?? (topic ? 'Was Voyager entdeckt hat' : shown && shown.id !== ROOT_ID ? shown.name.de : '');
+  document.title = page ? `${page} – Voyager erkunden` : 'Voyager erkunden';
   const part = selected ? partById(selected) : undefined;
   panel.hidden = !part && !topic;
   hint.hidden = !panel.hidden;
@@ -352,8 +371,10 @@ async function go(id: string, select: string | null, { focus = false, from = '',
   stageWidth = stage.clientWidth;
   if (changed) {
     const box = from ? boxOf(from) : null;
-    view = box ? around(box, aspect()) : overview();
+    showsAll = !box;
+    if (box) view = around(box, aspect());
   }
+  if (showsAll) view = overview();
   show(view);
   if (push) remember();
   if (select || topic) panel.scrollTop = 0;
@@ -424,7 +445,8 @@ window.addEventListener('popstate', (e) => {
 });
 
 function openHash(): void {
-  const id = decodeURIComponent(location.hash.slice(1));
+  // IDs bestehen nur aus Kleinbuchstaben, Ziffern und Strichen. Alles andere führt zur Sonde.
+  const id = location.hash.slice(1);
   const [area, name = ''] = id.split('/');
   if (area === 'wissen') void go(ROOT_ID, null, { push: false, topic: topicById(name) ? name : ALL_TOPICS });
   else if (partById(id)) void openLink(id, false);
@@ -432,5 +454,5 @@ function openHash(): void {
 }
 
 render();
-show(view);
+show(overview());
 if (location.hash) openHash();

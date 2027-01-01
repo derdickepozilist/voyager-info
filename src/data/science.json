@@ -795,7 +795,7 @@
         },
         {
           "title": "Was Voyager gemessen hat",
-          "text": "Ein Tag dauert auf Saturn 10 Stunden 39 Minuten, auf Uranus 17 Stunden 14 Minuten und auf Neptun 16 Stunden 7 Minuten.",
+          "text": "Im Takt der Radiosignale dauert ein Tag auf Saturn 10 Stunden 39 Minuten, auf Uranus 17 Stunden 14 Minuten und auf Neptun 16 Stunden 7 Minuten.",
           "sources": [
             {
               "sourceId": "jpl-saturn-day",
@@ -803,6 +803,16 @@
             },
             {
               "sourceId": "nasa-fact-sheet",
+              "locator": null
+            }
+          ]
+        },
+        {
+          "title": "Saturns Uhr geht nach",
+          "text": "Bei Saturn liegt das Magnetfeld fast genau auf der Drehachse. Deshalb taugt es dort schlecht als Uhr. 2019 las man die Drehung aus Wellen in den Ringen ab, mit Daten der Sonde Cassini: Ein Saturntag dauert 10 Stunden 33 Minuten 38 Sekunden, knapp 6 Minuten weniger als nach den Voyager-Daten.",
+          "sources": [
+            {
+              "sourceId": "jpl-saturn-2019",
               "locator": null
             }
           ]
@@ -953,10 +963,14 @@
       "findings": [
         {
           "when": "1980",
-          "text": "Ein Saturntag dauert 10 Stunden 39 Minuten.",
+          "text": "Saturns Radiosignale kehren alle 10 Stunden 39 Minuten wieder. So lang schien ein Saturntag, bis Cassini-Daten ihn 2019 auf 10 Stunden 33 Minuten korrigierten.",
           "sources": [
             {
               "sourceId": "jpl-saturn-day",
+              "locator": null
+            },
+            {
+              "sourceId": "jpl-saturn-2019",
               "locator": null
             }
           ],

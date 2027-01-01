@@ -492,6 +492,13 @@
       "url": "https://www.jpl.nasa.gov/news/rotation-period-of-saturn-determined/",
       "retrieved": "2027-01-01"
     },
+    "jpl-saturn-2019": {
+      "title": "Scientists Finally Know What Time It Is on Saturn",
+      "publisher": "NASA/JPL",
+      "year": 2019,
+      "url": "https://www.jpl.nasa.gov/news/scientists-finally-know-what-time-it-is-on-saturn/",
+      "retrieved": "2027-01-01"
+    },
     "fischer-sed": {
       "title": "Overview of Saturn Lightning Observations (Fischer et al.)",
       "publisher": "Planetary Radio Emissions VII",
@@ -4117,8 +4124,8 @@
           "id": "bus-tape-recorder.tape-width",
           "key": "tape-width",
           "label": "Breite des Bandes",
-          "value": "½",
-          "unit": "Zoll",
+          "value": 1.27,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -4129,7 +4136,8 @@
               "sourceId": "nasa-backgrounder-1980",
               "locator": "S. 12"
             }
-          ]
+          ],
+          "note": "½ Zoll in der Quelle."
         },
         {
           "id": "bus-tape-recorder.tracks",
@@ -5978,8 +5986,8 @@
           "id": "magnetometer-boom.mast-diameter",
           "key": "mast-diameter",
           "label": "Durchmesser des Mastes",
-          "value": 9,
-          "unit": "Zoll",
+          "value": 22.9,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -5990,14 +5998,15 @@
               "sourceId": "miller-mag-boom",
               "locator": "S. 51"
             }
-          ]
+          ],
+          "note": "9 Zoll in der Quelle."
         },
         {
           "id": "magnetometer-boom.stowed-length",
           "key": "stowed-length",
           "label": "Länge des gefalteten Maststapels",
-          "value": 12,
-          "unit": "Zoll",
+          "value": 30.5,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -6009,7 +6018,7 @@
               "locator": "S. 51"
             }
           ],
-          "note": "Ohne das 14 Zoll lange Übergangsstück."
+          "note": "12 Zoll in der Quelle. Ohne das 14 Zoll (36 cm) lange Übergangsstück."
         },
         {
           "id": "magnetometer-boom.material",
@@ -8088,8 +8097,8 @@
           "id": "photopolarimeter.telescope-diameter",
           "key": "telescope-diameter",
           "label": "Teleskopdurchmesser",
-          "value": 6,
-          "unit": "Zoll",
+          "value": 15.2,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -8101,7 +8110,7 @@
               "locator": null
             }
           ],
-          "note": "Etwa 15 cm. Die NASA-Instrumentenseite nennt 0,2 m."
+          "note": "6 Zoll in der Quelle. Die NASA-Instrumentenseite nennt 0,2 m."
         },
         {
           "id": "photopolarimeter.telescope-diameter.2",
@@ -8285,8 +8294,8 @@
           "id": "pps-telescope.diameter",
           "key": "diameter",
           "label": "Durchmesser",
-          "value": 6,
-          "unit": "Zoll",
+          "value": 15.2,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -8298,7 +8307,7 @@
               "locator": null
             }
           ],
-          "note": "Etwa 15 cm."
+          "note": "6 Zoll in der Quelle."
         },
         {
           "id": "pps-telescope.type",
@@ -11995,8 +12004,8 @@
           "id": "mag-boom-canister.wall",
           "key": "wall",
           "label": "Wandstärke",
-          "value": "0,016",
-          "unit": "Zoll",
+          "value": 0.41,
+          "unit": "mm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -12008,7 +12017,7 @@
               "locator": "S. 52"
             }
           ],
-          "note": "Das sind etwa 0,4 mm."
+          "note": "0,016 Zoll in der Quelle."
         },
         {
           "id": "mag-boom-canister.mounting",
@@ -12079,8 +12088,8 @@
           "id": "mag-boom-mast.diameter",
           "key": "diameter",
           "label": "Durchmesser",
-          "value": 9,
-          "unit": "Zoll",
+          "value": 22.9,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -12092,7 +12101,7 @@
               "locator": "S. 51"
             }
           ],
-          "note": "Das sind etwa 23 cm."
+          "note": "9 Zoll in der Quelle."
         },
         {
           "id": "mag-boom-mast.bays",
@@ -12377,8 +12386,8 @@
           "id": "mag-boom-deployment.force",
           "key": "force",
           "label": "Kraft beim Ausfahren",
-          "value": 8.5,
-          "unit": "lbf",
+          "value": 38,
+          "unit": "N",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -12390,7 +12399,7 @@
               "locator": "S. 52"
             }
           ],
-          "note": "Das sind etwa 38 N."
+          "note": "8,5 lbf in der Quelle."
         }
       ],
       "gaps": [
@@ -12461,8 +12470,8 @@
           "id": "mag-boom-dampers.radius",
           "key": "radius",
           "label": "Abstand von der Mitte",
-          "value": 5,
-          "unit": "Zoll",
+          "value": 12.7,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -12474,7 +12483,7 @@
               "locator": "S. 53"
             }
           ],
-          "note": "Das sind 12,7 cm."
+          "note": "5 Zoll in der Quelle."
         }
       ],
       "gaps": []
@@ -12945,8 +12954,8 @@
           "id": "pws-housing.board",
           "key": "board",
           "label": "Dicke der Grundplatine",
-          "value": "0,062",
-          "unit": "Zoll",
+          "value": 1.6,
+          "unit": "mm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -12958,7 +12967,7 @@
               "locator": null
             }
           ],
-          "note": "Das sind etwa 1,6 mm."
+          "note": "0,062 Zoll in der Quelle."
         },
         {
           "id": "pws-housing.shielding",
@@ -13506,8 +13515,8 @@
           "id": "antenna-elements.diameter",
           "key": "diameter",
           "label": "Durchmesser",
-          "value": "0,5",
-          "unit": "Zoll",
+          "value": 1.27,
+          "unit": "cm",
           "appliesTo": [
             "voyager-1",
             "voyager-2"
@@ -13519,7 +13528,7 @@
               "locator": null
             }
           ],
-          "note": "Das sind etwa 13 mm."
+          "note": "0,5 Zoll in der Quelle."
         },
         {
           "id": "antenna-elements.material",
