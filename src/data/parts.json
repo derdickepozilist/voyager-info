@@ -79,6 +79,13 @@
       "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-084A",
       "retrieved": "2026-12-18"
     },
+    "nssdca-voyager-2": {
+      "title": "Voyager 2 (1977-076A)",
+      "publisher": "NASA NSSDCA",
+      "year": null,
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1977-076A",
+      "retrieved": "2026-11-28"
+    },
     "descanso-4": {
       "title": "Voyager Telecommunications (DESCANSO Design and Performance Summary Series, Article 4)",
       "publisher": "NASA JPL",
@@ -305,16 +312,21 @@
           "value": 721.9,
           "unit": "kg",
           "appliesTo": [
-            "voyager-1"
+            "voyager-1",
+            "voyager-2"
           ],
           "certainty": "conflicting",
           "sources": [
             {
               "sourceId": "nssdca-voyager-1",
               "locator": "Facts in Brief"
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
+              "locator": "Facts in Brief"
             }
           ],
-          "note": "Quelle ist die Seite zu Voyager 1. Sie nennt nicht, worauf sich der Wert bezieht."
+          "note": "Die Quelle nennt nicht, worauf sich der Wert bezieht."
         },
         {
           "id": "voyager.mass-current",
@@ -416,6 +428,10 @@
             {
               "sourceId": "nssdca-voyager-1",
               "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
+              "locator": null
             }
           ],
           "note": "Das PDS nennt gerundet etwa 60 cm."
@@ -461,6 +477,10 @@
             },
             {
               "sourceId": "nssdca-voyager-1",
+              "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
               "locator": null
             }
           ],
@@ -565,6 +585,10 @@
             },
             {
               "sourceId": "nssdca-voyager-1",
+              "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
               "locator": null
             },
             {
@@ -762,6 +786,147 @@
             }
           ],
           "note": "Die Sonden nutzen die beiden Kanäle umgekehrt."
+        },
+        {
+          "id": "high-gain-antenna.uplink-s",
+          "key": "uplink-s",
+          "label": "S-Band-Empfangsfrequenz",
+          "value": 2114.676697,
+          "unit": "MHz",
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 2.1.1"
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.uplink-s.2",
+          "key": "uplink-s",
+          "label": "S-Band-Empfangsfrequenz",
+          "value": 2113.3125,
+          "unit": "MHz",
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 2.1.1"
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.twta-x",
+          "key": "twta-x",
+          "label": "Aktiver X-Band-Sender",
+          "value": "X-TWTA-1 seit Oktober 1987",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.3.5"
+            }
+          ],
+          "note": "Grund war der Ausfall von X-TWTA-2."
+        },
+        {
+          "id": "high-gain-antenna.twta-x.2",
+          "key": "twta-x",
+          "label": "Aktiver X-Band-Sender",
+          "value": "X-TWTA-1 seit November 1998",
+          "unit": null,
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.3.5"
+            }
+          ],
+          "note": "Vorher lief X-TWTA-2. Der Wechsel drehte die Polarisation von rechts- auf linksdrehend zirkular."
+        },
+        {
+          "id": "high-gain-antenna.receiver-state",
+          "key": "receiver-state",
+          "label": "Zustand der Empfänger",
+          "value": "keine Störung in der Quelle genannt",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 7.2.6"
+            }
+          ],
+          "note": "Aus dem Fehlen einer Angabe abgeleitet."
+        },
+        {
+          "id": "high-gain-antenna.receiver-state.2",
+          "key": "receiver-state",
+          "label": "Zustand der Empfänger",
+          "value": "Hauptempfänger ausgefallen, Ersatzempfänger mit defektem Regelkreis",
+          "unit": null,
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 7.2.6"
+            }
+          ],
+          "note": "Die Umschaltung begann am 6. April 1978. Seitdem gelten besondere Verfahren für Befehle von der Erde."
+        },
+        {
+          "id": "high-gain-antenna.uso-state",
+          "key": "uso-state",
+          "label": "Ultrastabiler Oszillator",
+          "value": "ausgefallen im September 1992",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.3.2, Fußnote 2"
+            }
+          ]
+        },
+        {
+          "id": "high-gain-antenna.uso-state.2",
+          "key": "uso-state",
+          "label": "Ultrastabiler Oszillator",
+          "value": "kein Ausfall in der Quelle genannt",
+          "unit": null,
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 3.3.2"
+            }
+          ],
+          "note": "Aus dem Fehlen einer Angabe abgeleitet."
         },
         {
           "id": "high-gain-antenna.tx-power-x-low",
@@ -1001,6 +1166,10 @@
             {
               "sourceId": "nssdca-voyager-1",
               "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
+              "locator": null
             }
           ]
         },
@@ -1022,6 +1191,10 @@
             },
             {
               "sourceId": "nssdca-voyager-1",
+              "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
               "locator": null
             }
           ]
@@ -1077,6 +1250,10 @@
           "sources": [
             {
               "sourceId": "nssdca-voyager-1",
+              "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
               "locator": null
             }
           ],
@@ -1235,12 +1412,17 @@
           "value": 470,
           "unit": "W",
           "appliesTo": [
-            "voyager-1"
+            "voyager-1",
+            "voyager-2"
           ],
           "certainty": "conflicting",
           "sources": [
             {
               "sourceId": "nssdca-voyager-1",
+              "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
               "locator": null
             }
           ],
@@ -1321,6 +1503,10 @@
             {
               "sourceId": "nssdca-voyager-1",
               "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
+              "locator": null
             }
           ]
         },
@@ -1380,6 +1566,10 @@
             },
             {
               "sourceId": "nssdca-voyager-1",
+              "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
               "locator": null
             }
           ],
@@ -1652,6 +1842,10 @@
             {
               "sourceId": "nssdca-voyager-1",
               "locator": null
+            },
+            {
+              "sourceId": "nssdca-voyager-2",
+              "locator": null
             }
           ],
           "note": "Die Quelle beschreibt, wie weit der Ausleger von der Sonde absteht."
@@ -1792,15 +1986,27 @@
           "value": 1,
           "unit": "°/s",
           "appliesTo": [
-            "voyager-1",
-            "voyager-2"
+            "voyager-1"
           ],
           "certainty": "documented",
           "sources": [
             {
               "sourceId": "pds-host-1",
               "locator": null
-            },
+            }
+          ]
+        },
+        {
+          "id": "scan-platform.slew-rate-max.2",
+          "key": "slew-rate-max",
+          "label": "Höchste Schwenkrate",
+          "value": 1,
+          "unit": "°/s",
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
             {
               "sourceId": "pds-host-2",
               "locator": null
@@ -2103,7 +2309,8 @@
           "value": "800 × 800",
           "unit": "Pixel",
           "appliesTo": [
-            "voyager-1"
+            "voyager-1",
+            "voyager-2"
           ],
           "certainty": "documented",
           "sources": [
@@ -2113,6 +2320,14 @@
             },
             {
               "sourceId": "pds-wa1",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-na2",
+              "locator": null
+            },
+            {
+              "sourceId": "pds-wa2",
               "locator": null
             }
           ]
@@ -2403,6 +2618,42 @@
               "locator": null
             }
           ]
+        },
+        {
+          "id": "photopolarimeter.faults",
+          "key": "faults",
+          "label": "Bekannte Störungen",
+          "value": "Starker Empfindlichkeitsverlust vor und während der Jupiter-Begegnung",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-pps",
+              "locator": null
+            }
+          ],
+          "note": "Vor Saturn abgeschaltet."
+        },
+        {
+          "id": "photopolarimeter.faults.2",
+          "key": "faults",
+          "label": "Bekannte Störungen",
+          "value": "Zwei Hardwarefehler, sie schränkten Analysator und Filter ein",
+          "unit": null,
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "pds-pps",
+              "locator": null
+            }
+          ],
+          "note": "Nach Jupiter waren nur noch drei Filterstellungen und vier von acht Analysatorstellungen in Gebrauch."
         },
         {
           "id": "photopolarimeter.mass",
@@ -2794,7 +3045,9 @@
           ]
         }
       ],
-      "gaps": [],
+      "gaps": [
+        "Für Voyager 2 nennen die geprüften Quellen keine heutige Leistung des Drehmotors."
+      ],
       "status": {
         "voyager-1": {
           "state": "off",
@@ -3019,6 +3272,41 @@
             {
               "sourceId": "pds-mag",
               "locator": null
+            }
+          ]
+        },
+        {
+          "id": "magnetometer.faults",
+          "key": "faults",
+          "label": "Bekannte Störungen",
+          "value": "keine in der Quelle genannt",
+          "unit": null,
+          "appliesTo": [
+            "voyager-1"
+          ],
+          "certainty": "approximate",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 1"
+            }
+          ],
+          "note": "Aus dem Fehlen einer Angabe abgeleitet."
+        },
+        {
+          "id": "magnetometer.faults.2",
+          "key": "faults",
+          "label": "Bekannte Störungen",
+          "value": "anhaltendes Rauschen durch die Sonde und andere Instrumente",
+          "unit": null,
+          "appliesTo": [
+            "voyager-2"
+          ],
+          "certainty": "documented",
+          "sources": [
+            {
+              "sourceId": "descanso-4",
+              "locator": "Abschnitt 1"
             }
           ]
         },
