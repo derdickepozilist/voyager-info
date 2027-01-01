@@ -3,12 +3,23 @@
 `parts.json` enthält die Teile der Sonden, ihre Werte und die Quellen.
 
 - `sources`: Quellen nach ID. `retrieved` ist das Datum der gelesenen Fassung.
-- `parts[]`: `id` ist stabil und passt zur Gruppen-ID im SVG. `parentId` verweist auf das übergeordnete Teil. `gaps` nennt bekannte Lücken.
+- `parts[]`: `id` ist stabil und passt zur Gruppen-ID im SVG. `parentId` verweist auf das übergeordnete Teil. `gaps` nennt bekannte Lücken, als Text oder als offene Frage (siehe unten).
 - `specs[]`: `value` ist eine Zahl, ein Text oder `{ min, max }`. `unit` ist `null`, wenn der Wert eine Anzahl ist oder der Text die Einheit schon enthält.
+- `basis`: `measured` oder `specified`, wenn die Quelle Messung und Forderung unterscheidet.
 - `appliesTo`: nennt die Sonde, für die der Wert gilt oder belegt ist.
 - Abweichung zwischen den Sonden: Derselbe `key` steht je einmal mit `["voyager-1"]` und `["voyager-2"]` da. Jeder `key` deckt beide Sonden ab. Einzige Ausnahme ist `motor-power` bei `low-energy-particles`, siehe dort `gaps`.
 - `sources[]` an Werten: `sourceId` und, wenn bekannt, `locator` (Seite, Abschnitt oder Tabelle).
 - `status`: Zustand eines Instruments je Sonde. Stand siehe `statusAsOf`.
+
+## Detailstufen
+
+- `kind`: `spacecraft`, `assembly`, `component`, `instrument`, `layer` oder `feature`. Das ist nur eine Beschriftung, die Tiefe des Baums ist frei.
+- `drawing`: eigene, feinere Zeichnung des Teils in `src/drawings/`. `unitsPerMeter` ist `null`, wenn sie nicht maßstäblich ist. `note` steht neben der Zeichnung.
+- Offene Frage in `gaps`: `question`, `checkedSources` (wo gesucht wurde) und `checkedAt`. `status` ist `open` oder `source-located`. Im zweiten Fall nennt `leadSourceId` eine bekannte, aber nicht zugängliche Quelle.
+
+**Neue Stufe anlegen:** Teile mit `parentId` eintragen, eine Zeichnung mit `<g data-part-id="…" class="part">` je Teil in `src/drawings/` ablegen und beim übergeordneten Teil `drawing` setzen. Am Programm ändert sich nichts.
+
+## Sicherheit der Werte
 
 `certainty` hat drei Stufen:
 

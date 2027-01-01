@@ -1,10 +1,13 @@
 import './style.css';
 import drawing from './assets/voyager.svg?raw';
-import { data, partById } from './data';
+import { data, hasDrawing, homeOf, partById, pathTo, ROOT_ID } from './data';
 import { PROBE_NAMES, type Probe } from './data/types';
 import { formatDate, renderPanel } from './panel';
 import { starfield } from './stars';
-import { fit, keepInside, scaleBar, zoomAt, type Box, type Point } from './viewport';
+import {
+  around, fit, keepInside, ROOT_LIMITS, scaleBar, shouldEnter, shouldLeave, UNITS_PER_METER, zoomAt,
+  type Box, type Limits, type Point,
+} from './viewport';
 
 const $ = <T extends Element>(selector: string, root: ParentNode = document): T => {
   const node = root.querySelector<T>(selector);
@@ -14,29 +17,105 @@ const $ = <T extends Element>(selector: string, root: ParentNode = document): T 
 
 $('#sky').innerHTML = starfield();
 const stage = $<HTMLElement>('#stage');
-stage.innerHTML = drawing;
-const svg = $<SVGSVGElement>('svg', stage);
 const panel = $<HTMLElement>('#panel');
 const panelBody = $<HTMLElement>('#panel-body');
 const hint = $<HTMLElement>('#hint');
 const scale = $<HTMLElement>('#scale');
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-svg.setAttribute('preserveAspectRatio', 'none');
-svg.setAttribute('role', 'group');
-svg.setAttribute('aria-label', 'Zeichnung der Voyager-Sonde');
+// ---------- Zeichnungen ----------
+/** Die gerade gezeigte Zeichnung: die Sonde oder ein Teil mit eigener Zeichnung. */
+interface Scene {
+  id: string;
+  svg: SVGSVGElement;
+  whole: Box;
+  limits: Limits;
+  unitsPerMeter: number | null;
+  parts: SVGGElement[];
+}
+
+// Feinere Zeichnungen lädt der Browser erst, wenn sie gebraucht werden.
+const loaders = import.meta.glob<string>('./drawings/*.svg', { query: '?raw', import: 'default' });
+const loaded = new Map<string, Promise<string>>();
+function load(id: string): Promise<string> {
+  const known = loaded.get(id);
+  if (known) return known;
+  const loader = loaders[`./drawings/${partById(id)?.drawing?.src}`];
+  const markup = id === ROOT_ID ? Promise.resolve(drawing) : loader ? loader() : Promise.reject(new Error(`Zeichnung fehlt: ${id}`));
+  loaded.set(id, markup);
+  markup.catch(() => loaded.delete(id));
+  return markup;
+}
+
+// In Detailzeichnungen kann ein Teil aus mehreren Gruppen bestehen.
+const partId = (g: Element): string => (g as SVGGElement).dataset.partId ?? g.id;
+
+function mount(id: string, markup: string): Scene {
+  stage.innerHTML = markup;
+  const svg = $<SVGSVGElement>('svg', stage);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('role', 'group');
+  const { x, y, width, height } = svg.viewBox.baseVal;
+  const root = id === ROOT_ID;
+  const parts = [...svg.querySelectorAll<SVGGElement>('g.part')];
+  const seen = new Set<string>();
+  for (const g of parts) {
+    g.prepend(document.createElementNS('http://www.w3.org/2000/svg', 'title'));
+    if (seen.has(partId(g))) {
+      g.setAttribute('aria-hidden', 'true');
+      continue;
+    }
+    seen.add(partId(g));
+    g.setAttribute('role', 'button');
+    g.setAttribute('tabindex', '0');
+    g.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      select(partId(g), true);
+    });
+  }
+  return {
+    id, svg, parts,
+    whole: { x, y, w: width, h: height },
+    limits: root ? ROOT_LIMITS : { min: width / 400, max: Math.max(width, height) * 20 },
+    unitsPerMeter: root ? UNITS_PER_METER : (partById(id)?.drawing?.unitsPerMeter ?? null),
+  };
+}
+
+const groupsOf = (id: string) => scene.parts.filter((g) => partId(g) === id);
+
+/** Umriss eines Teils in der aktuellen Zeichnung. */
+function boxOf(id: string): Box | null {
+  const boxes = groupsOf(id).map((g) => g.getBBox());
+  if (!boxes.length) return null;
+  const x = Math.min(...boxes.map((b) => b.x));
+  const y = Math.min(...boxes.map((b) => b.y));
+  return { x, y, w: Math.max(...boxes.map((b) => b.x + b.width)) - x, h: Math.max(...boxes.map((b) => b.y + b.height)) - y };
+}
 
 // ---------- Ausschnitt ----------
-const { x, y, width, height } = svg.viewBox.baseVal;
-const whole: Box = { x, y, w: width, h: height };
 const aspect = () => stage.clientWidth / stage.clientHeight;
-let view = fit(whole, aspect());
+let scene = mount(ROOT_ID, drawing);
+
+/** Ganze Zeichnung. Detailzeichnungen bleiben dabei frei von Kopfzeile und Knöpfen. */
+function overview(): Box {
+  if (scene.id === ROOT_ID) return fit(scene.whole, aspect());
+  const { clientWidth: w, clientHeight: h } = stage;
+  const head = $<HTMLElement>('header').offsetHeight + 16;
+  const foot = 80;
+  const free = Math.max(h - head - foot, h * 0.3);
+  const k = Math.max(scene.whole.w / w, scene.whole.h / free);
+  return { x: scene.whole.x + (scene.whole.w - w * k) / 2, y: scene.whole.y + scene.whole.h / 2 - (head + free / 2) * k, w: w * k, h: h * k };
+}
+let view = fit(scene.whole, aspect());
 
 function show(next: Box): void {
-  view = keepInside(next, whole);
-  svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
-  const bar = scaleBar(view.w / stage.clientWidth, scale.clientWidth);
-  $<HTMLElement>('i', scale).style.width = `${bar.px}px`;
-  $<HTMLElement>('span', scale).textContent = bar.label;
+  view = keepInside(next, scene.whole);
+  scene.svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
+  const bar = scene.unitsPerMeter ? scaleBar(view.w / stage.clientWidth, scale.clientWidth, scene.unitsPerMeter) : null;
+  $<HTMLElement>('i', scale).hidden = !bar;
+  if (bar) $<HTMLElement>('i', scale).style.width = `${bar.px}px`;
+  $<HTMLElement>('span', scale).textContent = bar?.label ?? 'Nicht maßstäblich';
 }
 
 function toDrawing(clientX: number, clientY: number): Point {
@@ -47,12 +126,32 @@ function toDrawing(clientX: number, clientY: number): Point {
   };
 }
 
-const zoomCenter = (factor: number) =>
-  show(zoomAt(view, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, factor));
+/** Zoomt um eine Stelle auf dem Bildschirm und wechselt dabei, wenn nötig, die Zeichnung. */
+function zoom(clientX: number, clientY: number, factor: number): void {
+  if (switching) return;
+  show(zoomAt(view, toDrawing(clientX, clientY), factor, scene.limits));
+  followZoom(clientX, clientY, factor);
+}
+
+function followZoom(clientX: number, clientY: number, factor: number): void {
+  if (factor > 1) {
+    const target = document.elementFromPoint(clientX, clientY)?.closest('g.part');
+    const id = target && stage.contains(target) ? partId(target) : null;
+    const box = id && hasDrawing(id) ? boxOf(id) : null;
+    if (id && box && shouldEnter(box, view)) void go(id, selected && id);
+  } else if (factor < 1 && scene.id !== ROOT_ID && shouldLeave(scene.whole, view)) {
+    void go(homeOf(scene.id), selected && scene.id, { from: scene.id });
+  }
+}
+
+const zoomCenter = (factor: number) => {
+  const r = stage.getBoundingClientRect();
+  zoom(r.left + r.width / 2, r.top + r.height / 2, factor);
+};
 
 $('#zoom-in').addEventListener('click', () => zoomCenter(1.6));
 $('#zoom-out').addEventListener('click', () => zoomCenter(1 / 1.6));
-$('#zoom-all').addEventListener('click', () => show(fit(whole, aspect())));
+$('#zoom-all').addEventListener('click', () => show(overview()));
 
 // Beim Ändern der Fenstergröße bleiben Bildmitte und Maßstab erhalten.
 let stageWidth = stage.clientWidth;
@@ -70,7 +169,7 @@ stage.addEventListener(
     e.preventDefault();
     const px = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
     // ctrlKey meldet der Browser auch beim Aufziehen auf dem Trackpad.
-    show(zoomAt(view, toDrawing(e.clientX, e.clientY), Math.exp(-px * (e.ctrlKey ? 0.01 : 0.0016))));
+    zoom(e.clientX, e.clientY, Math.exp(-px * (e.ctrlKey ? 0.01 : 0.0016)));
   },
   { passive: false },
 );
@@ -94,7 +193,7 @@ stage.addEventListener('pointerdown', (e) => {
 
 window.addEventListener('pointermove', (e) => {
   const last = pointers.get(e.pointerId);
-  if (!last) return;
+  if (!last || switching) return;
   const now = { x: e.clientX, y: e.clientY };
   if (!moved) {
     if (Math.hypot(now.x - start.x, now.y - start.y) < DRAG_THRESHOLD) return;
@@ -111,15 +210,18 @@ window.addEventListener('pointermove', (e) => {
   const m0 = mid(a0, b0);
   const m1 = mid(a1, b1);
   const k = view.w / stage.clientWidth;
+  let factor = 1;
   let next = { ...view, x: view.x - (m1.x - m0.x) * k, y: view.y - (m1.y - m0.y) * k };
   if (b0 && b1) {
     const d0 = Math.hypot(a0.x - b0.x, a0.y - b0.y);
     const d1 = Math.hypot(a1.x - b1.x, a1.y - b1.y);
     const r = stage.getBoundingClientRect();
     const at = { x: next.x + (m1.x - r.left) * k, y: next.y + (m1.y - r.top) * k };
-    if (d0 > 0 && d1 > 0) next = zoomAt(next, at, d1 / d0);
+    if (d0 > 0 && d1 > 0) factor = d1 / d0;
+    next = zoomAt(next, at, factor, scene.limits);
   }
   show(next);
+  followZoom(m1.x, m1.y, factor);
 });
 
 const release = (e: PointerEvent) => {
@@ -130,7 +232,6 @@ window.addEventListener('pointerup', release);
 window.addEventListener('pointercancel', release);
 
 // ---------- Sonde und Auswahl ----------
-const parts = [...svg.querySelectorAll<SVGGElement>('g.part')];
 const probeButtons = [...document.querySelectorAll<HTMLButtonElement>('#probes button')];
 const instruments = data.parts.filter((p) => p.status);
 let probe: Probe = 'voyager-1';
@@ -141,23 +242,121 @@ function render(): void {
   const running = instruments.filter((p) => p.status?.[probe].state === 'on').length;
   $('#running').textContent = `${running} von ${instruments.length} Instrumenten in Betrieb`;
   $('#as-of').textContent = `Stand ${formatDate(data.statusAsOf)}`;
-  svg.setAttribute('aria-label', `Zeichnung von ${PROBE_NAMES[probe]}`);
+  const root = scene.id === ROOT_ID;
+  const own = partById(scene.id)?.drawing;
+  scene.svg.setAttribute('aria-label', root ? `Zeichnung von ${PROBE_NAMES[probe]}` : `Zeichnung: ${partById(scene.id)?.name.de}`);
+  $<HTMLElement>('#legend').hidden = !root;
+  $<HTMLElement>('#drawing-note').hidden = !own;
+  $('#drawing-note').textContent = own?.note ?? '';
+  $('#zoom-all').textContent = root ? 'Ganze Sonde' : 'Alles zeigen';
+  hint.textContent = root ? 'Klicke auf ein Teil der Sonde, zum Beispiel auf die Schüssel.' : 'Klicke auf ein Teil der Zeichnung.';
 
-  for (const g of parts) {
-    const part = partById(g.id);
+  for (const g of scene.parts) {
+    const id = partId(g);
+    const part = partById(id);
     const state = part?.status?.[probe].state;
-    const name = (part?.name.de ?? g.id) + (state ? (state === 'on' ? ', in Betrieb' : ', abgeschaltet') : '');
+    const name = (part?.name.de ?? id) + (state ? (state === 'on' ? ', in Betrieb' : ', abgeschaltet') : '');
     g.classList.toggle('on', state === 'on');
-    g.classList.toggle('selected', g.id === selected);
-    g.setAttribute('aria-pressed', String(g.id === selected));
-    g.setAttribute('aria-label', name);
+    g.classList.toggle('selected', id === selected);
+    if (g.hasAttribute('role')) {
+      g.setAttribute('aria-pressed', String(id === selected));
+      g.setAttribute('aria-label', name);
+    }
     $('title', g).textContent = name;
   }
 
+  renderPath();
   const part = selected ? partById(selected) : undefined;
   panel.hidden = !part;
   hint.hidden = Boolean(part);
-  if (part) renderPanel(panelBody, part, probe, (id) => select(id, true));
+  if (part) {
+    const deeper = part.id !== scene.id && hasDrawing(part.id) && part.id !== ROOT_ID;
+    renderPanel(panelBody, part, probe, open, deeper ? () => void go(part.id, part.id, { focus: true }) : undefined);
+  }
+}
+
+/** Pfad wie „Sonde › Schüssel › Subreflektor“. Jede Stufe führt dorthin zurück. */
+function renderPath(): void {
+  const path = pathTo(selected ?? scene.id);
+  const nav = $<HTMLElement>('#path');
+  nav.hidden = path.length < 2;
+  nav.replaceChildren(
+    ...path.map((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = p.id === ROOT_ID ? 'Sonde' : p.name.de;
+      if (i === path.length - 1) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', () => void (p.id === ROOT_ID ? go(ROOT_ID, null) : openLink(p.id)));
+      return b;
+    }),
+  );
+}
+
+// ---------- Wechsel der Zeichnung ----------
+/** Sperrt Zoomgesten, solange die Zeichnung wechselt. */
+let switching = false;
+/** Nummer des letzten Wechsels. Ältere, noch ladende Wechsel verfallen. */
+let latest = 0;
+interface Place { scene: string; selected: string | null }
+
+/** Schreibt die Stelle in die Adresse, damit sie sich verlinken lässt. */
+function remember(): void {
+  const id = selected ?? (scene.id === ROOT_ID ? null : scene.id);
+  const hash = id ? `#${id}` : '';
+  const last = history.state as Place | null;
+  if (location.hash === hash && last?.scene === scene.id) return;
+  history.pushState({ scene: scene.id, selected } satisfies Place, '', hash || location.pathname + location.search);
+}
+
+async function go(id: string, select: string | null, { focus = false, from = '', push = true } = {}): Promise<void> {
+  const run = ++latest;
+  const changed = id !== scene.id;
+  if (changed) {
+    switching = true;
+    $<HTMLElement>('#error').hidden = true;
+    try {
+      const markup = await load(id);
+      if (run !== latest) return;
+      const inward = pathTo(id).some((p) => p.id === scene.id);
+      pointers.clear();
+      stage.classList.remove('dragging');
+      scene = mount(id, markup);
+      if (!calm.matches) {
+        scene.svg.animate([{ opacity: 0, transform: `scale(${inward ? 0.92 : 1.08})` }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
+      }
+      // Der Rest einer Scrollbewegung soll nicht gleich weiterspringen.
+      setTimeout(() => { if (run === latest) switching = false; }, 350);
+    } catch {
+      if (run !== latest) return;
+      switching = false;
+      $('#error').textContent = 'Die genauere Zeichnung ließ sich nicht laden. Bitte versuche es noch einmal.';
+      $<HTMLElement>('#error').hidden = false;
+      return;
+    }
+  } else {
+    switching = false;
+  }
+  selected = select;
+  // Erst die Infotafel zeigen, weil sie die Zeichenfläche schmaler macht.
+  render();
+  stageWidth = stage.clientWidth;
+  if (changed) {
+    const box = from ? boxOf(from) : null;
+    view = box ? around(box, aspect()) : overview();
+  }
+  show(view);
+  if (push) remember();
+  if (select) panel.scrollTop = 0;
+  if (focus && select) $<HTMLElement>('h2', panelBody).focus();
+}
+
+/** Öffnet ein Teil: mit eigener Zeichnung von innen, sonst dort, wo es zu sehen ist. */
+const openLink = (id: string, push = true) => go(hasDrawing(id) ? id : homeOf(id), id, { focus: push, push });
+
+/** Öffnet ein Teil aus der Infotafel und bleibt, wenn möglich, in der Zeichnung. */
+function open(id: string): void {
+  if (id === scene.id || groupsOf(id).length) select(id, true);
+  else void go(homeOf(id), id, { focus: true });
 }
 
 function select(id: string | null, focusPanel = false): void {
@@ -165,23 +364,15 @@ function select(id: string | null, focusPanel = false): void {
   const hadFocus = panel.contains(document.activeElement);
   selected = id;
   render();
+  remember();
   if (id) {
+    // Die feinere Zeichnung schon laden, während man die Infotafel liest.
+    if (hasDrawing(id)) load(id).catch(() => undefined);
     panel.scrollTop = 0;
     if (focusPanel) $<HTMLElement>('h2', panelBody).focus();
   } else if (previous && hadFocus) {
-    parts.find((g) => g.id === previous)?.focus();
+    groupsOf(previous)[0]?.focus();
   }
-}
-
-for (const g of parts) {
-  g.setAttribute('role', 'button');
-  g.setAttribute('tabindex', '0');
-  g.prepend(document.createElementNS('http://www.w3.org/2000/svg', 'title'));
-  g.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault();
-    select(g.id, true);
-  });
 }
 
 for (const b of probeButtons) {
@@ -193,12 +384,26 @@ for (const b of probeButtons) {
 
 stage.addEventListener('click', (e) => {
   if (moved) return;
-  select((e.target as Element).closest('g.part')?.id ?? null);
+  const g = (e.target as Element).closest('g.part');
+  select(g ? partId(g) : null);
 });
 $('#close').addEventListener('click', () => select(null));
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && selected) select(null);
 });
 
+window.addEventListener('popstate', (e) => {
+  const place = e.state as Place | null;
+  if (place && partById(place.scene)) void go(place.scene, place.selected, { push: false });
+  else openHash();
+});
+
+function openHash(): void {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (partById(id)) void openLink(id, false);
+  else void go(ROOT_ID, null, { push: false });
+}
+
 render();
 show(view);
+if (location.hash) openHash();

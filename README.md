@@ -21,6 +21,12 @@ Belegt sind die Maße von Bus, Schüssel, Generatoren, Instrumentenausleger, Mag
 
 Im Dark Mode des Systems steht die Sonde vor einem Sternenhimmel aus `src/stars.ts`. Die Sterne sind zufällig verteilt und zeigen keine echten Sternbilder.
 
+## Detailstufen
+
+Wer weit genug in ein Teil hineinzoomt oder in der Infotafel „Genauer ansehen“ wählt, kommt zu dessen eigener Zeichnung. Zurück geht es durch Herauszoomen oder über den Pfad oben links. Die Adresse zeigt immer das aktuelle Teil, zum Beispiel `#hga-subreflector`.
+
+Bisher gibt es diese Stufen für die Schüssel, ihren Hauptreflektor und ihren Subreflektor. Die Zeichnungen in `src/drawings/` entstehen mit `npm run draw` aus `scripts/draw-details.mjs` und werden erst bei Bedarf geladen. Gestrichelte Linien zeigen angenommene Maße. Wie eine neue Stufe entsteht, steht in `src/data/README.md`.
+
 ## Voyager 1 und 2
 
 Beide Sonden sind baugleich, deshalb gibt es eine Zeichnung für beide. Der Wechsler ändert, welche Instrumente als laufend markiert sind, und hebt in der Infotafel die Werte der gewählten Sonde hervor. Weichen die Sonden ab, stehen immer die Werte beider nebeneinander.

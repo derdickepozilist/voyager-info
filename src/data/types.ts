@@ -24,6 +24,8 @@ export interface Spec {
   unit: string | null;
   appliesTo: Probe[];
   certainty: 'documented' | 'approximate' | 'conflicting';
+  /** Nur gesetzt, wenn die Quelle Messung und Forderung unterscheidet. */
+  basis?: 'measured' | 'specified';
   sources: Citation[];
   note?: string;
 }
@@ -36,6 +38,25 @@ export interface Status {
   note?: string;
 }
 
+/** Offene Frage mit der Angabe, wo gesucht wurde. */
+export interface Gap {
+  question: string;
+  status: 'open' | 'source-located';
+  checkedSources: string[];
+  checkedAt: string;
+  /** Nächste Spur: Quelle ist bekannt, aber nicht zugänglich. */
+  leadSourceId?: string;
+}
+
+/** Eigene, feinere Zeichnung eines Teils in src/drawings. */
+export interface Drawing {
+  src: string;
+  view: 'front' | 'side' | 'section' | 'cutaway';
+  /** SVG-Einheiten je Meter, null bei nicht maßstäblichen Zeichnungen. */
+  unitsPerMeter: number | null;
+  note: string;
+}
+
 export interface Part {
   id: string;
   kind: string;
@@ -44,7 +65,8 @@ export interface Part {
   summary: string;
   summarySources: Citation[];
   specs: Spec[];
-  gaps: string[];
+  gaps: (string | Gap)[];
+  drawing?: Drawing;
   status?: Record<Probe, Status>;
 }
 
