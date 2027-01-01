@@ -79,6 +79,25 @@ h2 { font-size: 24px; line-height: 1.25; font-weight: 600; padding-right: 44px; 
 .note.deeper { margin-top: 16px; }
 .gap.open { padding-left: 10px; border-left: 2px dashed var(--muted); }
 .gap { margin-top: 8px; font-size: 14px; }
+figure { margin: 20px 0 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+figure text { font-size: 13px; fill: var(--ink); }
+figure .f-title { font-size: 15px; font-weight: 600; }
+figure .f-small { font-size: 12px; fill: var(--muted); }
+figure .f-accent { fill: var(--mark); font-weight: 600; }
+.f-body { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5px; }
+.f-line, .f-lead, .f-rule, .f-axis, .f-search, .f-turn, .f-light { fill: none; stroke: var(--ink); stroke-width: 1.5px; }
+.f-lead { stroke: var(--muted); stroke-width: 1px; }
+.f-rule { stroke: var(--rule); stroke-width: 1px; }
+.f-axis { stroke: var(--muted); stroke-width: 1px; stroke-dasharray: 7 3 1 3; }
+.f-search { stroke: var(--muted); stroke-dasharray: 4 4; }
+.f-open { stroke-dasharray: 4 3; }
+.f-light { stroke: var(--mark); }
+.f-mark { fill: var(--mark); }
+.f-head { fill: var(--ink); }
+.f-sun, .f-star { fill: #e0a52e; }
+.f-ray { stroke: #e0a52e; stroke-width: 2px; stroke-linecap: round; }
 dl { margin-top: 20px; }
 .spec { padding: 10px 0; border-top: 1px solid var(--rule); }
 dt { font-size: 14px; color: var(--muted); }

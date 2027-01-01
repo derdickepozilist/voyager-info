@@ -57,6 +57,14 @@ export interface Drawing {
   note: string;
 }
 
+/** Erklärende Zeichnung in der Infotafel, Datei in src/figures. */
+export interface Figure {
+  src: string;
+  alt: string;
+  caption: string;
+  sources: Citation[];
+}
+
 export interface Part {
   id: string;
   kind: string;
@@ -67,6 +75,7 @@ export interface Part {
   specs: Spec[];
   gaps: (string | Gap)[];
   drawing?: Drawing;
+  figure?: Figure;
   /** IDs verwandter Teile an anderen Ästen des Baums. */
   related?: string[];
   status?: Record<Probe, Status>;
