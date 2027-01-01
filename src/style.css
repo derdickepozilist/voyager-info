@@ -26,17 +26,31 @@ h1, h2, h3, p, dl, dd, ol { margin: 0; }
 #stage svg { display: block; width: 100%; height: 100%; }
 .hairline, .ink { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .ink { stroke-width: 0.8px; }
+/* Punkte mit fester Größe zeigen den Betriebszustand der Instrumente. */
+.marker, .marker-edge { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.marker-edge { stroke: #dfe4e1; stroke-width: 9px; }
+.marker { stroke: #26323a; stroke-width: 5px; }
+.on .marker-edge { stroke: #14532d; stroke-width: 11px; }
+.on .marker { stroke: #35d07f; stroke-width: 8px; }
 .part { cursor: pointer; outline: none; }
 .part:hover { filter: brightness(1.07); }
 .part:focus-visible, .part.selected { filter: drop-shadow(0 0 1px var(--mark)) drop-shadow(0 0 1px var(--mark)) drop-shadow(0 0 2px var(--mark)); }
 
 header { position: absolute; top: 16px; left: 16px; padding: 8px 12px; border-radius: 4px; background: var(--veil); pointer-events: none; }
 h1 { font-size: 28px; line-height: 1.2; font-weight: 600; }
-#hint { max-width: 30ch; margin-top: 4px; }
+#hint { max-width: 30ch; margin-top: 10px; }
 
 #controls { position: absolute; left: 28px; bottom: 24px; display: flex; align-items: flex-end; gap: 6px; }
 button { font: inherit; color: inherit; background: var(--sheet); border: 1px solid var(--ink); border-radius: 4px; min-width: 40px; height: 40px; padding: 0 12px; cursor: pointer; }
 button:hover { background: var(--hover); }
+#probes { display: flex; margin-top: 10px; pointer-events: auto; }
+#probes button:first-child { border-radius: 4px 0 0 4px; }
+#probes button:last-child { border-radius: 0 4px 4px 0; margin-left: -1px; }
+#probes button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
+#legend { margin-top: 10px; font-size: 14px; }
+#as-of { display: block; color: var(--muted); }
+.dot { display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 50%; background: #26323a; border: 2px solid #dfe4e1; outline: 1px solid var(--muted); }
+.dot.on { background: #35d07f; border-color: #14532d; outline: none; }
 :is(button, a, h2):focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
 #scale { width: 140px; margin-right: 12px; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
 #scale span { display: block; }
@@ -46,13 +60,30 @@ button:hover { background: var(--hover); }
 #close { position: absolute; top: 20px; right: 20px; border-color: transparent; background: none; font-size: 24px; line-height: 1; padding: 0; }
 h2 { font-size: 24px; line-height: 1.25; font-weight: 600; padding-right: 44px; text-wrap: balance; outline: none; }
 .english { color: var(--muted); }
-.summary, .empty { margin-top: 16px; }
+.parent { margin-top: 8px; font-size: 14px; }
+.summary { margin-top: 16px; }
+.part-link { min-width: 0; height: auto; padding: 0; border: 0; background: none; color: var(--link); text-align: left; text-decoration: underline; }
+.part-link:hover { background: none; }
+.children { margin: 8px 0 0; padding: 0; list-style: none; }
+.children li { margin-top: 4px; }
+.gap { margin-top: 8px; font-size: 14px; }
 dl { margin-top: 20px; }
 .spec { padding: 10px 0; border-top: 1px solid var(--rule); }
 dt { font-size: 14px; color: var(--muted); }
-dd { font-size: 19px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-dd.text { font-size: 16px; }
-dd.note { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.value { display: block; font-size: 19px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.value.text { font-size: 16px; }
+.value.none { font-size: 16px; color: var(--muted); }
+.note { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.tag { margin-left: 8px; font-size: 14px; color: var(--muted); }
+dd + dd:not(.probe, .note) { margin-top: 10px; }
+.split .value { font-size: 17px; }
+.split .value.text, .split .value.none { font-size: 16px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.split dt, .split > .note { grid-column: 1 / -1; }
+.probe { min-width: 0; overflow-wrap: break-word; margin-top: 4px; padding-top: 4px; border-top: 2px solid var(--rule); }
+.probe.current { border-top-color: var(--mark); }
+.probe-name { font-size: 14px; }
+.current .probe-name { font-weight: 600; }
 a { color: var(--link); }
 .refs { white-space: nowrap; }
 .refs a { font-size: 12px; margin-left: 6px; padding: 2px 3px; vertical-align: 0.35em; text-decoration: none; }

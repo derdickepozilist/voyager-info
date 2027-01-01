@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import drawing from '../src/assets/voyager.svg?raw';
-import { drawnPartNames, placeholderParts } from '../src/data/placeholder-parts';
+import { data, partById, specRows } from '../src/data';
+import { PROBES, type Part, type Spec } from '../src/data/types';
 import { fit, scaleBar, zoomAt } from '../src/viewport';
 
 describe('Ausschnitt', () => {
@@ -33,18 +34,28 @@ describe('Ausschnitt', () => {
 describe('Zeichnung und Daten', () => {
   const ids = [...drawing.matchAll(/<g id="([^"]+)" class="part">/g)].map((m) => m[1]!);
 
-  it('hat für jede Gruppe eine eindeutige ID und einen Namen', () => {
-    expect(new Set(ids).size).toBe(ids.length);
-    expect([...ids].sort()).toEqual(Object.keys(drawnPartNames).sort());
+  it('zeichnet jedes Teil aus den Daten genau einmal', () => {
+    const expected = data.parts.filter((p) => p.parentId !== null).map((p) => p.id);
+    expect([...ids].sort()).toEqual(expected.sort());
   });
 
   it('belegt jede Angabe mit einer vorhandenen Quelle', () => {
-    for (const part of placeholderParts.parts) {
-      expect(ids).toContain(part.id);
-      for (const spec of part.specs) {
-        expect(spec.sourceIds.length).toBeGreaterThan(0);
-        for (const id of spec.sourceIds) expect(placeholderParts.sources).toHaveProperty(id);
-      }
+    for (const part of data.parts) {
+      if (part.parentId) expect(partById(part.parentId), part.id).toBeDefined();
+      const cited = [part.summarySources, ...part.specs.map((s) => s.sources), ...PROBES.flatMap((p) => part.status?.[p].sources ?? [])];
+      for (const c of cited.flat()) expect(data.sources).toHaveProperty([c.sourceId]);
+      for (const spec of part.specs) expect(spec.sources.length, spec.id).toBeGreaterThan(0);
     }
+  });
+
+  it('trennt gemeinsame Werte von Werten einzelner Sonden', () => {
+    const spec = (key: string, value: number, appliesTo: Spec['appliesTo']) => ({ key, value, appliesTo }) as Spec;
+    const rows = specRows({
+      specs: [spec('a', 1, ['voyager-1', 'voyager-2']), spec('b', 2, ['voyager-1']), spec('b', 3, ['voyager-2'])],
+    } as Part);
+    expect(rows.map((r) => r.key)).toEqual(['a', 'b']);
+    expect(rows[0]!.shared.map((s) => s.value)).toEqual([1]);
+    expect(rows[1]!.shared).toEqual([]);
+    expect(PROBES.map((p) => rows[1]!.only[p].map((s) => s.value))).toEqual([[2], [3]]);
   });
 });

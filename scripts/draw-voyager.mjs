@@ -162,6 +162,9 @@ function lattice(a, b, r, bays, d, color) {
   return struts(seg, d, color);
 }
 
+// Punkt fester Bildschirmgröße, der den Betriebszustand zeigt.
+const marker = (p) => ['marker-edge', 'marker'].map((c) => `<path class="${c}" d="M${xy(P(p))}h0"/>`).join('');
+
 // ---------- Bauteile ----------
 const C = (z) => [0, 0, z];
 const busR = BUS.apothem / Math.cos(Math.PI / 10);
@@ -176,13 +179,12 @@ function magnetometerBoom() {
   const end = add(base, DIR.mag, MAG.length);
   const inner = add(base, DIR.mag, MAG.innerSensor);
   const sensor = (p) => box(p, DIR.mag, [0, 0, 1], [0.16, 0.14, 0.14], '#e6e2d4');
-  return (
+  const boom =
     hit(base, end, 0.5) + hair(base, end) +
     struts([[[-0.85, 0.28, 0.4], base], [[-0.85, 0.28, 0.05], base], [[-0.85, 0.28, 0.4], mouth]], 0.03) +
     lattice(mouth, end, 0.11, 91, 0.008, '#cbb679') + // [Q] 91 Felder, Durchmesser etwa 23 cm
-    sensor(inner) + sensor(end) +
-    tube(base, mouth, MAG.canisterRadius, MAG.canisterRadius, '#b9bfc0')
-  );
+    tube(base, mouth, MAG.canisterRadius, MAG.canisterRadius, '#b9bfc0');
+  return [['magnetometer-boom', boom], ['magnetometer', sensor(inner) + sensor(end) + marker(inner) + marker(end)]];
 }
 
 function rtg() {
@@ -214,13 +216,19 @@ function rtg() {
 }
 
 function antennas() {
-  const root = [-1.05, -0.18, 0.02];
+  // Die Antennen sitzen außerhalb des oberen Rings [Q], die genaue Stelle ist [A].
+  const root = [-1.0, -0.32, 0.4];
   const ends = [DIR.whipA, DIR.whipB].map((d) => add(root, d, WHIP));
-  return (
+  const whips =
     ends.map((e) => hit(root, e, 0.4) + hair(root, e) + struts([[root, e]], 0.0127, '#c9b27a')).join('') +
-    struts([[[-0.86, -0.2, 0.1], root]], 0.05) +
-    box(root, DIR.whipA, [0, 0, 1], [0.2, 0.16, 0.14], '#c7cbc8')
-  );
+    struts([[[-0.83, -0.27, 0.4], root]], 0.05);
+  // Beide Instrumente teilen sich die Antennen und sitzen nebeneinander [Q].
+  const unitBox = (p, color) => box(p, [1, 0, 0], [0, 0, 1], [0.15, 0.15, 0.15], color) + marker(p);
+  return [
+    ['radio-astronomy-antennas', whips],
+    ['planetary-radio-astronomy', unitBox(add(root, [-0.08, 0, 0]), '#c7cbc8')],
+    ['plasma-wave', unitBox(add(root, [0.08, -0.02, -0.17]), '#d8d3c2')],
+  ];
 }
 
 function bus() {
@@ -269,16 +277,25 @@ const platform = [BUS.apothem + SCIENCE_BOOM, 0, 0.1];
 function scienceBoom() {
   const a = [0.89, 0, 0.3];
   const b = [platform[0] - 0.12, 0, 0.18];
-  let out = hit(a, b, 0.5) + lattice(a, b, 0.17, 7, 0.022, '#dcd9cc');
-  // Teilchen- und Plasmainstrumente, vereinfacht [A]
-  const on = (t, dz) => add(lerp(a, b, t), [0, 0, dz]);
-  out += box(on(0.42, 0.24), [1, 0, 0], [0, 0, 1], [0.26, 0.22, 0.2], '#d8d3c2');
-  out += tube(on(0.42, 0.34), on(0.42, 0.46), 0.06, 0.08, '#a9b0ae');
-  out += box(on(0.68, 0.25), [1, 0, 0], [0, 0, 1], [0.24, 0.24, 0.22], '#c9ceca');
-  out += tube(add(on(0.68, 0.27), [0, -0.1, 0]), add(on(0.68, 0.27), [0.03, -0.26, 0]), 0.07, 0.07, '#8f9896', { cap: '#39434a' });
-  out += box(on(0.9, 0.24), [1, 0, 0], [0, 0, 1], [0.2, 0.2, 0.2], '#dfdac8');
-  out += tube(on(0.9, 0.33), on(0.9, 0.42), 0.09, 0.11, '#b9a468', { cap: '#6b5a2a' });
-  return out;
+  const out = hit(a, b, 0.5) + lattice(a, b, 0.17, 7, 0.022, '#dcd9cc');
+  // Höhenstrahlungs- und Teilchendetektor sitzen sich in der Mitte des Auslegers
+  // gegenüber, das Plasma-Instrument weiter außen [Q]. Formen und Seiten sind [A].
+  const on = (t, dy, dz) => add(lerp(a, b, t), [0, dy, dz]);
+  const lecp = on(0.5, 0.3, 0.16);
+  const crs = on(0.5, -0.3, 0.02);
+  const pls = on(0.84, 0, 0.27);
+  return [
+    ['low-energy-particles',
+      box(lecp, [1, 0, 0], [0, 0, 1], [0.24, 0.22, 0.22], '#c9ceca') +
+      tube(add(lecp, [0, 0, 0.11]), add(lecp, [0, 0, 0.24]), 0.07, 0.07, '#8f9896', { cap: '#39434a' }) + marker(lecp)],
+    ['science-boom', out],
+    ['cosmic-ray',
+      box(crs, [1, 0, 0], [0, 0, 1], [0.26, 0.2, 0.22], '#d8d3c2') +
+      tube(add(crs, [0.02, -0.1, 0.05]), add(crs, [0.02, -0.24, 0.05]), 0.05, 0.065, '#a9b0ae', { cap: '#39434a' }) + marker(add(crs, [0, 0, -0.05]))],
+    ['plasma-science',
+      box(pls, [1, 0, 0], [0, 0, 1], [0.2, 0.2, 0.2], '#dfdac8') +
+      tube(add(pls, [0, 0, 0.1]), add(pls, [0, 0, 0.19]), 0.09, 0.11, '#b9a468', { cap: '#6b5a2a' }) + marker(pls)],
+  ];
 }
 
 function scanPlatform() {
@@ -287,16 +304,19 @@ function scanPlatform() {
   const at = (s, l, z) => add(add(add(platform, side, s), look, l), [0, 0, z]);
   const scope = (s, z, l0, l1, r, color, cap = '#1c262c') =>
     tube(at(s, l0, z), at(s, l1, z), r, r, color, { cap }) + disc(at(s, l1 + 0.001, z), look, r * 0.8, cap, '');
-  let out = tube(at(0, 0, 0.16), at(0, 0, 0.3), 0.1, 0.1, '#9da5a3');
-  out += box(at(0, 0, 0), side, [0, 0, 1], [0.72, 0.34, 0.28], '#c5cac6');
-  out += scope(-0.24, 0.3, -0.35, 0.5, 0.115, '#e7e4d9'); // Telekamera
-  out += scope(0.02, 0.27, -0.25, 0.27, 0.085, '#d6d4c9'); // Weitwinkelkamera
-  // Infrarotinstrument mit eigenem Spiegel von 0,5 m [A]
-  out += tube(at(0.26, 0.02, -0.14), at(0.26, 0.3, -0.14), 0.13, 0.25, '#d9c48a', { cap: '#c3cbc9' });
-  out += disc(at(0.26, 0.31, -0.14), look, 0.07, '#6f7977');
-  out += scope(-0.22, -0.16, -0.15, 0.34, 0.07, '#bcc2bf'); // Photopolarimeter
-  out += box(at(-0.02, 0.18, -0.2), look, [0, 0, 1], [0.42, 0.13, 0.13], '#a8afad'); // Ultraviolett
-  return out;
+  const bench = tube(at(0, 0, 0.16), at(0, 0, 0.3), 0.1, 0.1, '#9da5a3') + box(at(0, 0, 0), side, [0, 0, 1], [0.72, 0.34, 0.28], '#c5cac6');
+  return [
+    ['scan-platform', bench],
+    // Telekamera und Weitwinkelkamera
+    ['imaging-science',
+      scope(-0.24, 0.3, -0.35, 0.5, 0.115, '#e7e4d9') + scope(0.02, 0.27, -0.25, 0.27, 0.085, '#d6d4c9') + marker(at(-0.24, 0.2, 0.42))],
+    // Infrarotinstrument mit eigenem Spiegel von 0,5 m [A]
+    ['infrared-spectrometer',
+      tube(at(0.26, 0.02, -0.14), at(0.26, 0.3, -0.14), 0.13, 0.25, '#d9c48a', { cap: '#c3cbc9' }) +
+      disc(at(0.26, 0.31, -0.14), look, 0.07, '#6f7977') + marker(at(0.26, 0.31, -0.14))],
+    ['photopolarimeter', scope(-0.22, -0.16, -0.15, 0.34, 0.07, '#bcc2bf') + marker(at(-0.22, 0.2, -0.12))],
+    ['ultraviolet-spectrometer', box(at(-0.02, 0.18, -0.2), look, [0, 0, 1], [0.42, 0.13, 0.13], '#a8afad') + marker(at(-0.02, 0.39, -0.2))],
+  ];
 }
 
 const V = C(DISH.vertexZ);
@@ -350,13 +370,13 @@ function lowGainAntenna() {
 
 // ---------- Ausgabe: Reihenfolge von hinten nach vorn ----------
 const parts = [
-  ['magnetometer-boom', magnetometerBoom()],
+  ...magnetometerBoom(),
   ['rtg', rtg()],
-  ['radio-astronomy-antennas', antennas()],
+  ...antennas(),
   ['bus', bus()],
   ['golden-record', goldenRecord()],
-  ['science-boom', scienceBoom()],
-  ['scan-platform', scanPlatform()],
+  ...scienceBoom(),
+  ...scanPlatform(),
   ['high-gain-antenna', highGainAntenna()],
   ['low-gain-antenna', lowGainAntenna()],
 ];

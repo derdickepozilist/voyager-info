@@ -1,7 +1,8 @@
 import './style.css';
 import drawing from './assets/voyager.svg?raw';
-import { drawnPartNames, placeholderParts } from './data/placeholder-parts';
-import { renderPanel } from './panel';
+import { data, partById } from './data';
+import { PROBE_NAMES, type Probe } from './data/types';
+import { formatDate, renderPanel } from './panel';
 import { starfield } from './stars';
 import { fit, keepInside, scaleBar, zoomAt, type Box, type Point } from './viewport';
 
@@ -128,55 +129,76 @@ const release = (e: PointerEvent) => {
 window.addEventListener('pointerup', release);
 window.addEventListener('pointercancel', release);
 
-// ---------- Auswahl ----------
+// ---------- Sonde und Auswahl ----------
 const parts = [...svg.querySelectorAll<SVGGElement>('g.part')];
-let selected: SVGGElement | null = null;
+const probeButtons = [...document.querySelectorAll<HTMLButtonElement>('#probes button')];
+const instruments = data.parts.filter((p) => p.status);
+let probe: Probe = 'voyager-1';
+let selected: string | null = null;
 
-function select(part: SVGGElement | null, focusPanel = false): void {
-  const previous = selected;
-  selected = part;
-  for (const p of parts) {
-    p.classList.toggle('selected', p === part);
-    p.setAttribute('aria-pressed', String(p === part));
+function render(): void {
+  for (const b of probeButtons) b.setAttribute('aria-pressed', String(b.dataset.probe === probe));
+  const running = instruments.filter((p) => p.status?.[probe].state === 'on').length;
+  $('#running').textContent = `${running} von ${instruments.length} Instrumenten in Betrieb`;
+  $('#as-of').textContent = `Stand ${formatDate(data.statusAsOf)}`;
+  svg.setAttribute('aria-label', `Zeichnung von ${PROBE_NAMES[probe]}`);
+
+  for (const g of parts) {
+    const part = partById(g.id);
+    const state = part?.status?.[probe].state;
+    const name = (part?.name.de ?? g.id) + (state ? (state === 'on' ? ', in Betrieb' : ', abgeschaltet') : '');
+    g.classList.toggle('on', state === 'on');
+    g.classList.toggle('selected', g.id === selected);
+    g.setAttribute('aria-pressed', String(g.id === selected));
+    g.setAttribute('aria-label', name);
+    $('title', g).textContent = name;
   }
+
+  const part = selected ? partById(selected) : undefined;
   panel.hidden = !part;
   hint.hidden = Boolean(part);
-  if (part) {
-    const data = placeholderParts.parts.find((p) => p.id === part.id);
-    renderPanel(panelBody, drawnPartNames[part.id] ?? part.id, data, placeholderParts);
+  if (part) renderPanel(panelBody, part, probe, (id) => select(id, true));
+}
+
+function select(id: string | null, focusPanel = false): void {
+  const previous = selected;
+  const hadFocus = panel.contains(document.activeElement);
+  selected = id;
+  render();
+  if (id) {
     panel.scrollTop = 0;
     if (focusPanel) $<HTMLElement>('h2', panelBody).focus();
-  } else if (previous && panel.contains(document.activeElement)) {
-    previous.focus();
+  } else if (previous && hadFocus) {
+    parts.find((g) => g.id === previous)?.focus();
   }
 }
 
-for (const part of parts) {
-  part.setAttribute('role', 'button');
-  part.setAttribute('tabindex', '0');
-  part.setAttribute('aria-pressed', 'false');
-  part.setAttribute('aria-label', drawnPartNames[part.id] ?? part.id);
-  const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-  title.textContent = drawnPartNames[part.id] ?? part.id;
-  part.prepend(title);
-  part.addEventListener('keydown', (e) => {
+for (const g of parts) {
+  g.setAttribute('role', 'button');
+  g.setAttribute('tabindex', '0');
+  g.prepend(document.createElementNS('http://www.w3.org/2000/svg', 'title'));
+  g.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
-    select(part, true);
+    select(g.id, true);
+  });
+}
+
+for (const b of probeButtons) {
+  b.addEventListener('click', () => {
+    probe = b.dataset.probe as Probe;
+    render();
   });
 }
 
 stage.addEventListener('click', (e) => {
   if (moved) return;
-  select((e.target as Element).closest<SVGGElement>('g.part'));
+  select((e.target as Element).closest('g.part')?.id ?? null);
 });
 $('#close').addEventListener('click', () => select(null));
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && selected) {
-    const part = selected;
-    select(null);
-    part.focus();
-  }
+  if (e.key === 'Escape' && selected) select(null);
 });
 
+render();
 show(view);
