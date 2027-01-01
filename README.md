@@ -20,6 +20,8 @@ Jedes Hauptteil ist eine Gruppe mit fester ID:
 
 Belegt sind die Maße von Bus, Schüssel, Generatoren, Instrumentenausleger, Magnetometerausleger und Radioantennen ([NASA-Pressemappe von 1980](https://ntrs.nasa.gov/api/citations/19810001583/downloads/19810001583.pdf)). Angenommen sind vor allem die Tiefe der Schüssel, die Maße von Dreibein und Hörnern, die genauen Winkel der Ausleger und die Form der einzelnen Instrumente.
 
+Im Dark Mode des Systems steht die Sonde vor einem Sternenhimmel aus `src/stars.ts`. Die Sterne sind zufällig verteilt und zeigen keine echten Sternbilder.
+
 ## Daten
 
 `src/data/types.ts` beschreibt das Schema. Bis `src/data/parts.json` vorliegt, liest die Infotafel aus `src/data/placeholder-parts.ts`, das nur die Schüssel enthält.

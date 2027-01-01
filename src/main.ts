@@ -2,6 +2,7 @@ import './style.css';
 import drawing from './assets/voyager.svg?raw';
 import { drawnPartNames, placeholderParts } from './data/placeholder-parts';
 import { renderPanel } from './panel';
+import { starfield } from './stars';
 import { fit, keepInside, scaleBar, zoomAt, type Box, type Point } from './viewport';
 
 const $ = <T extends Element>(selector: string, root: ParentNode = document): T => {
@@ -10,6 +11,7 @@ const $ = <T extends Element>(selector: string, root: ParentNode = document): T 
   return node;
 };
 
+$('#sky').innerHTML = starfield();
 const stage = $<HTMLElement>('#stage');
 stage.innerHTML = drawing;
 const svg = $<SVGSVGElement>('svg', stage);

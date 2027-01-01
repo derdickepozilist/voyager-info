@@ -5,6 +5,10 @@
   --muted: #55636a;
   --rule: #c9cfca;
   --mark: #c2410c;
+  --link: #1d4f73;
+  --hover: #ffffff;
+  --veil: rgb(195 203 200 / 0.88);
+  color-scheme: light dark;
   color: var(--ink);
   background: var(--ground);
   font: 16px/1.5 'Avenir Next', Avenir, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -15,6 +19,8 @@ body { margin: 0; height: 100dvh; display: flex; overflow: hidden; }
 main { position: relative; flex: 1; min-width: 0; min-height: 0; }
 h1, h2, h3, p, dl, dd, ol { margin: 0; }
 
+#sky { display: none; position: absolute; inset: 0; }
+#sky svg { display: block; width: 100%; height: 100%; }
 #stage { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 #stage.dragging, #stage.dragging .part { cursor: grabbing; }
 #stage svg { display: block; width: 100%; height: 100%; }
@@ -24,13 +30,13 @@ h1, h2, h3, p, dl, dd, ol { margin: 0; }
 .part:hover { filter: brightness(1.07); }
 .part:focus-visible, .part.selected { filter: drop-shadow(0 0 1px var(--mark)) drop-shadow(0 0 1px var(--mark)) drop-shadow(0 0 2px var(--mark)); }
 
-header { position: absolute; top: 16px; left: 16px; padding: 8px 12px; border-radius: 4px; background: rgb(195 203 200 / 0.88); pointer-events: none; }
+header { position: absolute; top: 16px; left: 16px; padding: 8px 12px; border-radius: 4px; background: var(--veil); pointer-events: none; }
 h1 { font-size: 28px; line-height: 1.2; font-weight: 600; }
 #hint { max-width: 30ch; margin-top: 4px; }
 
 #controls { position: absolute; left: 28px; bottom: 24px; display: flex; align-items: flex-end; gap: 6px; }
 button { font: inherit; color: inherit; background: var(--sheet); border: 1px solid var(--ink); border-radius: 4px; min-width: 40px; height: 40px; padding: 0 12px; cursor: pointer; }
-button:hover { background: #fff; }
+button:hover { background: var(--hover); }
 :is(button, a, h2):focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
 #scale { width: 140px; margin-right: 12px; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
 #scale span { display: block; }
@@ -47,7 +53,7 @@ dt { font-size: 14px; color: var(--muted); }
 dd { font-size: 19px; line-height: 1.35; font-variant-numeric: tabular-nums; }
 dd.text { font-size: 16px; }
 dd.note { font-size: 14px; color: var(--muted); margin-top: 2px; }
-a { color: #1d4f73; }
+a { color: var(--link); }
 .refs { white-space: nowrap; }
 .refs a { font-size: 12px; margin-left: 6px; padding: 2px 3px; vertical-align: 0.35em; text-decoration: none; }
 .refs a:hover { text-decoration: underline; }
@@ -63,4 +69,22 @@ h3 { font-size: 16px; font-weight: 600; margin-top: 16px; }
   header { top: 8px; left: 8px; }
   #controls { left: 20px; bottom: 16px; }
   #scale { width: 100px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #06080d;
+    --sheet: #151b22;
+    --ink: #e4e8e6;
+    --muted: #a0abb0;
+    --rule: #303a43;
+    --mark: #ff9a5c;
+    --link: #93c5ea;
+    --hover: #26303a;
+    --veil: rgb(6 8 13 / 0.75);
+  }
+  #sky { display: block; }
+  /* Dunkle Haarlinien wären vor dem Weltraum unsichtbar. */
+  .hairline { stroke: #cdb987; }
+  button { border-color: #66737b; }
 }
