@@ -4,17 +4,17 @@
 <circle class="f-sun" r="3"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="0,46;92,46"/></circle>
 <circle class="f-sun" r="3"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="0,62;92,62"/></circle>
 <circle class="f-sun" r="3"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="0,78;92,78"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="146.86,29.21;166.67,-14.51"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-1.48s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="156.61,35.72;189.42,0.69"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-0.57s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="163.75,45.03;206.08,22.4"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-2.05s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="167.52,56.14;214.88,48.32"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-1.13s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="167.52,67.86;214.88,75.68"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-0.22s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="163.75,78.97;206.08,101.6"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-1.7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="156.61,88.28;189.42,123.31"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-0.78s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="146.86,94.79;166.67,138.51"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="153.92,33.44;183.14,-4.64"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-1.48s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="160.56,40.08;198.64,10.86"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-0.57s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="165.26,48.22;209.61,29.85"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-2.05s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="167.69,57.3;215.28,51.04"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-1.13s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="167.69,66.7;215.28,72.96"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-0.22s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="165.26,75.78;209.61,94.15"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-1.7s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="160.56,83.92;198.64,113.14"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-0.78s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="153.92,90.56;183.14,128.64"/></circle>
 <circle class="f-planet f-neptune" cx="132" cy="62" r="36"/>
 <text class="f-small" x="0" y="112">Sonnenlicht</text>
-<text class="f-small" x="160" y="112">Wärme</text>
+<text class="f-small" x="112" y="112">Wärme</text>
 <text class="f-small" x="228" y="30">hinein: 1</text>
 <rect class="f-sun" x="228" y="35" width="40" height="9"/>
 <text class="f-small" x="228" y="64">hinaus: 2,6</text>
@@ -24,12 +24,12 @@
 <circle class="f-sun" r="3"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="0,180;92,180"/></circle>
 <circle class="f-sun" r="3"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="0,196;92,196"/></circle>
 <circle class="f-sun" r="3"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="0,212;92,212"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="155.14,168.42;185.99,131.65"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="159.58,172.86;196.35,142.01"/></circle>
 <circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-1.48s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="168,196;216,196"/></circle>
-<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-0.57s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="155.14,223.58;185.99,260.35"/></circle>
+<circle class="f-mark" r="3"><animateMotion dur="2.4s" begin="-0.57s" repeatCount="indefinite" calcMode="linear" keyTimes="0;1" values="159.58,219.14;196.35,249.99"/></circle>
 <circle class="f-planet f-uranus" cx="132" cy="196" r="36"/>
 <text class="f-small" x="0" y="246">Sonnenlicht</text>
-<text class="f-small" x="160" y="246">Wärme</text>
+<text class="f-small" x="112" y="246">Wärme</text>
 <text class="f-small" x="228" y="164">hinein: 1</text>
 <rect class="f-sun" x="228" y="169" width="40" height="9"/>
 <text class="f-small" x="228" y="198">Voyager 2: 1,06</text>

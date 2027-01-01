@@ -270,8 +270,8 @@ function planetHeat() {
   const planet = (y, name, cls, bars, outs) => {
     const sunRays = range(3).map((i) => dot([[0, y + 30 + i * 16, 0], [92, y + 30 + i * 16, 1]], 2.4, i / 3, 'f-sun', 3));
     // Abgestrahlte Wärme: Zahl der Punkte im Verhältnis zur Einstrahlung.
-    const heat = range(outs).map((i) => { const deg = -75 + (150 * (i + 0.5)) / outs; return dot([[...polar(132, y + 46, 36, deg), 0], [...polar(132, y + 46, 84, deg), 1]], 2.4, (i * 0.618) % 1, 'f-mark', 3); });
-    return [text(0, y, name, 'f-title'), sunRays, heat, circle(132, y + 46, 36, cls), text(0, y + 96, 'Sonnenlicht', 'f-small'), text(160, y + 96, 'Wärme', 'f-small'),
+    const heat = range(outs).map((i) => { const deg = -60 + (120 * (i + 0.5)) / outs; return dot([[...polar(132, y + 46, 36, deg), 0], [...polar(132, y + 46, 84, deg), 1]], 2.4, (i * 0.618) % 1, 'f-mark', 3); });
+    return [text(0, y, name, 'f-title'), sunRays, heat, circle(132, y + 46, 36, cls), text(0, y + 96, 'Sonnenlicht', 'f-small'), text(112, y + 96, 'Wärme', 'f-small'),
       bars.map(([label, v, c], i) => [text(228, y + 14 + i * 34, label, 'f-small'), rect(228, y + 19 + i * 34, v * 40, 9, c)])];
   };
   write('planet-heat', 264,

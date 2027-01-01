@@ -86,7 +86,8 @@ function linkButton(label: string, action: () => void, className = 'part-link'):
 function heading(de: string, en = ''): Node[] {
   const title = el('h2', '', de);
   title.tabIndex = -1;
-  if (!en) return [title];
+  // Gleich lautende englische Namen wären nur eine Wiederholung.
+  if (!en || en.toLowerCase() === de.toLowerCase()) return [title];
   const english = el('p', 'english', en);
   english.lang = 'en';
   return [title, english];
